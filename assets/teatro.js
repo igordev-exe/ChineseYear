@@ -19,7 +19,7 @@
   function monta(tela, op = {}) {
     const base = op.base ?? './assets'; let ctx = tela.getContext('2d');
     const parado = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let S = 1, fig = {}, fotos = {}, vivo = true, quadro = 0, t0 = null, volta = -1, caiu = -1, emFesta = !!op.festa, festaEm = 0, lento = 0, teto = 1.5;
+    let S = 1, Q = 1, perto = null, fig = {}, fotos = {}, vivo = true, quadro = 0, t0 = null, volta = -1, caiu = -1, emFesta = !!op.festa, festaEm = 0, lento = 0, teto = 1.5;
 
     /* ---------- papel ---------- */
     const folha = (w, h) => { const c = document.createElement('canvas'); c.width = max(1, Math.ceil(w * S)); c.height = max(1, Math.ceil(h * S)); const g = c.getContext('2d'); g.scale(S, S); g.lineJoin = g.lineCap = 'round'; return [c, g]; };
@@ -196,7 +196,7 @@
       f.petala = recorta(20, 16, (g) => { g.fillStyle = '#ffd9d3'; g.beginPath(); g.moveTo(2, 8); g.bezierCurveTo(4, -2, 16, 0, 18, 8); g.bezierCurveTo(16, 16, 4, 18, 2, 8); g.fill(); }, { sombra: 3, dy: 2, borda: 0.8, textura: false });
       f.papeis = [COR.lacaClara, COR.ouro, '#ffe9ab', '#38b195'].map((c) => recorta(15, 22, (g) => { g.fillStyle = c; g.fillRect(0, 0, 15, 22); }, { sombra: 3, dy: 2, borda: 0, textura: false }));
       f.placas = ['2', '0', '2', '7'].map((n) => recorta(170, 170, (g) => { g.translate(85, 85); g.save(); g.rotate(PI / 4); g.fillStyle = COR.laca; g.fillRect(-58, -58, 116, 116); g.strokeStyle = COR.ouro; g.lineWidth = 5; g.strokeRect(-50, -50, 100, 100); g.lineWidth = 1.6; g.strokeRect(-43, -43, 86, 86); g.restore(); texto(g, n, 0, 5, 98, gradOuro(g, -45, 45), { contorno: '#5c0711' }); }, { sombra: 13 }));
-      f.faixa = recorta(640, 92, (g) => { g.fillStyle = COR.vinho; caminho(g, [[0, 24], [70, 24], [70, 88], [0, 88], [24, 56]]); g.fill(); caminho(g, [[640, 24], [570, 24], [570, 88], [640, 88], [616, 56]]); g.fill(); g.fillStyle = COR.lacaClara; g.fillRect(44, 4, 552, 70); g.strokeStyle = COR.ouro; g.lineWidth = 3; g.strokeRect(52, 12, 536, 54); texto(g, 'FELIZ ANO NOVO  ·  新年快乐', 320, 41, 37, COR.ouroClaro, { fonte: `"Changa One", ${HAN}` }); }, { sombra: 12 });
+      f.faixas = ['FELIZ ANO NOVO  ·  新年快乐', '2027 CHEGOU!', 'ANO DA CABRA  ·  羊年大吉'].map((frase) => recorta(640, 92, (g) => { g.fillStyle = COR.vinho; caminho(g, [[0, 24], [70, 24], [70, 88], [0, 88], [24, 56]]); g.fill(); caminho(g, [[640, 24], [570, 24], [570, 88], [640, 88], [616, 56]]); g.fill(); g.fillStyle = COR.lacaClara; g.fillRect(44, 4, 552, 70); g.strokeStyle = COR.ouro; g.lineWidth = 3; g.strokeRect(52, 12, 536, 54); texto(g, frase, 320, 41, frase.length < 14 ? 48 : 37, COR.ouroClaro, { fonte: `"Changa One", ${HAN}` }); }, { sombra: 12 }));
       f.versos = ['恭喜发财', '羊年大吉'].map((v) => recorta(76, 330, (g) => { g.fillStyle = COR.ouroEscuro; g.fillRect(0, 0, 76, 12); g.fillRect(0, 318, 76, 12); g.fillStyle = COR.laca; g.fillRect(6, 10, 64, 310); g.strokeStyle = COR.ouro; g.lineWidth = 3; g.strokeRect(12, 17, 52, 296); [...v].forEach((c, i) => texto(g, c, 38, 58 + i * 71, 52, COR.ouroClaro, { fonte: HAN })); }, { sombra: 12 }));
 
       /* cortina: pregas, com barra dourada */
@@ -241,9 +241,10 @@
       if (u < 0.5) { const k = u / 0.5; return [mix(-260, 1420, k), 425 + sin(k * TAU * 1.35) * 78 - sin(k * PI) * 25]; }
       const k = (u - 0.5) / 0.5; return [mix(1420, -1100, k), 520 + sin(k * TAU * 1.8 + 0.6) * 72 - sin(k * PI) * 40];
     }
-    function dragao(t, ini, dur) {
+    function dragao(t, ini, dur, baixo) { // baixo: passa por baixo da faixa, na festa
+      const rota = (k) => { const c = trilha(k); return baixo ? [c[0], 596 + (c[1] - 425) * 0.42] : c; };
       const N = 21, u = (t - ini) / dur; if (u < -0.02 || u > 1.35) return; const passo = 0.0135;
-      const p = (i) => trilha(u - i * passo), ang = (i) => { const a = p(i + 0.35), b = p(i - 0.35); return Math.atan2(b[1] - a[1], b[0] - a[0]); };
+      const p = (i) => rota(u - i * passo), ang = (i) => { const a = p(i + 0.35), b = p(i - 0.35); return Math.atan2(b[1] - a[1], b[0] - a[0]); };
       const peca = (f, i, e = 1, o = {}) => { const [x, y] = p(i); if (x < -320 || x > 1520) return; const a = ang(i), esq = cos(a) < 0; ctx.save(); ctx.translate(x, y + sin(t * 5 - i * 0.55) * 7); ctx.rotate(a); if (esq) ctx.scale(1, -1); poe(f, 0, 0, { sx: e, ...o }); ctx.restore(); };
       for (let i = 2; i < N; i += 4) { const [x, y] = p(i); if (x > 60 && x < 1140) vareta(x, y, 860, 5); }
       peca(fig.cauda, N, 0.8, { ax: 0.92 });
@@ -251,7 +252,7 @@
       peca(fig.cabeca, 0, 1.2, { ax: 0.28, ay: 0.6 });
       // bigodes soltos
       const [x, y] = p(0), a = ang(0), esq = cos(a) < 0; ctx.save(); ctx.translate(x, y + sin(t * 5) * 7); ctx.rotate(a); if (esq) ctx.scale(1, -1); ctx.scale(1.13, 1.13); ctx.strokeStyle = COR.ouroClaro; ctx.lineWidth = 4.5; ctx.lineCap = 'round'; [0, 1].forEach((k) => { ctx.beginPath(); ctx.moveTo(152, -18 + k * 8); ctx.bezierCurveTo(180, 16 + k * 14 + sin(t * 3 + k) * 12, 128, 60 + k * 10, 92 - k * 26, 62 + sin(t * 3.4 + k * 2) * 22); ctx.stroke(); }); ctx.restore();
-      const q = trilha(u + 0.075); if (q[0] > -200 && q[0] < 1400) poe(fig.perola, q[0], q[1] - 10 + sin(t * 4) * 16, { r: t * 2 });
+      const q = rota(u + 0.075); if (q[0] > -200 && q[0] < 1400) poe(fig.perola, q[0], q[1] - 10 + sin(t * 4) * 16, { r: t * 2 });
     }
     function foguete(t, ini, x, y, tipo, tam) {
       const u = t - ini; if (u < 0 || u > 3.1) return;
@@ -281,7 +282,7 @@
       ceu(3, 200, 250, 9); ceu(1, 900, 315, 7);
       // fogos atrás das montanhas
       const fg = festa ? tt : T;
-      if (festa) for (let i = 0; i < 6; i++) { const c = 3.6, k = floor(tt / c + i / 6), s = k * 7 + i; foguete(tt, (k - i / 6) * c, 190 + sorte(s) * 820, 215 + sorte(s + 3) * 170, s % 4, 0.7 + sorte(s + 8) * 0.55); }
+      if (festa) for (let i = 0; i < 9; i++) { const c = 3.4, k = floor(tt / c + i / 9), s = k * 7 + i; foguete(tt, (k - i / 9) * c, 170 + sorte(s) * 860, 235 + sorte(s + 3) * 230, s % 4, 0.75 + sorte(s + 8) * 0.65); }
       else [[42.5, 300, 300, 0, 1], [44, 890, 280, 1, 1.15], [45.6, 600, 240, 2, 0.95], [47, 220, 250, 3, 0.9], [48.4, 980, 330, 0, 1], [50, 430, 250, 1, 1.1], [51.4, 800, 230, 3, 1], [53, 250, 330, 2, 1.1], [54.4, 940, 250, 0, 1.15], [56, 600, 260, 1, 1], [57.2, 340, 240, 3, 1]].forEach((a) => foguete(fg, ...a));
       const bal = sin(tt * 0.35);
       poe(fig.serra1, 600 + bal * 6, 740, { ay: 1 }); ceu(2, 520, 512, 13);
@@ -289,14 +290,14 @@
       const voa = (x, y, e, f) => { const b = sin(tt * 4.2 + f), yy = y + sin(tt * 0.9 + f) * 16 - b * 4; poe(fig.asa, x + 4 * e, yy - 6 * e, { ax: 0.74, ay: 0.95, sx: e * 0.92, sy: e * (0.25 + 0.75 * b), a: 0.94 }); poe(fig.garca, x, yy, { sx: e, r: -0.06 }); poe(fig.asa, x - 8 * e, yy - 2 * e, { ax: 0.74, ay: 0.95, sx: e, sy: e * (0.3 + 0.8 * b) || 0.02 }); };
       if (!festa) { const g = (T - 4) * 74; voa(-60 + g, 330 - g * 0.05, 0.72, 0); voa(-190 + g, 372 - g * 0.05, 0.56, 1.1); voa(-250 + g, 300 - g * 0.05, 0.5, 2.3); }
       poe(fig.junco, 1330 - ((tt * 17) % 1560), 716 + sin(tt * 0.8) * 4, { ay: 1, sx: -0.82, sy: 0.82, r: sin(tt * 0.9) * 0.03 });
-      dragao(T, 12, 25);
+      if (festa) dragao(tf > 1.6 ? 13.4 + ((tf - 1.6) % 27) : 0, 12, 25, true); else dragao(T, 12, 25);
       ceu(0, 1240, 505, 17);
       poe(fig.serra3, 600 + bal * 13, 800, { ay: 1 });
       // faixa de 2027 que desce do teto
       const desce = festa ? 1 : janela(T, 40, 41.5, 60.5, 61.8);
       if (desce > 0) {
         [0, 1, 2, 3].forEach((i) => { const k = festa ? quica(tf / 0.9 - i * 0.18) : quica((T - 40 - i * 0.22) / 1) * (1 - passa(T, 60.5, 61.8)), y = mix(-140, 322 + (i % 3 ? 14 : 0), k), x = 384 + i * 144, r = sin(tt * 1.2 + i * 0.8) * 0.05; ctx.strokeStyle = COR.ouro; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x, 150); ctx.lineTo(x + sin(r) * -80, y - 78); ctx.stroke(); poe(fig.placas[i], x, y, { r }); });
-        const k = festa ? 1 : passa(T, 41.6, 42.6) * (1 - passa(T, 60.2, 61.2)); poe(fig.faixa, 600, 447 + sin(tt * 1.1) * 4, { sx: max(0.02, k), sy: 1, a: k });
+        const k = festa ? 1 : passa(T, 41.6, 42.6) * (1 - passa(T, 60.2, 61.2)); if (festa) { const n = tf / 5, i = floor(n), g = n - i, vira = i ? passa(g, 0, 0.09) : passa(tf, 0.9, 1.5); const some = passa(g, 0.91, 1); poe(fig.faixas[i % 3], 600, 447 + sin(tt * 1.1) * 4, { sx: 1.06, sy: max(0.02, vira * (1 - some)) * 1.06, a: vira > 0.02 ? 1 : 0 }); } else poe(fig.faixas[0], 600, 447 + sin(tt * 1.1) * 4, { sx: max(0.02, k), sy: 1, a: k });
       }
       // marionetes
       const esc = festa ? 0.84 : 1 - 0.16 * janela(T, 40, 41.5, 60.5, 61.8), sc = festa ? 1 : janela(T, 2.4, 3.8, 61.5, 62.8), st = festa ? 1 : janela(T, 25, 26.4, 61.7, 63), festao = festa || (T > 41 && T < 61), pul = festao ? 1.25 : 0.45;
@@ -318,20 +319,32 @@
       const lz = ctx.createRadialGradient(600, 430, 220, 600, 470, 660); lz.addColorStop(0, 'rgba(255,196,96,.10)'); lz.addColorStop(0.6, 'rgba(60,0,20,.04)'); lz.addColorStop(1, 'rgba(12,0,10,.55)'); ctx.fillStyle = lz; ctx.fillRect(100, 150, 1000, 660);
       // cortina
       const ab = festa ? 1 : passa(T, 0.5, 3.1) * (1 - passa(T, 62.8, 65.4)), lar = mix(1, 0.085, ab), bal2 = sin(tt * 0.9) * 0.012;
-      poe(fig.cortina, 100, 150, { ax: 0, ay: 0, sx: lar * 0.85 + bal2, sy: 0.875 }); poe(fig.cortina, 1100, 150, { ax: 0, ay: 0, sx: -lar * 0.85 - bal2, sy: 0.875 });
+      poe(fig.cortina, 100, 150, { ax: 0, ay: 0, sx: lar * 0.85 + bal2, sy: 0.875 }); poe(fig.cortina, 1100, 150, { ax: 1, ay: 0, sx: lar * 0.85 + bal2, sy: 0.875 });
       poe(fig.sanefa, 600, 150, { ay: 0, sx: 0.96, sy: 0.74 });
       ctx.restore();
       poe(fig.moldura, 600, 450); poe(fig.letreiro, 600, 84 + sin(tt * 0.8) * 1.5, { r: sin(tt * 0.8) * 0.006 });
     }
 
     /* ---------- relógio ---------- */
-    function mede() { const r = tela.getBoundingClientRect(), dpr = min(devicePixelRatio || 1, teto), w = max(280, min(1500, Math.round(r.width * dpr))); if (abs(w - tela.width) < 3 && fig.lua) return; tela.width = w; ceuC = null; tela.height = Math.round((w * H) / W); S = w / W; prepara(); }
-    function pinta(t, festa = emFesta, tf = festa ? t - festaEm : 0) { ctx.setTransform(S, 0, 0, S, 0, 0); ctx.clearRect(0, 0, W, H); cena(max(0, t), festa, max(0, tf)); }
+    function mede() { const r = tela.getBoundingClientRect(), dpr = min(devicePixelRatio || 1, teto), w = max(280, min(perto ? 1700 : 1500, Math.round(r.width * dpr))), h = Math.round(perto ? (w * r.height) / r.width : (w * H) / W);
+      if (abs(w - tela.width) < 3 && abs(h - tela.height) < 3 && fig.lua) return; tela.width = w; tela.height = h; if (perto) return;
+      Q = w / W; const s = w > 700 && teto > 0.8 ? max(Q, op.nitido ?? 0) : Q; if (s === S && fig.lua) return; S = s; ceuC = null; prepara();
+    }
+    /* câmera: na virada, sai do lugar do palco na página e entra pela boca de cena até encher a tela */
+    function camera() {
+      if (!perto) return [Q, 0, 0]; const p = tela.parentElement.getBoundingClientRect(), VW = innerWidth, VH = innerHeight, px = tela.width / VW, a0 = p.width / W, a1 = VW / 956, alt = VH / a1;
+      const u = lim((performance.now() - perto.em) / perto.dura), e = u < 0.5 ? 4 * u ** 3 : 1 - (2 - 2 * u) ** 3 / 2, k = perto.volta ? 1 - e : e, a = a0 * (a1 / a0) ** k, m = (a - a0) / (a1 - a0 || 1);
+      const s = perto.volta ? 0 : 1 + 0.018 * (1 - cos((performance.now() - perto.em) / 5200)) * k, z = s || 1; // respira de leve
+      if (perto.volta && u >= 1) { solta(); return [Q, 0, 0]; }
+      const x = mix(p.left, -122 * a1, m), y = mix(p.top, -(500 - alt / 2) * a1, m); return [a * z * px, (x - (VW / 2 - x) * (z - 1)) * px, (y - (VH / 2 - y) * (z - 1)) * px];
+    }
+    function solta() { perto = null; tela.classList.remove('cheio'); mede(); }
+    function pinta(t, festa = emFesta, tf = festa ? t - festaEm : 0) { const [a, x, y] = camera(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, tela.width, tela.height); ctx.setTransform(a, 0, 0, a, x, y); cena(max(0, t), festa, max(0, tf)); }
     let ult = 0;
     function anda(agora) {
       if (!vivo) return; quadro = requestAnimationFrame(anda); if (agora - ult < 15) return; const dt = agora - ult; ult = agora; t0 ??= agora; const t = (agora - t0) / 1000;
       // aparelho fraco: diminui o desenho em vez de travar
-      if (t > 4 && dt < 400) { lento = mix(lento, dt, 0.03); if (lento > 42 && teto > 0.6) { teto = max(0.6, min(teto, S * W / tela.getBoundingClientRect().width) * 0.75); lento = 0; mede(); } }
+      if (t > 4 && dt < 400) { lento = mix(lento, dt, 0.03); if (lento > 42 && teto > 0.6) { teto = max(0.6, min(teto, tela.width / tela.getBoundingClientRect().width) * 0.75); lento = 0; mede(); } }
       const v = floor(t / VOLTA); if (!emFesta && v !== volta && t - v * VOLTA > 0.5) { volta = v; op.aoAbrir?.(v); } if (!emFesta && v !== caiu && t - v * VOLTA > 40) { caiu = v; op.aoCair?.(v); }
       pinta(t);
     }
@@ -341,6 +354,8 @@
     return {
       pronto, pinta,
       festa(sim) { if (sim === emFesta) return; emFesta = sim; festaEm = t0 == null ? 0 : (performance.now() - t0) / 1000; },
+      /* perto(true): entra no palco; perto(false): volta para a página */
+      perto(sim) { if (parado || !fig.lua || !!perto === sim && !perto?.volta || (!sim && !perto)) return; if (sim) { tela.classList.add('cheio'); perto = { em: performance.now(), dura: 2600 }; mede(); } else perto = { em: performance.now(), dura: 1500, volta: true }; pinta(t0 == null ? 0 : (performance.now() - t0) / 1000); },
       sai() { vivo = false; cancelAnimationFrame(quadro); obs.disconnect(); fig = {}; },
     };
   }

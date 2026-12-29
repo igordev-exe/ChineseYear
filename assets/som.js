@@ -6,7 +6,7 @@
   const TRILHA = [{ arq: 'trilha-calma', v: 1 }, { arq: 'trilha-festa', v: 0.42, auge: 15 }]; // v iguala o volume das duas
   const VOL = { musica: 0.34, telao: 0.7, sons: 0.8 };
   const PADRAO = { sons: true, musica: true, vibrar: true };
-  let ctx, saida, bMus, bSom, el, faixa = 0, telao = false, quieto = 0;
+  let ctx, saida, bMus, bSom, el, els = [], faixa = 0, telao = false, quieto = 0;
   const prefs = () => { try { return { ...PADRAO, ...JSON.parse(localStorage.getItem(CHAVE) || '{}') }; } catch { return { ...PADRAO }; } };
 
   /* ---------- gravações: baixadas e preparadas antes do primeiro toque ---------- */
@@ -24,14 +24,15 @@
     const A = window.AudioContext || window.webkitAudioContext; if (!A) return;
     try { if (navigator.audioSession) navigator.audioSession.type = 'ambient'; } catch {}
     ctx = new A(); monta(ctx.destination); ctx.resume?.();
-    el = new Audio(); el.preload = 'none'; el.addEventListener('ended', () => poeFaixa(faixa + 1)); el.addEventListener('timeupdate', nivel);
-    ctx.createMediaElementSource(el).connect(bMus); poeFaixa(0, 0, false); musica();
+    els = TRILHA.map(({ arq }) => { const a = new Audio(); a.preload = 'none'; a.src = PASTA + arq + '.mp3'; a.addEventListener('ended', () => poeFaixa(faixa + 1)); a.addEventListener('timeupdate', nivel); ctx.createMediaElementSource(a).connect(bMus); return a; });
+    el = els[0]; prepara(); musica();
   }
   function monta(destino) {
     const c = ctx.createDynamicsCompressor(); c.threshold.value = -10; c.ratio.value = 6; const g = ctx.createGain(); g.gain.value = 0.92; c.connect(g).connect(destino); saida = c;
     bMus = ctx.createGain(); bMus.gain.value = 0; bMus.connect(saida); bSom = ctx.createGain(); bSom.gain.value = VOL.sons; bSom.connect(saida);
   }
-  function poeFaixa(i, de = 0, ja = true) { faixa = i % TRILHA.length; el.src = PASTA + TRILHA[faixa].arq + '.mp3'; if (de) el.addEventListener('loadedmetadata', () => { try { el.currentTime = de; } catch {} }, { once: true }); nivel(); if (ja && prefs().musica) el.play().catch(() => {}); }
+  function prepara() { const f = els[1]; if (telao && f && f.preload === 'none') { f.preload = 'auto'; f.load(); f.addEventListener('loadedmetadata', () => { if (faixa !== 1) f.currentTime = TRILHA[1].auge; }, { once: true }); } } // no telão, a música da virada já fica no ponto
+  function poeFaixa(i, de = 0) { el.pause(); faixa = i % TRILHA.length; el = els[faixa]; try { if (Math.abs(el.currentTime - de) > 0.3) el.currentTime = de; } catch {} nivel(); if (prefs().musica) el.play().catch(() => {}); }
   function nivel() { // sobe e desce suave, e abaixa um pouco enquanto um efeito grande toca
     if (!ctx || !bMus) return; const t = ctx.currentTime, alvo = prefs().musica ? (telao ? VOL.telao : VOL.musica) * TRILHA[faixa].v * (t < quieto ? 0.4 : 1) : 0; bMus.gain.cancelScheduledValues(t); bMus.gain.setTargetAtTime(alvo, t, alvo < bMus.gain.value ? 0.12 : 0.7);
   }
@@ -52,7 +53,7 @@
     cortina: [['gongo', 0, 0.3, 0.9, 4.4]],
     faixa: [['tambor-forte', 0, 0.35, 1, 0.75], ['corrida', 0.15, 0.4, 1, 2.1]],
     ganhou: [['gongo', 0, 0.8, 1, 4.2], ['corrida', 0.35, 0.55, 1, 2.1], ['acorde', 1.9, 0.5, 1, 1.3]],
-    virada: [['gongo', 0, 1, 1, 4.2], ['tambores', 0.9, 0.85, 1, 8.3], ['gongo', 3.4, 0.9, 1, 4.2], ['gongo', 6.4, 0.9, 1, 4.2], ['gongo', 9.2, 1, 0.94, 4.4]],
+    virada: [['gongo', 0, 1, 1, 4.2], ['tambores', 0.35, 0.8, 1, 2.1]],
   };
   const GRANDE = { gongo: 3, entrada: 3, ganhou: 3, comeca: 3, truco: 1.6 };
   function agenda(partes, quando) {
@@ -65,7 +66,7 @@
     if (!ctx || !prefs().sons || !EFEITO[nome] || document.hidden) return false; if (ctx.state !== 'running') ctx.resume();
     if (GRANDE[nome]) { quieto = ctx.currentTime + GRANDE[nome]; nivel(); setTimeout(nivel, GRANDE[nome] * 1000 + 60); }
     agenda(EFEITO[nome], ctx.currentTime + 0.01);
-    if (nome === 'virada' && telao && prefs().musica) { quieto = 0; el.pause(); setTimeout(() => poeFaixa(1, TRILHA[1].auge), 9400); } // depois dos gongos, a música de festa entra no auge
+    if (nome === 'virada' && telao && prefs().musica) { quieto = 0; el.pause(); setTimeout(() => poeFaixa(1, TRILHA[1].auge), 1700); } // um gongo, e a música de festa já entra no auge
     return true;
   }
 
@@ -84,7 +85,7 @@
   window.CapsSom = {
     toca, liga, prefs, qual: qualSom, efeitos: Object.keys(EFEITO), atualiza: musica, ligado: () => ctx?.state === 'running',
     define(p) { localStorage.setItem(CHAVE, JSON.stringify({ ...prefs(), ...p })); musica(); window.dispatchEvent(new Event('capsbet:prefs')); },
-    telao(sim) { telao = sim; nivel(); },
+    telao(sim) { telao = sim; if (ctx) prepara(); nivel(); },
     agora: () => el && { faixa: TRILHA[faixa].arq, tempo: el.currentTime, dura: el.duration, parada: el.paused, volume: bMus.gain.value, erro: el.error?.message },
     /* só para conferir sem ouvir: desenha um efeito na memória */
     async prova(nome, seg) { const antes = [ctx, saida, bMus, bSom], o = new Off(2, 44100 * seg, 44100); await Promise.all(NOMES.map(carrega)); try { ctx = o; monta(o.destination); await agenda(EFEITO[nome], 0.01); } finally { [ctx, saida, bMus, bSom] = antes; } return o.startRendering(); },
