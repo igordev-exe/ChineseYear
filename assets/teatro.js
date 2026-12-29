@@ -19,7 +19,7 @@
   function monta(tela, op = {}) {
     const base = op.base ?? './assets'; let ctx = tela.getContext('2d');
     const parado = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let S = 1, Q = 1, perto = null, fig = {}, fotos = {}, vivo = true, quadro = 0, t0 = null, volta = -1, caiu = -1, emFesta = !!op.festa, festaEm = 0, lento = 0, teto = 1.5;
+    let S = 1, Q = 1, perto = null, VISTA = 1180, fig = {}, fotos = {}, vivo = true, quadro = 0, t0 = null, volta = -1, caiu = -1, emFesta = !!op.festa, festaEm = 0, lento = 0, teto = 1.5;
 
     /* ---------- papel ---------- */
     const folha = (w, h) => { const c = document.createElement('canvas'); c.width = max(1, Math.ceil(w * S)); c.height = max(1, Math.ceil(h * S)); const g = c.getContext('2d'); g.scale(S, S); g.lineJoin = g.lineCap = 'round'; return [c, g]; };
@@ -326,17 +326,18 @@
     }
 
     /* ---------- relógio ---------- */
-    function mede() { const r = tela.getBoundingClientRect(), dpr = min(devicePixelRatio || 1, teto), w = max(280, min(perto ? 1700 : 1500, Math.round(r.width * dpr))), h = Math.round(perto ? (w * r.height) / r.width : (w * H) / W);
+    function mede() { const r = tela.getBoundingClientRect(), dpr = min(devicePixelRatio || 1, teto), w = max(280, min(perto ? 1920 : 1500, Math.round(r.width * dpr))), h = Math.round(perto ? (w * r.height) / r.width : (w * H) / W);
       if (abs(w - tela.width) < 3 && abs(h - tela.height) < 3 && fig.lua) return; tela.width = w; tela.height = h; if (perto) return;
-      Q = w / W; const s = w > 700 && teto > 0.8 ? max(Q, op.nitido ?? 0) : Q; if (s === S && fig.lua) return; S = s; ceuC = null; prepara();
+      Q = w / W; const s = op.zoom && innerWidth > innerHeight * 1.15 ? max(Q, min(1920, innerWidth * dpr) / VISTA) : Q; // peças já no tamanho do zoom, para não borrar
+      if (s === S && fig.lua) return; S = s; ceuC = null; prepara();
     }
     /* câmera: na virada, sai do lugar do palco na página e entra pela boca de cena até encher a tela */
     function camera() {
-      if (!perto) return [Q, 0, 0]; const p = tela.parentElement.getBoundingClientRect(), VW = innerWidth, VH = innerHeight, px = tela.width / VW, a0 = p.width / W, a1 = VW / 956, alt = VH / a1;
+      if (!perto) return [Q, 0, 0]; const p = tela.parentElement.getBoundingClientRect(), VW = innerWidth, VH = innerHeight, px = tela.width / VW, a0 = p.width / W, a1 = VW / VISTA, alt = VH / a1;
       const u = lim((performance.now() - perto.em) / perto.dura), e = u < 0.5 ? 4 * u ** 3 : 1 - (2 - 2 * u) ** 3 / 2, k = perto.volta ? 1 - e : e, a = a0 * (a1 / a0) ** k, m = (a - a0) / (a1 - a0 || 1);
-      const s = perto.volta ? 0 : 1 + 0.018 * (1 - cos((performance.now() - perto.em) / 5200)) * k, z = s || 1; // respira de leve
+      const s = perto.volta ? 0 : 1 + 0.006 * (1 - cos((performance.now() - perto.em) / 5200)) * k, z = s || 1; // respira de leve
       if (perto.volta && u >= 1) { solta(); return [Q, 0, 0]; }
-      const x = mix(p.left, -122 * a1, m), y = mix(p.top, -(500 - alt / 2) * a1, m); return [a * z * px, (x - (VW / 2 - x) * (z - 1)) * px, (y - (VH / 2 - y) * (z - 1)) * px];
+      const x = mix(p.left, -((W - VISTA) / 2) * a1, m), y = mix(p.top, -(max(484 - alt / 2, 0)) * a1, m); return [a * z * px, (x - (VW / 2 - x) * (z - 1)) * px, (y - (VH / 2 - y) * (z - 1)) * px];
     }
     function solta() { perto = null; tela.classList.remove('cheio'); mede(); }
     function pinta(t, festa = emFesta, tf = festa ? t - festaEm : 0) { const [a, x, y] = camera(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, tela.width, tela.height); ctx.setTransform(a, 0, 0, a, x, y); cena(max(0, t), festa, max(0, tf)); }

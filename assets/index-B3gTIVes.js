@@ -33,7 +33,7 @@ var at=[{screen:`lobby`,label:`Lobby`,icon:`home`},{screen:`mesas`,label:`Mesas`
     n = (0, _.useRef)(null);
   return (
     (0, _.useEffect)(() => {
-      let e = window.CapsTeatro?.monta(t.current, { nitido: 1.4, aoAbrir: () => window.CapsSom?.toca(`cortina`), aoCair: () => window.CapsSom?.toca(`faixa`) });
+      let e = window.CapsTeatro?.monta(t.current, { zoom: !0, aoAbrir: () => window.CapsSom?.toca(`cortina`), aoCair: () => window.CapsSom?.toca(`faixa`) });
       return ((n.current = e), () => e?.sai());
     }, []),
     (0, _.useEffect)(() => n.current?.festa(e), [e]),
