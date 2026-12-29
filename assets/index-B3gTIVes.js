@@ -786,7 +786,7 @@ function In({ table: e, seats: t, match: n }) {
                 (0, F.jsx)(`span`, { className: `cards`, children: t.map((e, t) => (0, F.jsx)(Fn, { rank: e }, t)) }),
                 i
                   ? (0, F.jsx)(`em`, { className: `outcome ${i.delta > 0 ? `up` : i.delta < 0 ? `down` : ``}`, children: ee[i.outcome] })
-                  : (n.bust || h[e.id]) && (0, F.jsx)(`em`, { className: `outcome ${n.bust ? `down` : ``}`, children: n.bust ? `PASSOU` : `PAROU` }),
+                  : n.bust || h[e.id] ? (0, F.jsx)(`em`, { className: `outcome ${n.bust ? `down` : ``}`, children: n.bust ? `PASSOU` : `PAROU` }) : v.step === `jogada` && r > 0 && n.total < 21 && (0, F.jsx)(`em`, { className: `outcome ${v.who === e.id ? `vez` : `espera`}`, children: v.who === e.id ? `VEZ` : `VAI JOGAR` }),
                 (0, F.jsx)(`b`, { className: `total ${n.bust ? `bust` : n.blackjack && !sp[e.dona ?? e.id] ? `bj` : ``}`, children: t.length ? n.total : `–` }),
               ],
             },
@@ -1750,7 +1750,7 @@ function PkEscolhe({ falta: e, usadas: t, onCarta: n }) {
           `button`,
           { key: a, type: `button`, disabled: !e || !r || t.includes(r + a), className: a === `♥` || a === `♦` ? `red` : ``, onClick: () => (n(r + a), i(null)) },
           cbEl(`b`, null, a),
-          cbEl(`small`, null, o),
+          cbEl(`small`, null, r && t.includes(r + a) ? `já marcada` : o),
         ),
       ),
     ),
@@ -1885,7 +1885,8 @@ function Gn({ table: e, seats: t, match: n }) {
     se = (e) => h({ k: oe, v: e }),
     /* As minhas 2 cartas ficam só neste celular, até a hora de mostrar. */
     mk = `${n.id}:${k?.n}`,
-    minhas = mc?.k === mk && !mc.c.some((e) => k.board.includes(e)) ? mc.c : null,
+    minhas = mc?.k === mk ? mc.c : null,
+    bate = minhas?.find((e) => k.board.includes(e)),
     guarda = (e) => {
       let t = { k: mk, c: e };
       (setMc(t), setVer(!0));
@@ -1925,7 +1926,6 @@ function Gn({ table: e, seats: t, match: n }) {
     le2 = P ? Math.min(ce2, a.stacks[P]) : 0,
     de2 = P ? (k.bet[P] ?? 0) + a.stacks[P] : 0,
     fe2 = k ? pkVivos(k) : [],
-    pe2 = [`as 3 cartas`, `a 4ª carta`, `a 5ª carta`],
     me2 = ee === `cards` ? pkCartas[k.street + 1] : 0,
     he2 = ee === `show` ? pkPotes(k) : [],
     ge2 = he2.map((e, t) => (e.ids.length === 1 ? e.ids : (N[t] ?? []))),
@@ -1984,19 +1984,20 @@ function Gn({ table: e, seats: t, match: n }) {
         })),
         cbEl(`div`, { className: `pk-pot` }, cbEl(`small`, null, ee === `end` ? `O POTE FOI DE` : `POTE`), cbEl(`b`, null, O(ee === `end` ? k.pot : pkPote(k)))),
       ),
-    (ee === `bet` || ee === `cards`) &&
-      fe2.includes(meu?.id) &&
+    ee === `cards` && cbEl(`span`, { className: `form-label` }, k.street === 0 ? `QUAIS 3 CARTAS ABRIRAM NO MEIO?` : `QUAL FOI A ${k.street === 1 ? `4ª` : `5ª`} CARTA DO MEIO?`),
+    ee === `cards` && cbEl(PkEscolhe, { key: oe, falta: me2 - N.length, usadas: [...k.board, ...N, ...(minhas ?? [])], onCarta: (e) => se([...N, e]) }),
+    k &&
+      k.ids.includes(meu?.id) &&
       (minhas
         ? cbEl(
             `div`,
             { className: `pk-mine` },
             minhas.map((e) => cbEl(pkCarta, { key: e, c: ver ? e : `?` })),
-            cbEl(`span`, null, cbEl(`small`, null, `SUAS CARTAS`), cbEl(`b`, null, ver ? (k.board.includes(`?`) ? `falta marcar carta do meio` : pkMao(pkNota([...minhas, ...k.board]))) : `escondidas`)),
+            cbEl(`span`, null, cbEl(`small`, null, `SUAS CARTAS`), cbEl(`b`, null, !ver ? `escondidas` : bate ? `${bate} também tá no meio. Toque em Trocar ou em Desfazer.` : k.board.includes(`?`) ? `falta marcar carta do meio` : pkMao(pkNota([...minhas, ...k.board])))),
             cbEl(`button`, { type: `button`, className: `chip-toggle`, onClick: () => setVer(!ver) }, ver ? `Esconder` : `Mostrar`),
-            cbEl(`button`, { type: `button`, className: `chip-toggle`, onClick: () => setPc(`eu`) }, `Trocar`),
+            fe2.includes(meu.id) && ee !== `end` && cbEl(`button`, { type: `button`, className: `chip-toggle`, onClick: () => setPc(`eu`) }, `Trocar`),
           )
-        : cbEl(`button`, { type: `button`, className: `secondary-action wide pk-mine-add`, onClick: () => setPc(`eu`) }, `MARCAR MINHAS 2 CARTAS`, cbEl(`small`, null, `opcional · só aparecem neste celular`))),
-    ee === `cards` && cbEl(PkEscolhe, { key: oe, falta: me2 - N.length, usadas: [...k.board, ...N], onCarta: (e) => se([...N, e]) }),
+        : ee === `bet` && fe2.includes(meu.id) && cbEl(`button`, { type: `button`, className: `secondary-action wide pk-mine-add`, onClick: () => setPc(`eu`) }, `MARCAR MINHAS 2 CARTAS`, cbEl(`small`, null, `opcional · só aparecem neste celular`))),
     ee === `show` &&
       cbEl(
         `div`,
@@ -2071,7 +2072,7 @@ function Gn({ table: e, seats: t, match: n }) {
             ? cbEl(
                 F.Fragment,
                 null,
-                (0, F.jsx)(CbGo, { key: oe, disabled: N.length < me2, title: `ABRIR ${pe2[k.street].toUpperCase()}`, hint: N.length < me2 ? `Toque no número e no naipe · ${N.length} de ${me2}` : N.join(`  `), onClick: () => o(pkAbre(a, N)) }),
+                (0, F.jsx)(CbGo, { key: oe, disabled: N.length < me2, title: N.length < me2 ? (me2 === 3 ? `MARQUE AS 3 CARTAS` : `MARQUE A ${k.street === 1 ? `4ª` : `5ª`} CARTA`) : `CONFIRMAR`, hint: N.length < me2 ? `Toque no número e no naipe · ${N.length} de ${me2}` : `${N.join(`  `)} · errou? toque nela lá em cima`, onClick: () => o(pkAbre(a, N)) }),
                 cbEl(`button`, { type: `button`, className: `quiet-cancel pk-skip`, onClick: () => ae(pkAbre(a, Array(me2).fill(`?`))) }, `Continuar sem marcar as cartas`),
               )
             : ee === `show`
@@ -2084,7 +2085,7 @@ function Gn({ table: e, seats: t, match: n }) {
     (0, F.jsx)(CbCancel, { label: `Cancelar partida`, onClick: S.ask }),
     y && P && cbEl(PkAumenta, { key: oe + P, nome: T(P), min: k.cur ? k.cur + k.min : k.big, max: de2, pote: pkPote(k) + ce2, atual: k.cur, passo: k.big, aposta: k.cur > 0, onClose: () => b(!1), onOk: (e) => (b(!1), ae(pkJoga(a, `raise`, e))) }),
     pc === `eu` && k && fe2.includes(meu?.id) && cbEl(PkCartas, { key: mk, donos: [{ id: meu.id, nome: T(meu.id) }], mesa: k.board, ini: {}, onClose: () => setPc(null), onOk: (e) => (setPc(null), guarda(e[meu.id])) }),
-    pc === `todos` && ee === `show` && cbEl(PkCartas, { key: oe, donos: fe2.map((e) => ({ id: e, nome: T(e) })), mesa: k.board, ini: marcadas ?? (minhas && fe2.includes(meu?.id) ? { [meu.id]: minhas } : {}), onClose: () => setPc(null), onOk: (e) => (setPc(null), setCw({ k: oe, c: e }), se(pkQuem(k, e))) }),
+    pc === `todos` && ee === `show` && cbEl(PkCartas, { key: oe, donos: fe2.map((e) => ({ id: e, nome: T(e) })), mesa: k.board, ini: marcadas ?? (minhas && !bate && fe2.includes(meu?.id) ? { [meu.id]: minhas } : {}), onClose: () => setPc(null), onOk: (e) => (setPc(null), setCw({ k: oe, c: e }), se(pkQuem(k, e))) }),
     S.modal,
   );
 }
