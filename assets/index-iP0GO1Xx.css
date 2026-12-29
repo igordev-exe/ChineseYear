@@ -122,3 +122,19 @@
 .num-modal { max-height: calc(100dvh - 40px); overflow-y: auto; }
 .num-modal .number-grid { width: 100%; margin: 10px 0 16px; }
 .num-modal .cta-wide { flex: none; }
+/* fila de mesas */
+.other-tables { display: grid; gap: 10px; margin-top: 26px; }
+.other-tables h2 { margin: 0; font-size: 15px; font-weight: 800; color: var(--cream); }
+.other-tables button {
+  display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; padding: 10px 14px; text-align: left;
+  color: var(--cream); background: #2c050d; border: 1.5px solid #f5c84f55; border-radius: 14px; transition: transform 80ms, background 80ms;
+}
+.other-tables button:active { transform: scale(.98); background: #5a0b17; }
+.other-tables button:disabled { opacity: .6; }
+.other-tables span { flex: 1; min-width: 0; }
+.other-tables b, .other-tables small { display: block; }
+.other-tables b { font-size: 15px; }
+.other-tables small { color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+.other-tables em { flex: none; color: var(--muted); font-size: 13px; font-style: normal; font-weight: 800; }
+.other-tables em.go { padding: 8px 12px; color: var(--gold-hi); border: 1.5px solid var(--gold); border-radius: 12px; }
+.other-tables .new-table { justify-content: center; min-height: 48px; color: var(--gold-hi); background: none; border-style: dashed; font-size: 14px; font-weight: 800; }
