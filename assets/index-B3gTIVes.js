@@ -1454,8 +1454,8 @@ function Wn({ table: e, seats: t, match: n }) {
                 ? `Some as pedras que sobraram na mão da outra dupla.`
                 : `Some as pedras que sobraram na mão dos outros.`
             : T.scores[T.winner] >= T.target
-              ? `${T.sides[T.winner]} chegou em ${T.scores[T.winner]}! Fim de jogo.`
-              : `${T.sides[T.winner]} terminou na frente com ${T.scores[T.winner]}!`,
+              ? `${T.sides[T.winner]} ${/ e /.test(T.sides[T.winner]) ? `chegaram` : `chegou`} em ${T.scores[T.winner]}! Fim de jogo.`
+              : `${T.sides[T.winner]} ${/ e /.test(T.sides[T.winner]) ? `terminaram` : `terminou`} na frente com ${T.scores[T.winner]}!`,
       }),
       T.winner === null && (0, F.jsx)(`span`, { className: `form-label`, children: `1. QUEM GANHOU A RODADA?` }),
       (0, F.jsx)(`div`, {

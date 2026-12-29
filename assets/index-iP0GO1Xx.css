@@ -239,5 +239,9 @@
 .console .tr-rounds .secondary-action { min-height: 48px; padding: 6px 8px; font-size: 13px; }
 .tr-rounds .quiet-cancel { margin: 6px auto 0; }
 .console .tr-rounds .tr-go { font-family: var(--display); font-size: 18px; font-weight: 400; }
+/* A roda não cobre a fala do personagem, mesmo com nome comprido. */
+.console .roulette-felt { position: relative; min-height: 196px; }
+.console .roulette-felt .roulette-wheel { top: auto; bottom: 18px; z-index: 0; }
+.console .roulette-felt .speech { position: relative; z-index: 1; }
 .console .action-grid .reraise { grid-column: 1 / -1; min-height: 56px; }
 .console .chip-toggle.tie { display: block; margin: 14px auto 0; }
