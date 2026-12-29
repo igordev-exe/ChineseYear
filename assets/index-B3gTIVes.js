@@ -28,7 +28,7 @@ function it({ table: e, seated: t, onClick: n }) {
     ],
   });
 }
-var at=[{screen:`lobby`,label:`Lobby`,icon:`home`},{screen:`mesas`,label:`Mesas`,icon:`cards`},{screen:`ranking`,label:`Ranking`,icon:`trophy`},{screen:`carteira`,label:`Carteira`,icon:`wallet`},{screen:`perfil`,label:`Perfil`,icon:`user`}];function ot(){let{screen:e,go:t}=Be();return(0,F.jsx)(`nav`,{className:`tab-bar`,children:at.map(n=>(0,F.jsxs)(`button`,{className:e===n.screen?`active`:``,onClick:()=>t(n.screen),children:[(0,F.jsx)(`span`,{className:`tab-ico`,children:(0,F.jsx)(L,{name:n.icon})}),(0,F.jsx)(`span`,{children:n.label})]},n.screen))})}function st(e=1e3){let[t,n]=(0,_.useState)(Date.now());return(0,_.useEffect)(()=>{let t=window.setInterval(()=>n(Date.now()),e);return()=>window.clearInterval(t)},[e]),t}function ct(){let{snap:e}=I(),t=st(),n=e?new Date(e.night.countdown_to).getTime():t,r=Math.max(0,Math.floor((n-t)/1e3)),i=Math.floor(r/86400),a=Math.floor(r%86400/3600),o=Math.floor(r%3600/60),s=r%60,c=e=>String(e).padStart(2,`0`),l=i>0?[[String(i),i===1?`DIA`:`DIAS`],[c(a),`HORAS`],[c(o),`MIN`]]:[[c(a),`HORAS`],[c(o),`MIN`],[c(s),`SEG`]];return e&&r===0?(0,F.jsx)(`div`,{className:`countdown done`,children:(0,F.jsxs)(`span`,{children:[(0,F.jsx)(`b`,{children:`2027`}),(0,F.jsx)(`small`,{children:`CHEGOU!`})]})}):(0,F.jsx)(`div`,{className:`countdown`,children:l.map(([e,t],n)=>(0,F.jsxs)(`span`,{style:{display:`contents`},children:[n>0&&(0,F.jsx)(`i`,{children:`:`}),(0,F.jsxs)(`span`,{children:[(0,F.jsx)(`b`,{children:e}),(0,F.jsx)(`small`,{children:t})]})]},t))})}function lt({children:e,onClose:t,label:n,className:r=``}){return(0,F.jsx)(`div`,{className:`modal-backdrop`,onClick:t,children:(0,F.jsx)(`div`,{className:`modal ${r}`,onClick:e=>e.stopPropagation(),role:`dialog`,"aria-label":n,children:e})})}function ut({title:e,hint:t,onSubmit:n,onCancel:r}){let[i,a]=(0,_.useState)(``),[o,s]=(0,_.useState)(!1),[c,l]=(0,_.useState)(!1),u=async e=>{if(c)return;if(s(!1),e===`⌫`)return a(i.slice(0,-1));if(e===`✕`)return r();let t=(i+e).slice(0,4);if(a(t),t.length===4){l(!0);let e=await n(t).catch(()=>!1);l(!1),e||(s(!0),setTimeout(()=>a(``),350))}};return(0,F.jsxs)(lt,{onClose:r,label:e,className:`pin-modal ${o?`shake`:``}`,children:[(0,F.jsx)(Xe,{variant:`blind`,size:`sm`,label:!1}),(0,F.jsx)(`strong`,{children:e}),(0,F.jsx)(`small`,{children:o?`Senha errada. O BLIND-O tá de olho.`:c?`Conferindo…`:t}),(0,F.jsx)(`div`,{className:`pin-row`,children:[0,1,2,3].map(e=>(0,F.jsx)(`div`,{className:`${i.length>e?`filled`:``} ${o?`err`:``}`,children:i[e]?`●`:``},e))}),(0,F.jsx)(`div`,{className:`keypad`,children:[1,2,3,4,5,6,7,8,9,`✕`,0,`⌫`].map(e=>(0,F.jsx)(`button`,{className:e===`✕`||e===`⌫`?`del`:``,"aria-label":e===`✕`?`Cancelar`:e===`⌫`?`Apagar`:String(e),onClick:()=>u(e),children:e},e))})]})}function dt({title:e,text:t,confirm:n,cancel:r=`Ainda não`,mood:i=`suspicious`,onConfirm:a,onCancel:o}){return(0,F.jsxs)(lt,{onClose:o,label:e,className:`confirm-modal`,children:[(0,F.jsx)(Xe,{mood:i,size:`sm`,label:!1}),(0,F.jsx)(`strong`,{children:e}),(0,F.jsx)(`small`,{children:t}),(0,F.jsxs)(`div`,{className:`modal-actions`,children:[(0,F.jsx)(`button`,{className:`ghost`,onClick:o,children:r}),(0,F.jsx)(`button`,{className:`danger`,onClick:a,children:n})]})]})}function ft({value:e,onChange:t,steps:n=[100,500,1e3],label:r,min:i=0,allowNegative:a=!1}){return(0,F.jsxs)(`div`,{className:`amount`,children:[r&&(0,F.jsx)(`span`,{className:`amount-label`,children:r}),(0,F.jsxs)(`div`,{className:`amount-row`,children:[(0,F.jsxs)(`button`,{type:`button`,"aria-label":`Diminuir`,onClick:()=>t(a?e-n[0]:Math.max(i,e-n[0])),children:[(0,F.jsx)(`b`,{children:`−`}),(0,F.jsx)(`small`,{children:O(n[0])})]}),(0,F.jsx)(`input`,{inputMode:`numeric`,value:e===0?``:O(e),placeholder:`0`,"aria-label":r??`Valor`,onChange:e=>{let n=a&&e.target.value.trim().startsWith(`-`),r=Number(e.target.value.replace(/\D/g,``))||0;t(n?-r:r)}}),(0,F.jsxs)(`button`,{type:`button`,"aria-label":`Aumentar`,onClick:()=>t(e+n[0]),children:[(0,F.jsx)(`b`,{children:`+`}),(0,F.jsx)(`small`,{children:O(n[0])})]})]}),(0,F.jsxs)(`div`,{className:`amount-steps`,children:[[...new Set(n.slice(1))].filter(e=>e!==n[0]).map(n=>(0,F.jsxs)(`button`,{type:`button`,onClick:()=>t(e+n),children:[`+`,O(n)]},n)),e!==0&&(0,F.jsx)(`button`,{type:`button`,className:`clear`,onClick:()=>t(0),children:`Limpar`})]})]})}function pt({tone:e=`gold`,art:t,title:n,hint:r,onClick:i}){return(0,F.jsxs)(`button`,{type:`button`,className:`plaque ${e}`,onClick:i,children:[(0,F.jsx)(`span`,{className:`plaque-art`,children:t}),(0,F.jsxs)(`span`,{className:`plaque-text`,children:[(0,F.jsx)(`b`,{children:n}),r&&(0,F.jsx)(`small`,{children:r})]}),(0,F.jsx)(L,{name:`chevron`,size:18})]})}function mt({amount:e,title:t,onDone:n,ms:r=3800}){let[i]=(0,_.useState)(()=>Array.from({length:26},(e,t)=>({left:Math.random()*100,delay:Math.random()*1.1,dur:1.5+Math.random()*1.3,size:22+Math.random()*26,art:t%6==0?`chip-red`:t%9==0?`clover`:`coin`}))),a=(0,_.useRef)(n);a.current=n,(0,_.useEffect)(()=>{let e=setTimeout(()=>a.current(),r);return()=>clearTimeout(e)},[r]);let o=k(e);return(0,F.jsxs)(`div`,{className:`win-burst`,role:`status`,onClick:n,children:[(0,F.jsx)(`div`,{className:`win-rays`,"aria-hidden":!0}),i.map((e,t)=>(0,F.jsx)(`img`,{className:`win-coin`,src:He(e.art),alt:``,style:{left:`${e.left}%`,width:e.size,animationDelay:`${e.delay}s`,animationDuration:`${e.dur}s`}},t)),(0,F.jsxs)(`div`,{className:`win-card`,children:[(0,F.jsx)(Qe,{small:!0,children:t}),(0,F.jsxs)(`div`,{className:`win-tiger`,children:[(0,F.jsx)(`img`,{src:`${Ve}/cabra/sign.webp`,alt:`Cabrita comemorando`}),(0,F.jsxs)(`div`,{className:`win-sign`,children:[(0,F.jsx)(`b`,{style:{fontSize:`${Math.min(13,46/o.length)}cqw`},children:o}),(0,F.jsx)(`small`,{children:`FICHAS`})]})]})]})]})}function ht(){let{toast:e}=I();return e?(0,F.jsxs)(`div`,{className:`app-toast ${e.kind}`,role:e.kind===`err`?`alert`:`status`,children:[(0,F.jsx)(`img`,{src:e.kind===`err`?Ye(`tigre`,`angry`):Ye(`cabra`,`happy`),alt:``}),(0,F.jsx)(`span`,{children:e.text})]},e.id):null}function gt({mood:e=`sleep`,title:t,text:n,children:r}){return(0,F.jsxs)(`div`,{className:`empty-state`,children:[(0,F.jsx)(Xe,{mood:e,size:`sm`,label:!1}),(0,F.jsx)(`b`,{children:t}),n&&(0,F.jsx)(`small`,{children:n}),r]})}var _t=`capsbet:prefs`;function vt(){try{return{sons:!0,vibrar:!0,...JSON.parse(localStorage.getItem(`capsbet:prefs`)||`{}`)}}catch{return{sons:!0,vibrar:!0}}}function yt(){let{run:e}=I(),{go:t}=Be(),[n,r]=(0,_.useState)(!1);return{ask:()=>r(!0),modal:n?(0,F.jsx)(dt,{title:`Encerrar a noite?`,text:`O ranking congela, as mesas fecham, partidas em andamento são canceladas e o Rei da Fortuna é revelado pra todo mundo.`,confirm:`ENCERRAR`,onConfirm:async()=>{r(!1),await e((e,t)=>e.endNight(t),`Noite encerrada! Feliz 2027!`)!==void 0&&t(`premio`)},onCancel:()=>r(!1)}):null}}function bt(){let{go:e}=Be(),{snap:t,run:n}=I(),[r,i]=(0,_.useState)(null),[a,o]=(0,_.useState)(0),[s,c]=(0,_.useState)(1),[l,u]=(0,_.useState)(``),[d,f]=(0,_.useState)(!1),[p,m]=(0,_.useState)(null),h=Re(),[g,v]=(0,_.useState)(null),y=g===null?null:x(g),b=yt(),S=st(3e4);if(!t)return null;let C=ue(t),T=new Map(t.players.map(e=>[e.id,e.name])),E=t.rebuys.filter(e=>e.status===`pendente`),D=t.matches.filter(e=>e.status===`pendente`),te=Math.max(0,new Date(t.night.countdown_to).getTime()-S);return(0,F.jsxs)(`main`,{className:`screen`,children:[(0,F.jsx)(R,{title:`Painel da Banca`,onBack:()=>e(`config`)}),(0,F.jsxs)(`div`,{className:`admin-alert`,children:[(0,F.jsx)(Xe,{mood:C.pending?`angry`:`happy`,size:`sm`,label:!1}),(0,F.jsxs)(`div`,{children:[(0,F.jsx)(`b`,{children:C.pending?`${C.pending} ${C.pending===1?`pedido`:`pedidos`} na fila`:`Fila zerada`}),(0,F.jsx)(`span`,{children:C.pending?`A misericórdia está nas suas mãos.`:`A banca pode tomar um espumante.`})]})]}),(0,F.jsx)(`div`,{className:`admin-grid`,children:[[String(C.players),`Jogadores`],[`${C.activeTables}/${C.totalTables}`,`Mesas abertas`],[O(C.chips),`Fichas em jogo`],[te?te>=864e5?`${Math.floor(te/864e5)}d ${Math.floor(te%864e5/36e5)}h`:`${String(Math.floor(te/36e5)).padStart(2,`0`)}:${String(Math.floor(te%36e5/6e4)).padStart(2,`0`)}`:`2027!`,`Até a virada`]].map(e=>(0,F.jsxs)(`div`,{children:[(0,F.jsx)(`b`,{children:e[0]}),(0,F.jsx)(`span`,{children:e[1]})]},e[1]))}),(0,F.jsx)(`h2`,{className:`subheading`,children:`Pedidos de fichas`}),E.length?E.map(e=>(0,F.jsxs)(`div`,{className:`approval`,children:[(0,F.jsx)(et,{name:T.get(e.player_id)??`?`,size:`sm`}),(0,F.jsxs)(`b`,{children:[A(T.get(e.player_id)??`?`),` · `,O(e.amount),(0,F.jsx)(`small`,{children:ee(e.created_at,S)})]}),(0,F.jsx)(`button`,{onClick:()=>n((t,n)=>t.decideRebuy(n,e.id,!1),`Negado. Sem dó.`),children:`NEGAR`}),(0,F.jsx)(`button`,{className:`approve`,onClick:()=>n((t,n)=>t.decideRebuy(n,e.id,!0),`Aprovado! Entregue as fichas.`),children:`APROVAR`})]},e.id)):(0,F.jsx)(`p`,{className:`muted`,children:`Ninguém implorando por enquanto.`}),(0,F.jsx)(`h2`,{className:`subheading`,children:`Partidas pra conferir`}),D.length?D.map(e=>(0,F.jsxs)(`div`,{className:`approval match`,children:[(0,F.jsx)(rt,{game:e.game}),(0,F.jsxs)(`b`,{children:[w[e.game],(0,F.jsx)(`small`,{children:Object.entries(e.deltas).map(([e,t])=>`${A(T.get(e)??`?`)} ${k(t)}`).join(` · `)}),e.note&&(0,F.jsxs)(`small`,{className:`note`,children:[`“`,e.note,`” · por `,A(T.get(e.created_by??``)??`?`)]})]}),(0,F.jsx)(`button`,{onClick:()=>n((t,n)=>t.decideMatch(n,e.id,!1),`Partida recusada.`),children:`NEGAR`}),(0,F.jsx)(`button`,{className:`approve`,onClick:()=>n((t,n)=>t.decideMatch(n,e.id,!0),`Partida valendo!`),children:`APROVAR`})]},e.id)):(0,F.jsx)(`p`,{className:`muted`,children:`Nenhum registro manual esperando.`}),(0,F.jsx)(`h2`,{className:`subheading`,children:`Mesas`}),(0,F.jsx)(`p`,{className:`muted`,children:`Mesa travada? Desligue e ligue de novo: o jogo é cancelado, sem ninguém pagar.`}),(0,F.jsx)(`div`,{className:`config-list`,children:t.tables.map(e=>(0,F.jsxs)(`div`,{className:`duo-toggle table-toggle`,children:[(0,F.jsxs)(`span`,{className:`tt-name`,children:[(0,F.jsx)(rt,{game:e.game}),(0,F.jsxs)(`span`,{children:[(0,F.jsx)(`b`,{children:e.name}),(0,F.jsxs)(`small`,{children:[tt[e.status],` · `,ce(t,e.id).length,` sentados`,fe(t,e,S)!==null&&(0,F.jsxs)(`em`,{className:`idle-tag`,children:[` · parada há `,fe(t,e,S),` min`]})]})]})]}),(0,F.jsx)(`button`,{className:e.status===`fechada`?`off`:`on`,"aria-label":`${e.status===`fechada`?`Abrir`:`Fechar`} ${e.name}`,"aria-pressed":e.status!==`fechada`,onClick:()=>n((t,n)=>t.setTableStatus(n,e.id,e.status===`fechada`?`aberta`:`fechada`),e.status===`fechada`?`Mesa aberta.`:`Mesa fechada.`),children:(0,F.jsx)(`i`,{})})]},e.id))}),(0,F.jsx)(`h2`,{className:`subheading`,children:`Jogadores e saldos`}),(0,F.jsx)(`div`,{className:`rank-list admin-players`,children:re(t).map(e=>{let n=t.players.find(t=>t.id===e.id);return(0,F.jsxs)(`button`,{onClick:()=>{i(n),o(0),c(1),u(``)},children:[(0,F.jsx)(`b`,{children:e.rank}),(0,F.jsx)(et,{name:n.name,size:`sm`}),(0,F.jsxs)(`span`,{children:[(0,F.jsx)(`strong`,{children:n.name}),(0,F.jsxs)(`small`,{children:[O(n.balance),` fichas · `,n.games,` jogos · `,n.rebuys,` re-buys`]})]}),(0,F.jsx)(`em`,{children:`AJUSTAR`})]},e.id)})}),!t.players.length&&(0,F.jsx)(gt,{title:`Ninguém entrou ainda`}),(0,F.jsx)(`h2`,{className:`subheading`,children:`A noite`}),(0,F.jsxs)(`div`,{className:`config-list`,children:[(0,F.jsxs)(`button`,{onClick:()=>v(h.kit),children:[(0,F.jsx)(`span`,{className:`sc-ico`,children:(0,F.jsx)(Ze,{name:`chip-red`})}),(0,F.jsxs)(`span`,{children:[(0,F.jsxs)(`b`,{children:[`Fichas iniciais: `,O(h.kit)]}),(0,F.jsx)(`small`,{children:`Apostas mínimas e recompra saem daqui`})]}),(0,F.jsx)(L,{name:`chevron`,size:18})]}),(0,F.jsxs)(`label`,{className:`duo-toggle`,children:[(0,F.jsxs)(`span`,{children:[(0,F.jsx)(`b`,{children:`Horário da virada`}),(0,F.jsx)(`small`,{children:`Contagem de todo mundo usa isso`})]}),(0,F.jsx)(`input`,{type:`datetime-local`,className:`dt-input`,value:(e=>{let t=new Date(e);return new Date(t.getTime()-t.getTimezoneOffset()*6e4).toISOString().slice(0,16)})(t.night.countdown_to),onChange:e=>e.target.value&&n((t,n)=>t.setCountdown(n,new Date(e.target.value).toISOString()),`Horário atualizado.`)})]}),(0,F.jsxs)(`button`,{onClick:()=>f(!0),children:[(0,F.jsx)(`span`,{className:`sc-ico`,children:(0,F.jsx)(L,{name:`lock`,size:20})}),(0,F.jsxs)(`span`,{children:[(0,F.jsx)(`b`,{children:`Trocar senha da banca`}),(0,F.jsx)(`small`,{children:`Vale pra todos os organizadores`})]}),(0,F.jsx)(L,{name:`chevron`,size:18})]}),t.night.status===`aberta`?(0,F.jsxs)(`button`,{className:`hot`,onClick:b.ask,children:[(0,F.jsx)(`span`,{className:`sc-ico`,children:(0,F.jsx)(L,{name:`trophy`,size:20})}),(0,F.jsxs)(`span`,{children:[(0,F.jsx)(`b`,{children:`Encerrar a noite`}),(0,F.jsx)(`small`,{children:`Revela o Rei da Fortuna`})]}),(0,F.jsx)(L,{name:`chevron`,size:18})]}):(0,F.jsxs)(`button`,{onClick:()=>n((e,t)=>e.reopenNight(t),`Noite reaberta. A farra continua.`),children:[(0,F.jsx)(`span`,{className:`sc-ico`,children:(0,F.jsx)(L,{name:`spark`,size:20})}),(0,F.jsxs)(`span`,{children:[(0,F.jsx)(`b`,{children:`Reabrir a noite`}),(0,F.jsx)(`small`,{children:`Destrava as mesas de novo`})]}),(0,F.jsx)(L,{name:`chevron`,size:18})]})]}),r&&(0,F.jsxs)(lt,{onClose:()=>i(null),label:`Ajustar saldo`,className:`adjust-modal`,children:[(0,F.jsx)(et,{name:r.name,size:`md`}),(0,F.jsx)(`strong`,{children:r.name}),(0,F.jsxs)(`small`,{children:[`Saldo atual: `,O(r.balance),` fichas`]}),(0,F.jsxs)(`div`,{className:`segmented`,children:[(0,F.jsx)(`button`,{className:s>0?`active`:``,onClick:()=>c(1),children:`Dar fichas`}),(0,F.jsx)(`button`,{className:s<0?`active`:``,onClick:()=>c(-1),children:`Tirar fichas`})]}),(0,F.jsx)(ft,{value:a,onChange:e=>o(Math.max(0,e)),steps:h.steps}),(0,F.jsx)(`small`,{className:`why`,children:`Por quê? (aparece no extrato)`}),(0,F.jsx)(`div`,{className:`filter-pills reasons`,children:[`Comprou fichas`,`Devolveu fichas`,`Correção`].map(e=>(0,F.jsx)(`button`,{className:l===e?`active`:``,onClick:()=>u(e),children:e},e))}),(0,F.jsx)(`input`,{className:`note-input`,placeholder:`Ou escreva outro motivo`,value:l,maxLength:80,onChange:e=>u(e.target.value)}),(!a||l.trim().length<3)&&(0,F.jsx)(`small`,{className:`need`,children:a?`Escolha ou escreva o motivo.`:`Coloque a quantidade de fichas.`}),(0,F.jsxs)(`div`,{className:`modal-actions`,children:[(0,F.jsx)(`button`,{className:`ghost`,onClick:()=>i(null),children:`Cancelar`}),(0,F.jsxs)(`button`,{className:`danger`,disabled:!a||l.trim().length<3,onClick:async()=>{await n((e,t)=>e.adjustBalance(t,r.id,s*a,l.trim()),`Saldo ajustado: ${k(s*a)}`)!==void 0&&i(null)},children:[s<0?`TIRAR`:`DAR`,` `,O(a)]})]}),(0,F.jsx)(pt,{tone:`dark`,art:(0,F.jsx)(L,{name:`lock`,size:18}),title:`Esqueceu o PIN?`,hint:`Criar um PIN novo`,onClick:()=>{m(r),i(null)}}),r.photo_at&&(0,F.jsx)(pt,{tone:`dark`,art:(0,F.jsx)(L,{name:`x`,size:18}),title:`Remover a foto`,hint:`Se for imprópria`,onClick:async()=>{await n((e,t)=>e.setPhoto(t,r.id,null),`Foto removida.`)!==void 0&&i(null)}})]}),y&&g!==null&&(0,F.jsxs)(lt,{onClose:()=>v(null),label:`Fichas iniciais`,className:`adjust-modal`,children:[(0,F.jsx)(`strong`,{children:`Fichas iniciais`}),(0,F.jsx)(`small`,{children:`Com quantas fichas cada um começa a noite?`}),(0,F.jsx)(ft,{value:g,onChange:v,steps:[10,50,100]}),(0,F.jsx)(`div`,{className:`plan-list`,children:[[`Recompra grátis`,y.free],[`Recompra com a banca`,y.extra],[`Mínima da roleta`,y.min.roleta],[`Mínima do 21`,y.min[21]],[`Mínima do dominó`,y.min.domino],[`Mínima do truco`,y.min.truco],[`Entrada do poker`,y.buyIn]].map(([e,t])=>(0,F.jsxs)(`div`,{children:[(0,F.jsx)(`span`,{children:e}),(0,F.jsx)(`b`,{children:O(t)})]},e))}),(0,F.jsx)(`small`,{children:g<10?`O mínimo é 10 fichas.`:`Quem já entrou também passa a ter começado com esse valor. Ganhos e perdas continuam.`}),(0,F.jsxs)(`div`,{className:`modal-actions`,children:[(0,F.jsx)(`button`,{className:`ghost`,onClick:()=>v(null),children:`Cancelar`}),(0,F.jsx)(`button`,{className:`danger`,disabled:g<10||g>1e6,onClick:async()=>{await n((e,t)=>e.setChips(t,g,y.free,y.extra),`Pronto! Todo mundo começa com ${O(g)}.`)!==void 0&&v(null)},children:`SALVAR`})]})]}),p&&(0,F.jsx)(ut,{title:`PIN novo · ${A(p.name)}`,hint:`Passe o celular pra ${A(p.name)} digitar 4 números.`,onSubmit:async e=>{let t=await n((t,n)=>t.resetPlayerPin(n,p.id,e),`PIN trocado! ${A(p.name)} já pode entrar.`);return m(null),t!==void 0},onCancel:()=>m(null)}),d&&(0,F.jsx)(ut,{title:`Nova senha da banca`,hint:`Digite os 4 números novos.`,onSubmit:async e=>{let t=await n((t,n)=>t.changeBancaPin(n,e),`Senha trocada pra ${e}. Avise os outros organizadores.`);return f(!1),t!==void 0},onCancel:()=>f(!1)}),b.modal]})}function xt(){let{go:e}=Be(),{banca:t,setBanca:n,run:r,backend:i,logout:a,snap:o}=I(),[s,c]=(0,_.useState)(!1),[l,u]=(0,_.useState)(vt),d=yt();(0,_.useEffect)(()=>{localStorage.setItem(_t,JSON.stringify(l))},[l]);let f=[{title:`Controle da noite`,rows:[{screen:`telao`,label:`Telão ao vivo`,hint:`Ranking e contagem pra TV da festa`,icon:`spark`,hot:!0},{screen:`banca`,label:`Painel da Banca`,hint:`Re-buys, partidas, mesas e saldos`,sprite:`dealer-btn`},o?.night.status===`encerrada`?{screen:`premio`,label:`Rei da Fortuna`,hint:`A noite já acabou: ver o pódio`,icon:`trophy`}:{screen:`premio`,label:`Encerrar a noite`,hint:`Revela o Rei da Fortuna`,icon:`trophy`,action:d.ask}]},{title:`Mesas e partidas`,rows:[{screen:`mesas`,label:`Abrir qualquer mesa`,hint:`A banca entra no dealer sem sentar`,sprite:`card-A-P`},{screen:`registro`,label:`Lançar partida manual`,hint:`Entra direto, sem fila`,icon:`plus`},{screen:`jogos`,label:`Coleção de jogos`,hint:`Jogos e recordes da noite`,sprite:`die`}]}];return(0,F.jsxs)(`main`,{className:`screen`,children:[(0,F.jsx)(R,{title:`Configurações`,onBack:()=>e(`perfil`)}),t?(0,F.jsxs)(`section`,{className:`org-hero open`,children:[(0,F.jsx)(Xe,{variant:`blind`,size:`sm`}),(0,F.jsxs)(`div`,{children:[(0,F.jsx)(`span`,{className:`tag green`,children:`🔓 DESBLOQUEADO`}),(0,F.jsx)(`strong`,{children:`Controle da Banca`}),(0,F.jsx)(`small`,{children:`Cuidado: aqui mexe no dinheiro de todo mundo.`})]}),(0,F.jsx)(`button`,{className:`lock-btn`,onClick:()=>{n(!1),r((e,t)=>e.bancaLock(t))},children:`Trancar`})]}):(0,F.jsxs)(`button`,{className:`org-hero locked`,onClick:()=>c(!0),children:[(0,F.jsx)(Xe,{variant:`blind`,size:`sm`}),(0,F.jsxs)(`div`,{children:[(0,F.jsx)(`span`,{className:`tag`,children:`🔒 ÁREA DOS ORGANIZADORES`}),(0,F.jsx)(`strong`,{children:`Controle da Banca`}),(0,F.jsx)(`small`,{children:`Telão, re-buys, saldos e encerrar a noite. Toque e digite a senha da banca.`})]}),(0,F.jsx)(L,{name:`chevron`,size:18})]}),t&&f.map(t=>(0,F.jsxs)(`section`,{children:[(0,F.jsx)(`h2`,{className:`subheading`,children:t.title}),(0,F.jsx)(`div`,{className:`config-list`,children:t.rows.map(t=>(0,F.jsxs)(`button`,{className:t.hot?`hot`:``,onClick:()=>t.action?t.action():e(t.screen),children:[(0,F.jsx)(`span`,{className:`sc-ico`,children:t.sprite?(0,F.jsx)(Ze,{name:t.sprite}):(0,F.jsx)(L,{name:t.icon,size:20})}),(0,F.jsxs)(`span`,{children:[(0,F.jsx)(`b`,{children:t.label}),(0,F.jsx)(`small`,{children:t.hint})]}),(0,F.jsx)(L,{name:`chevron`,size:18})]},t.label))})]},t.title)),(0,F.jsx)(`h2`,{className:`subheading`,children:`Preferências`}),(0,F.jsx)(`div`,{className:`config-list prefs`,children:[[`sons`,`Sons do cassino`,`Moedinha quando você ganha`],[`vibrar`,`Vibrar ao ganhar`,`Celular treme de emoção`]].map(([e,t,n])=>(0,F.jsxs)(`div`,{className:`duo-toggle`,children:[(0,F.jsxs)(`span`,{children:[(0,F.jsx)(`b`,{children:t}),(0,F.jsx)(`small`,{children:n})]}),(0,F.jsx)(`button`,{className:l[e]?`on`:`off`,onClick:()=>u({...l,[e]:!l[e]}),"aria-label":t,"aria-pressed":l[e],children:(0,F.jsx)(`i`,{})})]},e))}),(0,F.jsx)(`h2`,{className:`subheading`,children:`Sessão`}),(0,F.jsxs)(`div`,{className:`config-list`,children:[(0,F.jsxs)(`button`,{onClick:async()=>{await a(),e(`entrada`,{replace:!0})},children:[(0,F.jsx)(`span`,{className:`sc-ico`,children:(0,F.jsx)(L,{name:`logout`,size:20})}),(0,F.jsxs)(`span`,{children:[(0,F.jsx)(`b`,{children:`Sair · trocar de jogador`}),(0,F.jsx)(`small`,{children:`Volta pra tela de login (nome + PIN)`})]}),(0,F.jsx)(L,{name:`chevron`,size:18})]}),(0,F.jsxs)(`button`,{onClick:()=>e(`splash`),children:[(0,F.jsx)(`span`,{className:`sc-ico`,children:(0,F.jsx)(L,{name:`home`,size:20})}),(0,F.jsxs)(`span`,{children:[(0,F.jsx)(`b`,{children:`Tela de abertura`}),(0,F.jsx)(`small`,{children:`Mostra o splash com a contagem`})]}),(0,F.jsx)(L,{name:`chevron`,size:18})]})]}),(0,F.jsxs)(`p`,{className:`fake-note`,children:[i?.mode===`supabase`?`Conectado ao servidor da festa`:`Modo demonstração: dados só neste aparelho`,` · CAPS BET 2027 · fichas sem valor real`]}),s&&(0,F.jsx)(ut,{title:`Senha da banca`,hint:`Só organizadores. Digite os 4 dígitos.`,onSubmit:async e=>{let t=await r((t,n)=>t.bancaUnlock(n,e));return t&&(n(!0),c(!1)),!!t},onCancel:()=>c(!1)}),d.modal]})}function St(){let{go:e}=Be(),{snap:t,banca:n}=I(),[r,i]=(0,_.useState)(null),a=(0,_.useRef)(void 0);if((0,_.useEffect)(()=>{if(!t)return;let e=me(t);a.current!==void 0&&e&&e.matchId!==a.current&&i(e),a.current=e?.matchId??null},[t]),!t)return null;let o=re(t).slice(0,6),s=se(t,6),c=t.tables.filter(e=>e.status===`em_jogo`),l=t.night.status===`encerrada`;return(0,F.jsxs)(`main`,{className:`big-screen`,children:[(0,F.jsx)(`img`,{className:`tv-garland`,src:Ue(`garland`),alt:``}),(0,F.jsx)(`button`,{className:`floating-back`,onClick:()=>e(n?`config`:`lobby`),"aria-label":`Voltar`,children:(0,F.jsx)(L,{name:`back`})}),(0,F.jsxs)(`div`,{className:`tv-logo`,children:[`CAPS `,(0,F.jsx)(`b`,{children:`BET`}),(0,F.jsx)(`span`,{children:l?`FIM DE NOITE`:`AO VIVO`})]}),(0,F.jsxs)(`section`,{children:[(0,F.jsxs)(`div`,{children:[(0,F.jsx)(`span`,{children:l?`REI DA FORTUNA`:`A VIRADA VEM AÍ`}),l&&o[0]?(0,F.jsxs)(`div`,{className:`tv-champion`,children:[(0,F.jsx)(et,{name:o[0].name,rank:1,size:`lg`}),(0,F.jsx)(`b`,{children:o[0].name}),(0,F.jsxs)(`small`,{children:[O(o[0].score),` fichas`]})]}):(0,F.jsx)(ct,{})]}),(0,F.jsx)(Xe,{mood:`kick`,size:`lg`})]}),(0,F.jsxs)(`div`,{className:`tv-columns`,children:[(0,F.jsxs)(`div`,{children:[(0,F.jsx)(`h2`,{children:`RANKING DOS MILIONÁRIOS*`}),o.map(e=>(0,F.jsxs)(`div`,{className:`tv-rank`,children:[(0,F.jsx)(`strong`,{children:e.rank}),(0,F.jsx)(et,{name:e.name,rank:e.rank<=3?e.rank:0}),(0,F.jsx)(`b`,{children:e.name}),(0,F.jsx)(`span`,{children:O(e.score)})]},e.id)),!o.length&&(0,F.jsx)(`p`,{className:`muted`,children:`Esperando a galera entrar…`})]}),(0,F.jsxs)(`div`,{children:[(0,F.jsx)(`h2`,{children:`ÚLTIMAS FORTUNAS`}),s[0]?(0,F.jsxs)(`div`,{className:`big-win`,children:[`+`,O(s[0].amount),` `,(0,F.jsxs)(`small`,{children:[A(s[0].name).toUpperCase(),` · `,w[s[0].game].toUpperCase()]})]}):(0,F.jsx)(`p`,{className:`muted`,children:`Nenhuma partida fechada ainda.`}),s.slice(1).map(e=>(0,F.jsxs)(`div`,{className:`feed`,children:[A(e.name),` no `,w[e.game],` `,(0,F.jsxs)(`b`,{children:[`+`,O(e.amount)]})]},e.id)),c.length>0&&(0,F.jsx)(`div`,{className:`tv-live`,children:c.map(e=>(0,F.jsxs)(`span`,{children:[(0,F.jsx)(`i`,{}),` `,w[e.game],` rolando`]},e.id))})]})]}),r&&(0,F.jsx)(mt,{amount:r.amount,title:r.names.toUpperCase(),ms:6e3,onDone:()=>i(null)},r.matchId),(0,F.jsx)(`footer`,{children:`*milionários em amizade, talvez.`})]})}function Ct(){let{go:e}=Be(),{snap:t}=I();if(!t)return null;let[n,r,i]=re(t);return(0,F.jsxs)(`main`,{className:`prize-screen`,children:[(0,F.jsx)(`img`,{className:`splash-garland`,src:Ue(`garland`),alt:``}),(0,F.jsx)(`img`,{className:`prize-fireworks`,src:Ue(`fireworks`),alt:``}),(0,F.jsx)(`span`,{className:`year`,children:`FELIZ 2027!`}),(0,F.jsxs)(Qe,{children:[`REI DA`,(0,F.jsx)(`br`,{}),`FORTUNA`]}),(0,F.jsx)(Xe,{mood:`kick`,size:`lg`,label:!1}),n?(0,F.jsxs)(`div`,{className:`champion`,children:[(0,F.jsx)(et,{name:n.name,rank:1,size:`lg`}),(0,F.jsx)(`b`,{children:n.name.toUpperCase()}),(0,F.jsxs)(`span`,{children:[O(n.score),` FICHAS`]})]}):(0,F.jsx)(`p`,{children:`Ninguém jogou. Que noite.`}),(r||i)&&(0,F.jsx)(`div`,{className:`prize-runners`,children:[r,i].filter(Boolean).map(e=>(0,F.jsxs)(`span`,{children:[(0,F.jsxs)(`b`,{children:[e.rank,`º`]}),` `,e.name,` · `,O(e.score)]},e.id))}),(0,F.jsxs)(`p`,{children:[`Campeão oficial da noite.`,(0,F.jsx)(`br`,{}),`Auditoria completamente inexistente.`]}),(0,F.jsx)(`button`,{className:`gold-button`,onClick:()=>e(`ranking`),children:`VER PÓDIO FINAL`}),(0,F.jsx)(`img`,{className:`splash-waves`,src:Ue(`waves-red`),alt:``})]})}var wt=[`A`,`2`,`3`,`4`,`5`,`6`,`7`,`8`,`9`,`10`,`J`,`Q`,`K`];function Tt(e){return e===`A`?11:e===`J`||e===`Q`||e===`K`?10:Number(e)}function Et(e){let t=0,n=0;for(let r of e)t+=Tt(r),r===`A`&&n++;for(;t>21&&n>0;)t-=10,n--;return{total:t,soft:n>0,blackjack:e.length===2&&t===21,bust:t>21}}function Dt(e){return Et(e).total<17}function Ot(e,t){let n=Et(e),r=Et(t);return n.bust?`bust`:n.blackjack&&!r.blackjack?`blackjack`:r.blackjack&&!n.blackjack?`lose`:n.blackjack&&r.blackjack?`push`:r.bust||n.total>r.total?`win`:n.total<r.total?`lose`:`push`}function kt(e,t,n,r=!1){let i=Ot(e,t),a=r?n*2:n;switch(i){case`blackjack`:return{outcome:i,delta:Math.floor(n*1.5)};case`win`:return{outcome:i,delta:a};case`push`:return{outcome:i,delta:0};default:return{outcome:i,delta:-a}}}function At(e){return e.length===2&&!Et(e).bust}function jt(e,t=!1,n=!1){return e.length>=2&&(t||Et(e).total>=21||n&&e.length>=3)}function Mt(e){let t=t=>e.hands[t]??[],n=e.players.find(e=>t(e).length<2);if(n)return{who:n,step:`inicial`};if(e.dealer.length<1)return{who:`dealer`,step:`casa-aberta`};let r=e.players.find(n=>!jt(t(n),e.stood[n],e.doubled[n]));return r?{who:r,step:`jogada`}:e.players.length>0&&e.players.every(e=>Et(t(e)).bust)?{who:null,step:`fim`}:e.dealer.length<2||Dt(e.dealer)?{who:`dealer`,step:`casa`}:{who:null,step:`fim`}}function Nt(e,t=100,n=!0){if(e.length<2)throw Error(`Precisa de pelo menos 2 lados`);return{sides:e,scores:e.map(()=>0),target:t,roundToFive:n,winner:null,log:[]}}function Pt(e,t){return t?Math.floor(e/5)*5:e}function Ft(e,t,n,r=`bateu`){if(e.winner!==null)throw Error(`Partida encerrada`);if(t<0||t>=e.sides.length)throw Error(`Lado inválido`);if(n<0)throw Error(`Pontos inválidos`);let i=Pt(n,e.roundToFive),a=[...e.scores];a[t]+=i;let o=a[t]>=e.target?t:null;return{...e,scores:a,winner:o,log:[...e.log,`${e.sides[t]} ${r} (+${i})`]}}var It=[{sb:50,bb:100},{sb:100,bb:200},{sb:200,bb:400},{sb:300,bb:600},{sb:500,bb:1e3},{sb:1e3,bb:2e3}];function Lt(e,t,n=15,r=It){let i=Math.max(0,t-e),a=Math.min(r.length-1,Math.floor(i/(n*6e4))),o=a<r.length-1?e+(a+1)*n*6e4:null;return{index:a,level:r[a],nextAt:o}}function Rt(e,t){if(e<2)throw Error(`Precisa de 2 jogadores`);return e===2?{dealer:t,sb:t,bb:(t+1)%2}:{dealer:t,sb:(t+1)%e,bb:(t+2)%e}}var zt=new Set([1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36]),Bt={numero:`Número`,vermelho:`Vermelho`,preto:`Preto`,par:`Par`,impar:`Ímpar`,baixo:`1 a 18`,alto:`19 a 36`,duzia:`Dúzia`,coluna:`Coluna`},Vt={numero:35,duzia:2,coluna:2,vermelho:1,preto:1,par:1,impar:1,baixo:1,alto:1};function Ht(e){return e===0?`verde`:zt.has(e)?`vermelho`:`preto`}function Ut(e){return!(e.amount>0)||!Number.isInteger(e.amount)?!1:e.type===`numero`?Number.isInteger(e.value)&&e.value>=0&&e.value<=36:e.type===`duzia`||e.type===`coluna`?e.value===1||e.value===2||e.value===3:!0}function Wt(e,t){if(e.type===`numero`)return e.value===t;if(t===0)return!1;switch(e.type){case`vermelho`:return zt.has(t);case`preto`:return!zt.has(t);case`par`:return t%2==0;case`impar`:return t%2==1;case`baixo`:return t<=18;case`alto`:return t>=19;case`duzia`:return Math.ceil(t/12)===e.value;case`coluna`:return(t-1)%3+1===e.value}return!1}function Gt(e,t){let n={};for(let r of e){let e=Wt(r,t)?r.amount*Vt[r.type]:-r.amount;n[r.player]=(n[r.player]||0)+e}return n}function z(e=Kt){return e(37)}function Kt(e){let t=new Uint32Array(1),n=Math.floor(4294967296/e)*e;do crypto.getRandomValues(t);while(t[0]>=n);return t[0]%e}function qt(e,t,n){if(!(n>0))throw Error(`Aposta inválida`);if(t<0||t>=e.length)throw Error(`Vencedor inválido`);let r={},i=e[t];if(!i.length)throw Error(`Time vencedor vazio`);let a=0;e.forEach((e,i)=>{if(i!==t)for(let t of e)r[t]=-n,a+=n});let o=Math.floor(a/i.length);return i.forEach((e,t)=>{r[e]=o+(t===0?a-o*i.length:0)}),r}var Jt=[1,3,6,9,12],Yt={1:`Mão normal`,3:`Truco`,6:`Seis`,9:`Nove`,12:`Doze`};function Xt(e=12){return{scores:[0,0],target:e,handValue:1,pending:null,lastRaiseBy:null,winner:null,log:[]}}var Zt=e=>+(e===0);function Qt(e){let t=e.scores.map(t=>t===e.target-1);return t[0]&&t[1]?`ferro`:t[0]||t[1]?`onze`:`normal`}function $t(e){return Qt(e)===`onze`?3:1}function en(e){let t=Jt.indexOf(e);return t>=0&&t<Jt.length-1?Jt[t+1]:null}function tn(e,t){return e.winner!==null||e.pending||Qt(e)!==`normal`||e.lastRaiseBy===t?!1:en(e.handValue)!==null}function nn(e,t){if(!tn(e,t))throw Error(`Não pode pedir agora`);let n=en(e.handValue);return{...e,pending:{by:t,value:n},log:[...e.log,`Dupla ${t===0?`A`:`B`} pediu ${Yt[n]}`]}}function rn(e){if(!e.pending)throw Error(`Nada para aceitar`);return{...e,handValue:e.pending.value,lastRaiseBy:e.pending.by,pending:null,log:[...e.log,`Aceitou: vale ${e.pending.value}`]}}function an(e){if(!e.pending)throw Error(`Nada para correr`);let t=e.pending.by;return cn({...e,pending:null},t,e.handValue,`Correu: Dupla ${t===0?`A`:`B`} leva ${e.handValue}`)}function on(e,t){if(Qt(e)!==`onze`||e.scores[t]!==e.target-1)throw Error(`Só a dupla com 11 pode correr da mão de onze`);return cn(e,Zt(t),1,`Dupla ${t===0?`A`:`B`} correu da mão de onze`)}function sn(e,t){if(e.winner!==null)throw Error(`Partida encerrada`);if(e.pending)throw Error(`Responda o pedido antes`);return cn(e,t,e.handValue,`Dupla ${t===0?`A`:`B`} ganhou a mão (+${e.handValue})`)}function cn(e,t,n,r){let i=[...e.scores];i[t]=Math.min(e.target,i[t]+n);let a=i[t]>=e.target?t:null,o={...e,scores:i,winner:a,pending:null,lastRaiseBy:null,log:[...e.log,r]};return{...o,handValue:a===null?$t(o):e.handValue}}var ln=250,un=256,dn=(e,t)=>ln/Math.min(e.img.naturalWidth,e.img.naturalHeight)*t;function fn(e,t){let n=dn(e,t.zoom),r=(e,t)=>Math.min(0,Math.max(ln-t*n,e));return{zoom:t.zoom,x:r(t.x,e.img.naturalWidth),y:r(t.y,e.img.naturalHeight)}}function pn({onClose:e}){let{me:t,run:n,notify:r}=I(),[i,a]=(0,_.useState)(null),[o,s]=(0,_.useState)({x:0,y:0,zoom:1}),[c,l]=(0,_.useState)(!1),u=(0,_.useRef)(null),d=(0,_.useRef)(null),f=(0,_.useRef)(null);if((0,_.useEffect)(()=>()=>{i&&URL.revokeObjectURL(i.url)},[i]),!t)return null;let p=e=>{let t=e.target.files?.[0];if(e.target.value=``,!t)return;let n=URL.createObjectURL(t),i=new Image;i.onload=()=>{let e={img:i,url:n},t=dn(e,1);s(fn(e,{zoom:1,x:(ln-i.naturalWidth*t)/2,y:(ln-i.naturalHeight*t)*.35})),a(e)},i.onerror=()=>{URL.revokeObjectURL(n),r(`err`,`Não consegui abrir essa foto. Tente outra.`)},i.src=n},m=e=>{if(!i)return;let t=e/o.zoom,n=ln/2;s(fn(i,{zoom:e,x:n-(n-o.x)*t,y:n-(n-o.y)*t}))},h=async(r,i)=>{l(!0);let a=await n((e,n)=>e.setPhoto(n,t.id,r),i);l(!1),a!==void 0&&e()};return(0,F.jsxs)(lt,{onClose:c?()=>{}:e,label:`Sua foto`,className:`photo-modal`,children:[(0,F.jsx)(`strong`,{children:i?`Ajuste sua foto`:`Sua foto`}),(0,F.jsx)(`input`,{ref:u,type:`file`,accept:`image/*`,capture:`user`,hidden:!0,onChange:p}),(0,F.jsx)(`input`,{ref:d,type:`file`,accept:`image/*`,hidden:!0,onChange:p}),i?(0,F.jsxs)(F.Fragment,{children:[(0,F.jsx)(`div`,{className:`photo-crop`,style:{width:ln,height:ln},onPointerDown:e=>{e.currentTarget.setPointerCapture(e.pointerId),f.current={px:e.clientX,py:e.clientY,x:o.x,y:o.y}},onPointerMove:e=>{let t=f.current;t&&s(fn(i,{zoom:o.zoom,x:t.x+e.clientX-t.px,y:t.y+e.clientY-t.py}))},onPointerUp:()=>{f.current=null},onPointerCancel:()=>{f.current=null},children:(0,F.jsx)(`img`,{src:i.url,alt:`Prévia da sua foto`,draggable:!1,style:{width:i.img.naturalWidth*dn(i,o.zoom),transform:`translate(${o.x}px, ${o.y}px)`}})}),(0,F.jsx)(`small`,{children:`Arraste pra centralizar o rosto`}),(0,F.jsxs)(`label`,{className:`photo-zoom`,children:[(0,F.jsx)(L,{name:`minus`,size:16}),(0,F.jsx)(`input`,{type:`range`,min:1,max:4,step:.02,value:o.zoom,"aria-label":`Aproximar a foto`,onChange:e=>m(Number(e.target.value))}),(0,F.jsx)(L,{name:`plus`,size:16})]}),(0,F.jsxs)(`div`,{className:`modal-actions`,children:[(0,F.jsx)(`button`,{className:`ghost`,disabled:c,onClick:()=>a(null),children:`Trocar`}),(0,F.jsx)(`button`,{className:`gold-button`,disabled:c,onClick:()=>{if(!i)return;let e=dn(i,o.zoom),t=ln/e,n=document.createElement(`canvas`);n.width=n.height=un;let r=n.getContext(`2d`);r.fillStyle=`#fff4d2`,r.fillRect(0,0,un,un),r.imageSmoothingQuality=`high`,r.drawImage(i.img,-o.x/e,-o.y/e,t,t,0,0,un,un),h(n.toDataURL(`image/jpeg`,.82),`Ficou lindo! Foto no ranking.`)},children:c?`SALVANDO…`:`SALVAR`})]})]}):(0,F.jsxs)(F.Fragment,{children:[(0,F.jsx)(et,{name:t.name,size:`xl`}),(0,F.jsx)(`small`,{children:`Ela aparece no ranking, nas mesas e no telão.`}),(0,F.jsx)(pt,{art:(0,F.jsx)(L,{name:`camera`,size:22}),title:`Tirar uma foto`,hint:`Abre a câmera`,onClick:()=>u.current?.click()}),(0,F.jsx)(pt,{tone:`red`,art:(0,F.jsx)(L,{name:`user`,size:22}),title:`Escolher da galeria`,hint:`Uma foto que você já tem`,onClick:()=>d.current?.click()}),t.photo_at&&(0,F.jsx)(pt,{tone:`dark`,art:(0,F.jsx)(L,{name:`x`,size:18}),title:`Remover minha foto`,hint:`Volta a mostrar as iniciais`,onClick:()=>h(null,`Foto removida.`)}),(0,F.jsx)(`button`,{className:`ghost-button full`,onClick:e,children:`Fechar`})]})]})}var mn={21:{quote:`“Eu paro no 17. Você para quando?”`,text:`Chegue o mais perto de 21 sem estourar. Blackjack paga 3:2, vitória paga 1:1, empate devolve. A casa para no 17. As cartas são de verdade: o BJ-21 confere a soma e acerta as contas.`},roleta:{quote:`“Gira, gira… e ninguém sabe onde para.”`,text:`Roleta europeia (0 a 36). Número paga 35:1, dúzia e coluna 2:1, cor, par/ímpar e metades 1:1. O zero leva as apostas de fora. O GIRÓ sorteia o número, ou vocês giram a roleta da mesa e digitam o que saiu.`},poker:{quote:`“O blind sobe. A paciência desce.”`,text:`Texas Hold'em com fichas de verdade. O BLIND-O cuida do tempo dos blinds e do botão do dealer. Pra fechar, cada um conta quanto tem e o app acerta quem ganhou e quem perdeu (a soma tem que bater).`},truco:{quote:`“TRUCO, marreco!”`,text:`Truco paulista em duplas até 12 tentos (dá pra mudar a meta). Truco vale 3, depois 6, 9 e 12. Mão de onze vale 3 e não pode trucar; mão de ferro (11 x 11) vale 1. A dupla perdedora paga a aposta pra vencedora.`},domino:{quote:`“Bateu? Conta as pedras!”`,text:`Dominó de pontos. Quem bate soma as pedras que sobraram na mão dos outros (arredonda pra baixo de 5 em 5). Quem chegar na meta leva a aposta de quem perdeu.`}},hn={21:[`Uma pessoa embaralha e dá as cartas de verdade.`,`No app, coloque a aposta de cada um.`,`O app diz de quem é a vez: toque na carta que saiu.`,`No fim ele mostra quem ganhou. Toque em PAGAR e troquem as fichas.`],roleta:[`Toque no seu nome e escolha a ficha.`,`Toque onde quer apostar. Cada toque coloca mais uma ficha.`,`Errou? Mude pra “Tirar ficha” e toque no mesmo lugar.`,`Todo mundo apostou? Toque em GIRAR. O app sorteia e paga. Tem roleta de verdade? Escolha “Roleta da mesa” e digite o número.`],truco:[`Monte as duplas e combine a aposta.`,`Joguem com o baralho de verdade.`,`A cada mão, toque em quem ganhou. Se pedirem truco, toque em TRUCO.`,`Quem chegar na meta leva. Dá pra mudar a meta ou terminar antes. Toque em PAGAR e troquem as fichas.`],domino:[`Combine a meta de pontos e a aposta.`,`Joguem com as pedras de verdade.`,`Alguém bateu? Toque no nome e some as pedras que sobraram com os outros.`,`Quem chegar na meta leva. Dá pra mudar a meta ou terminar antes. Toque em PAGAR e troquem as fichas.`],poker:[`Combine quantas fichas cada um põe na mesa.`,`Joguem com o baralho e as fichas de verdade.`,`Acabou a mão? Toque em PRÓXIMA MÃO. O app avisa quem paga os blinds e quando eles sobem.`,`Pra parar, toque em “Terminar e contar fichas”. Cada um diz com quanto ficou.`]},gn={21:1,roleta:1,truco:2,domino:2,poker:2};function _n({game:e}){return(0,F.jsx)(`ol`,{className:`howto`,children:hn[e].map(e=>(0,F.jsx)(`li`,{children:e},e))})}function vn({table:e,onResume:t}){let{snap:n,session:r,banca:i,run:a}=I(),o=st(2e4),[s,c]=(0,_.useState)(!1);if(!n)return null;let l=fe(n,e,o);if(l===null)return null;let u=le(n,e.id),d=ce(n,e.id),f=i||d.some(e=>e.id===r?.player_id);if(!u&&f)return null;let p=l>=120?`${Math.floor(l/60)} horas`:l>=60?`1 hora`:`${l} min`,m=d.map(e=>A(e.name)).join(`, `);return(0,F.jsxs)(`section`,{className:`idle-card`,children:[(0,F.jsxs)(`div`,{className:`idle-top`,children:[(0,F.jsx)(Xe,{mood:`sleep`,size:`sm`,label:!1}),(0,F.jsxs)(`div`,{children:[(0,F.jsx)(`b`,{children:u?`Esqueceram esse jogo?`:`Mesa esquecida?`}),(0,F.jsxs)(`small`,{children:[`Ninguém mexe há `,p,`.`,!f&&m?` Quem estava: ${m}.`:``]})]})]}),f?(0,F.jsxs)(`div`,{className:`modal-actions`,children:[(0,F.jsx)(`button`,{className:`ghost`,onClick:()=>c(!0),children:`Cancelar jogo`}),(0,F.jsx)(`button`,{className:`gold-button`,onClick:()=>a((e,t)=>e.updateMatch(t,u.id,u.state),`Bora! Jogo de volta.`).then(e=>{e!==void 0&&t?.()}),children:`CONTINUAR`})]}):(0,F.jsx)(`button`,{className:`gold-button full`,onClick:()=>c(!0),children:`LIBERAR A MESA`}),s&&(0,F.jsx)(dt,{mood:`sleep`,title:f?`Cancelar esse jogo?`:`Liberar a mesa?`,text:f?`O placar some e ninguém ganha nem perde fichas.`:`${m?`Confira se ${m} já ${d.length>1?`pararam`:`parou`} mesmo. `:``}${u?`O jogo parado é cancelado, ninguém paga nada e os`:`Os`} lugares ficam livres.`,confirm:f?`Sim, cancelar`:`Liberar`,cancel:`Voltar`,onConfirm:()=>{c(!1),f?a((e,t)=>e.cancelMatch(t,u.id),`Jogo cancelado. Ninguém pagou nada.`):a((t,n)=>t.freeTable(n,e.id),`Mesa liberada! Pode sentar.`)},onCancel:()=>c(!1)})]})}function yn(){let{go:e}=Be(),[t,n]=(0,_.useState)(!1),{snap:r,me:i}=I();if(!r)return null;let a=re(r).slice(0,3),o=[a[1],a[0],a[2]].filter(Boolean),s=r.tables.find(e=>e.status===`em_jogo`&&le(r,e.id)&&ce(r,e.id).some(e=>e.id===i?.id));return(0,F.jsxs)(`main`,{className:`screen has-tabs`,children:[(0,F.jsx)(R,{title:`Boa noite, ${A(i?.name??``)}!`}),r.night.status===`encerrada`&&(0,F.jsxs)(`button`,{className:`ended-banner`,onClick:()=>e(`premio`),children:[(0,F.jsx)(Ze,{name:`badge`}),(0,F.jsxs)(`span`,{children:[(0,F.jsx)(`b`,{children:`A NOITE ACABOU!`}),(0,F.jsx)(`small`,{children:`Toque pra ver o Rei da Fortuna`})]}),(0,F.jsx)(L,{name:`chevron`})]}),(0,F.jsx)($e,{}),s&&(0,F.jsx)(pt,{tone:`red`,art:(0,F.jsx)(rt,{game:s.game}),title:`Seu jogo tá rolando`,hint:`${s.name} · toque pra voltar`,onClick:()=>e(`mesa`,{tableId:s.id})}),(0,F.jsxs)(`div`,{className:`quick-actions`,children:[(0,F.jsxs)(`button`,{className:`gold-button`,onClick:()=>e(`mesas`),children:[(0,F.jsx)(L,{name:`cards`}),` JOGAR`]}),(0,F.jsxs)(`button`,{className:`ghost-button`,onClick:()=>e(`rebuy`),children:[(0,F.jsx)(L,{name:`plus`}),` Pegar mais fichas`]})]}),i?.photo_at===null&&(0,F.jsx)(pt,{art:(0,F.jsx)(L,{name:`camera`,size:22}),title:`Bota sua cara no ranking!`,hint:`Coloque uma foto sua`,onClick:()=>n(!0)}),t&&(0,F.jsx)(pn,{onClose:()=>n(!1)}),i&&i.games===0&&(0,F.jsxs)(`section`,{className:`rules-card first-time`,children:[(0,F.jsx)(`h2`,{children:`Como funciona`}),(0,F.jsxs)(`ol`,{className:`howto`,children:[(0,F.jsxs)(`li`,{children:[`Escolha uma mesa e toque em `,(0,F.jsx)(`b`,{children:`SENTAR`}),`.`]}),(0,F.jsx)(`li`,{children:`Joguem com cartas e fichas de verdade. O app marca os pontos e diz quem paga quem.`}),(0,F.jsx)(`li`,{children:`Seu saldo e o ranking mudam sozinhos.`}),(0,F.jsxs)(`li`,{children:[`Ficou sem ficha? Toque em `,(0,F.jsx)(`b`,{children:`Pegar mais fichas`}),`.`]})]})]}),(0,F.jsxs)(`section`,{className:`promo`,children:[(0,F.jsx)(`img`,{className:`promo-clouds`,src:Ue(`cloud-gold`),alt:``}),(0,F.jsxs)(`div`,{children:[(0,F.jsx)(`span`,{className:`tag`,children:`OFERTA IMPERDÍVEL`}),(0,F.jsxs)(`strong`,{children:[`DEPOSITE 0`,(0,F.jsx)(`br`,{}),`E GANHE 0!`]}),(0,F.jsx)(`small`,{children:`Zero burocracia. Zero retorno.`})]}),(0,F.jsx)(Xe,{animal:`tigre`,mood:`ingot`,size:`sm`,label:!1})]}),(0,F.jsxs)(`section`,{children:[(0,F.jsxs)(`div`,{className:`section-head`,children:[(0,F.jsx)(`h2`,{children:`Ranking ao vivo`}),(0,F.jsxs)(`button`,{onClick:()=>e(`ranking`),children:[`Ver todos `,(0,F.jsx)(L,{name:`chevron`,size:14})]})]}),o.length?(0,F.jsx)(`div`,{className:`mini-podium`,children:o.map(e=>(0,F.jsxs)(`div`,{className:`podium-person pos-${e.rank}`,children:[(0,F.jsx)(et,{name:e.name,rank:e.rank}),(0,F.jsx)(`b`,{children:A(e.name)}),(0,F.jsx)(`span`,{children:O(e.score)})]},e.id))}):(0,F.jsx)(gt,{title:`Ninguém chegou ainda`,text:`O pódio enche quando a galera entrar.`})]}),(0,F.jsxs)(`section`,{children:[(0,F.jsxs)(`div`,{className:`section-head`,children:[(0,F.jsx)(`h2`,{children:`Mesas da fortuna`}),(0,F.jsxs)(`button`,{onClick:()=>e(`mesas`),children:[`Ver todas `,(0,F.jsx)(L,{name:`chevron`,size:14})]})]}),(0,F.jsx)(`div`,{className:`table-list`,children:r.tables.filter(e=>e.status!==`fechada`).slice(0,3).map(t=>(0,F.jsx)(it,{table:t,seated:ce(r,t.id).length,onClick:()=>e(`mesa`,{tableId:t.id})},t.id))})]}),(0,F.jsxs)(`section`,{className:`new-year-card`,children:[(0,F.jsx)(`img`,{className:`ny-fireworks`,src:Ue(`fireworks`),alt:``}),(0,F.jsxs)(`div`,{children:[(0,F.jsx)(`span`,{className:`eyebrow`,children:`CONTAGEM PARA A VIRADA`}),(0,F.jsx)(ct,{})]}),(0,F.jsx)(Ze,{name:`champagne`,className:`ny-champagne`})]}),(0,F.jsx)(ot,{})]})}
+var at=[{screen:`lobby`,label:`Lobby`,icon:`home`},{screen:`mesas`,label:`Mesas`,icon:`cards`},{screen:`ranking`,label:`Ranking`,icon:`trophy`},{screen:`carteira`,label:`Carteira`,icon:`wallet`},{screen:`perfil`,label:`Perfil`,icon:`user`}];function ot(){let{screen:e,go:t}=Be();return(0,F.jsx)(`nav`,{className:`tab-bar`,children:at.map(n=>(0,F.jsxs)(`button`,{className:e===n.screen?`active`:``,onClick:()=>t(n.screen),children:[(0,F.jsx)(`span`,{className:`tab-ico`,children:(0,F.jsx)(L,{name:n.icon})}),(0,F.jsx)(`span`,{children:n.label})]},n.screen))})}function st(e=1e3){let[t,n]=(0,_.useState)(Date.now());return(0,_.useEffect)(()=>{let t=window.setInterval(()=>n(Date.now()),e);return()=>window.clearInterval(t)},[e]),t}function ct(){let{snap:e}=I(),t=st(),n=e?new Date(e.night.countdown_to).getTime():t,r=Math.max(0,Math.floor((n-t)/1e3)),i=Math.floor(r/86400),a=Math.floor(r%86400/3600),o=Math.floor(r%3600/60),s=r%60,c=e=>String(e).padStart(2,`0`),l=i>0?[[String(i),i===1?`DIA`:`DIAS`],[c(a),`HORAS`],[c(o),`MIN`]]:[[c(a),`HORAS`],[c(o),`MIN`],[c(s),`SEG`]];return e&&r===0?(0,F.jsx)(`div`,{className:`countdown done`,children:(0,F.jsxs)(`span`,{children:[(0,F.jsx)(`b`,{children:`2027`}),(0,F.jsx)(`small`,{children:`CHEGOU!`})]})}):(0,F.jsx)(`div`,{className:`countdown`,children:l.map(([e,t],n)=>(0,F.jsxs)(`span`,{style:{display:`contents`},children:[n>0&&(0,F.jsx)(`i`,{children:`:`}),(0,F.jsxs)(`span`,{children:[(0,F.jsx)(`b`,{children:e}),(0,F.jsx)(`small`,{children:t})]})]},t))})}function lt({children:e,onClose:t,label:n,className:r=``}){return(0,F.jsx)(`div`,{className:`modal-backdrop`,onClick:t,children:(0,F.jsx)(`div`,{className:`modal ${r}`,onClick:e=>e.stopPropagation(),role:`dialog`,"aria-label":n,children:e})})}function ut({title:e,hint:t,onSubmit:n,onCancel:r}){let[i,a]=(0,_.useState)(``),[o,s]=(0,_.useState)(!1),[c,l]=(0,_.useState)(!1),u=async e=>{if(c)return;if(s(!1),e===`⌫`)return a(i.slice(0,-1));if(e===`✕`)return r();let t=(i+e).slice(0,4);if(a(t),t.length===4){l(!0);let e=await n(t).catch(()=>!1);l(!1),e||(s(!0),setTimeout(()=>a(``),350))}};return(0,F.jsxs)(lt,{onClose:r,label:e,className:`pin-modal ${o?`shake`:``}`,children:[(0,F.jsx)(Xe,{variant:`blind`,size:`sm`,label:!1}),(0,F.jsx)(`strong`,{children:e}),(0,F.jsx)(`small`,{children:o?`Senha errada. O BLIND-O tá de olho.`:c?`Conferindo…`:t}),(0,F.jsx)(`div`,{className:`pin-row`,children:[0,1,2,3].map(e=>(0,F.jsx)(`div`,{className:`${i.length>e?`filled`:``} ${o?`err`:``}`,children:i[e]?`●`:``},e))}),(0,F.jsx)(`div`,{className:`keypad`,children:[1,2,3,4,5,6,7,8,9,`✕`,0,`⌫`].map(e=>(0,F.jsx)(`button`,{className:e===`✕`||e===`⌫`?`del`:``,"aria-label":e===`✕`?`Cancelar`:e===`⌫`?`Apagar`:String(e),onClick:()=>u(e),children:e},e))})]})}function dt({title:e,text:t,confirm:n,cancel:r=`Ainda não`,mood:i=`suspicious`,onConfirm:a,onCancel:o}){return(0,F.jsxs)(lt,{onClose:o,label:e,className:`confirm-modal`,children:[(0,F.jsx)(Xe,{mood:i,size:`sm`,label:!1}),(0,F.jsx)(`strong`,{children:e}),(0,F.jsx)(`small`,{children:t}),(0,F.jsxs)(`div`,{className:`modal-actions`,children:[(0,F.jsx)(`button`,{className:`ghost`,onClick:o,children:r}),(0,F.jsx)(`button`,{className:`danger`,onClick:a,children:n})]})]})}function ft({value:e,onChange:t,steps:n=[100,500,1e3],label:r,min:i=0,allowNegative:a=!1}){return(0,F.jsxs)(`div`,{className:`amount`,children:[r&&(0,F.jsx)(`span`,{className:`amount-label`,children:r}),(0,F.jsxs)(`div`,{className:`amount-row`,children:[(0,F.jsxs)(`button`,{type:`button`,"aria-label":`Diminuir`,onClick:()=>t(a?e-n[0]:Math.max(i,e-n[0])),children:[(0,F.jsx)(`b`,{children:`−`}),(0,F.jsx)(`small`,{children:O(n[0])})]}),(0,F.jsx)(`input`,{inputMode:`numeric`,value:e===0?``:O(e),placeholder:`0`,"aria-label":r??`Valor`,onChange:e=>{let n=a&&e.target.value.trim().startsWith(`-`),r=Number(e.target.value.replace(/\D/g,``))||0;t(n?-r:r)}}),(0,F.jsxs)(`button`,{type:`button`,"aria-label":`Aumentar`,onClick:()=>t(e+n[0]),children:[(0,F.jsx)(`b`,{children:`+`}),(0,F.jsx)(`small`,{children:O(n[0])})]})]}),(0,F.jsxs)(`div`,{className:`amount-steps`,children:[[...new Set(n.slice(1))].filter(e=>e!==n[0]).map(n=>(0,F.jsxs)(`button`,{type:`button`,onClick:()=>t(e+n),children:[`+`,O(n)]},n)),e!==0&&(0,F.jsx)(`button`,{type:`button`,className:`clear`,onClick:()=>t(0),children:`Limpar`})]})]})}function pt({tone:e=`gold`,art:t,title:n,hint:r,onClick:i}){return(0,F.jsxs)(`button`,{type:`button`,className:`plaque ${e}`,onClick:i,children:[(0,F.jsx)(`span`,{className:`plaque-art`,children:t}),(0,F.jsxs)(`span`,{className:`plaque-text`,children:[(0,F.jsx)(`b`,{children:n}),r&&(0,F.jsx)(`small`,{children:r})]}),(0,F.jsx)(L,{name:`chevron`,size:18})]})}function mt({amount:e,title:t,onDone:n,ms:r=3800}){let[i]=(0,_.useState)(()=>Array.from({length:26},(e,t)=>({left:Math.random()*100,delay:Math.random()*1.1,dur:1.5+Math.random()*1.3,size:22+Math.random()*26,art:t%6==0?`chip-red`:t%9==0?`clover`:`coin`}))),a=(0,_.useRef)(n);a.current=n,(0,_.useEffect)(()=>{let e=setTimeout(()=>a.current(),r);return()=>clearTimeout(e)},[r]);let o=k(e);return(0,F.jsxs)(`div`,{className:`win-burst`,role:`status`,onClick:n,children:[(0,F.jsx)(`div`,{className:`win-rays`,"aria-hidden":!0}),i.map((e,t)=>(0,F.jsx)(`img`,{className:`win-coin`,src:He(e.art),alt:``,style:{left:`${e.left}%`,width:e.size,animationDelay:`${e.delay}s`,animationDuration:`${e.dur}s`}},t)),(0,F.jsxs)(`div`,{className:`win-card`,children:[(0,F.jsx)(Qe,{small:!0,children:t}),(0,F.jsxs)(`div`,{className:`win-tiger`,children:[(0,F.jsx)(`img`,{src:`${Ve}/cabra/sign.webp`,alt:`Cabrita comemorando`}),(0,F.jsxs)(`div`,{className:`win-sign`,children:[(0,F.jsx)(`b`,{style:{fontSize:`${Math.min(13,46/o.length)}cqw`},children:o}),(0,F.jsx)(`small`,{children:`FICHAS`})]})]})]})]})}function ht(){let{toast:e}=I();return e?(0,F.jsxs)(`div`,{className:`app-toast ${e.kind}`,role:e.kind===`err`?`alert`:`status`,children:[(0,F.jsx)(`img`,{src:e.kind===`err`?Ye(`tigre`,`angry`):Ye(`cabra`,`happy`),alt:``}),(0,F.jsx)(`span`,{children:e.text})]},e.id):null}function gt({mood:e=`sleep`,title:t,text:n,children:r}){return(0,F.jsxs)(`div`,{className:`empty-state`,children:[(0,F.jsx)(Xe,{mood:e,size:`sm`,label:!1}),(0,F.jsx)(`b`,{children:t}),n&&(0,F.jsx)(`small`,{children:n}),r]})}var _t=`capsbet:prefs`;function vt(){try{return{sons:!0,vibrar:!0,...JSON.parse(localStorage.getItem(`capsbet:prefs`)||`{}`)}}catch{return{sons:!0,vibrar:!0}}}function yt(){let{run:e}=I(),{go:t}=Be(),[n,r]=(0,_.useState)(!1);return{ask:()=>r(!0),modal:n?(0,F.jsx)(dt,{title:`Encerrar a noite?`,text:`O ranking congela, as mesas fecham, partidas em andamento são canceladas e o Rei da Fortuna é revelado pra todo mundo.`,confirm:`ENCERRAR`,onConfirm:async()=>{r(!1),await e((e,t)=>e.endNight(t),`Noite encerrada! Feliz 2027!`)!==void 0&&t(`premio`)},onCancel:()=>r(!1)}):null}}function bt(){let{go:e}=Be(),{snap:t,run:n}=I(),[r,i]=(0,_.useState)(null),[a,o]=(0,_.useState)(0),[s,c]=(0,_.useState)(1),[l,u]=(0,_.useState)(``),[d,f]=(0,_.useState)(!1),[p,m]=(0,_.useState)(null),h=Re(),[g,v]=(0,_.useState)(null),y=g===null?null:x(g),b=yt(),S=st(3e4);if(!t)return null;let C=ue(t),T=new Map(t.players.map(e=>[e.id,e.name])),E=t.rebuys.filter(e=>e.status===`pendente`),D=t.matches.filter(e=>e.status===`pendente`),te=Math.max(0,new Date(t.night.countdown_to).getTime()-S);return(0,F.jsxs)(`main`,{className:`screen`,children:[(0,F.jsx)(R,{title:`Painel da Banca`,onBack:()=>e(`config`)}),(0,F.jsxs)(`div`,{className:`admin-alert`,children:[(0,F.jsx)(Xe,{mood:C.pending?`angry`:`happy`,size:`sm`,label:!1}),(0,F.jsxs)(`div`,{children:[(0,F.jsx)(`b`,{children:C.pending?`${C.pending} ${C.pending===1?`pedido`:`pedidos`} na fila`:`Fila zerada`}),(0,F.jsx)(`span`,{children:C.pending?`A misericórdia está nas suas mãos.`:`A banca pode tomar um espumante.`})]})]}),(0,F.jsx)(`div`,{className:`admin-grid`,children:[[String(C.players),`Jogadores`],[`${C.activeTables}/${C.totalTables}`,`Mesas abertas`],[O(C.chips),`Fichas em jogo`],[te?te>=864e5?`${Math.floor(te/864e5)}d ${Math.floor(te%864e5/36e5)}h`:`${String(Math.floor(te/36e5)).padStart(2,`0`)}:${String(Math.floor(te%36e5/6e4)).padStart(2,`0`)}`:`2027!`,`Até a virada`]].map(e=>(0,F.jsxs)(`div`,{children:[(0,F.jsx)(`b`,{children:e[0]}),(0,F.jsx)(`span`,{children:e[1]})]},e[1]))}),(0,F.jsx)(`h2`,{className:`subheading`,children:`Pedidos de fichas`}),E.length?E.map(e=>(0,F.jsxs)(`div`,{className:`approval`,children:[(0,F.jsx)(et,{name:T.get(e.player_id)??`?`,size:`sm`}),(0,F.jsxs)(`b`,{children:[A(T.get(e.player_id)??`?`),` · `,O(e.amount),(0,F.jsx)(`small`,{children:ee(e.created_at,S)})]}),(0,F.jsx)(`button`,{onClick:()=>n((t,n)=>t.decideRebuy(n,e.id,!1),`Negado. Sem dó.`),children:`NEGAR`}),(0,F.jsx)(`button`,{className:`approve`,onClick:()=>n((t,n)=>t.decideRebuy(n,e.id,!0),`Aprovado! Entregue as fichas.`),children:`APROVAR`})]},e.id)):(0,F.jsx)(`p`,{className:`muted`,children:`Ninguém implorando por enquanto.`}),(0,F.jsx)(`h2`,{className:`subheading`,children:`Partidas pra conferir`}),D.length?D.map(e=>(0,F.jsxs)(`div`,{className:`approval match`,children:[(0,F.jsx)(rt,{game:e.game}),(0,F.jsxs)(`b`,{children:[w[e.game],(0,F.jsx)(`small`,{children:Object.entries(e.deltas).map(([e,t])=>`${A(T.get(e)??`?`)} ${k(t)}`).join(` · `)}),e.note&&(0,F.jsxs)(`small`,{className:`note`,children:[`“`,e.note,`” · por `,A(T.get(e.created_by??``)??`?`)]})]}),(0,F.jsx)(`button`,{onClick:()=>n((t,n)=>t.decideMatch(n,e.id,!1),`Partida recusada.`),children:`NEGAR`}),(0,F.jsx)(`button`,{className:`approve`,onClick:()=>n((t,n)=>t.decideMatch(n,e.id,!0),`Partida valendo!`),children:`APROVAR`})]},e.id)):(0,F.jsx)(`p`,{className:`muted`,children:`Nenhum registro manual esperando.`}),(0,F.jsx)(`h2`,{className:`subheading`,children:`Mesas`}),(0,F.jsx)(`p`,{className:`muted`,children:`Mesa travada? Desligue e ligue de novo: o jogo é cancelado, sem ninguém pagar.`}),(0,F.jsx)(`div`,{className:`config-list`,children:t.tables.map(e=>(0,F.jsxs)(`div`,{className:`duo-toggle table-toggle`,children:[(0,F.jsxs)(`span`,{className:`tt-name`,children:[(0,F.jsx)(rt,{game:e.game}),(0,F.jsxs)(`span`,{children:[(0,F.jsx)(`b`,{children:e.name}),(0,F.jsxs)(`small`,{children:[tt[e.status],` · `,ce(t,e.id).length,` sentados`,fe(t,e,S)!==null&&(0,F.jsxs)(`em`,{className:`idle-tag`,children:[` · parada há `,fe(t,e,S),` min`]})]})]})]}),(0,F.jsx)(`button`,{className:e.status===`fechada`?`off`:`on`,"aria-label":`${e.status===`fechada`?`Abrir`:`Fechar`} ${e.name}`,"aria-pressed":e.status!==`fechada`,onClick:()=>n((t,n)=>t.setTableStatus(n,e.id,e.status===`fechada`?`aberta`:`fechada`),e.status===`fechada`?`Mesa aberta.`:`Mesa fechada.`),children:(0,F.jsx)(`i`,{})})]},e.id))}),(0,F.jsx)(`h2`,{className:`subheading`,children:`Jogadores e saldos`}),(0,F.jsx)(`div`,{className:`rank-list admin-players`,children:re(t).map(e=>{let n=t.players.find(t=>t.id===e.id);return(0,F.jsxs)(`button`,{onClick:()=>{i(n),o(0),c(1),u(``)},children:[(0,F.jsx)(`b`,{children:e.rank}),(0,F.jsx)(et,{name:n.name,size:`sm`}),(0,F.jsxs)(`span`,{children:[(0,F.jsx)(`strong`,{children:n.name}),(0,F.jsxs)(`small`,{children:[O(n.balance),` fichas · `,n.games,` jogos · `,n.rebuys,` re-buys`]})]}),(0,F.jsx)(`em`,{children:`AJUSTAR`})]},e.id)})}),!t.players.length&&(0,F.jsx)(gt,{title:`Ninguém entrou ainda`}),(0,F.jsx)(`h2`,{className:`subheading`,children:`A noite`}),(0,F.jsxs)(`div`,{className:`config-list`,children:[(0,F.jsxs)(`button`,{onClick:()=>v(h.kit),children:[(0,F.jsx)(`span`,{className:`sc-ico`,children:(0,F.jsx)(Ze,{name:`chip-red`})}),(0,F.jsxs)(`span`,{children:[(0,F.jsxs)(`b`,{children:[`Fichas iniciais: `,O(h.kit)]}),(0,F.jsx)(`small`,{children:`Apostas mínimas e recompra saem daqui`})]}),(0,F.jsx)(L,{name:`chevron`,size:18})]}),(0,F.jsxs)(`label`,{className:`duo-toggle`,children:[(0,F.jsxs)(`span`,{children:[(0,F.jsx)(`b`,{children:`Horário da virada`}),(0,F.jsx)(`small`,{children:`Contagem de todo mundo usa isso`})]}),(0,F.jsx)(`input`,{type:`datetime-local`,className:`dt-input`,value:(e=>{let t=new Date(e);return new Date(t.getTime()-t.getTimezoneOffset()*6e4).toISOString().slice(0,16)})(t.night.countdown_to),onChange:e=>e.target.value&&n((t,n)=>t.setCountdown(n,new Date(e.target.value).toISOString()),`Horário atualizado.`)})]}),(0,F.jsxs)(`button`,{onClick:()=>f(!0),children:[(0,F.jsx)(`span`,{className:`sc-ico`,children:(0,F.jsx)(L,{name:`lock`,size:20})}),(0,F.jsxs)(`span`,{children:[(0,F.jsx)(`b`,{children:`Trocar senha da banca`}),(0,F.jsx)(`small`,{children:`Vale pra todos os organizadores`})]}),(0,F.jsx)(L,{name:`chevron`,size:18})]}),t.night.status===`aberta`?(0,F.jsxs)(`button`,{className:`hot`,onClick:b.ask,children:[(0,F.jsx)(`span`,{className:`sc-ico`,children:(0,F.jsx)(L,{name:`trophy`,size:20})}),(0,F.jsxs)(`span`,{children:[(0,F.jsx)(`b`,{children:`Encerrar a noite`}),(0,F.jsx)(`small`,{children:`Revela o Rei da Fortuna`})]}),(0,F.jsx)(L,{name:`chevron`,size:18})]}):(0,F.jsxs)(`button`,{onClick:()=>n((e,t)=>e.reopenNight(t),`Noite reaberta. A farra continua.`),children:[(0,F.jsx)(`span`,{className:`sc-ico`,children:(0,F.jsx)(L,{name:`spark`,size:20})}),(0,F.jsxs)(`span`,{children:[(0,F.jsx)(`b`,{children:`Reabrir a noite`}),(0,F.jsx)(`small`,{children:`Destrava as mesas de novo`})]}),(0,F.jsx)(L,{name:`chevron`,size:18})]})]}),r&&(0,F.jsxs)(lt,{onClose:()=>i(null),label:`Ajustar saldo`,className:`adjust-modal`,children:[(0,F.jsx)(et,{name:r.name,size:`md`}),(0,F.jsx)(`strong`,{children:r.name}),(0,F.jsxs)(`small`,{children:[`Saldo atual: `,O(r.balance),` fichas`]}),(0,F.jsxs)(`div`,{className:`segmented`,children:[(0,F.jsx)(`button`,{className:s>0?`active`:``,onClick:()=>c(1),children:`Dar fichas`}),(0,F.jsx)(`button`,{className:s<0?`active`:``,onClick:()=>c(-1),children:`Tirar fichas`})]}),(0,F.jsx)(ft,{value:a,onChange:e=>o(Math.max(0,e)),steps:h.steps}),(0,F.jsx)(`small`,{className:`why`,children:`Por quê? (aparece no extrato)`}),(0,F.jsx)(`div`,{className:`filter-pills reasons`,children:[`Comprou fichas`,`Devolveu fichas`,`Correção`].map(e=>(0,F.jsx)(`button`,{className:l===e?`active`:``,onClick:()=>u(e),children:e},e))}),(0,F.jsx)(`input`,{className:`note-input`,placeholder:`Ou escreva outro motivo`,value:l,maxLength:80,onChange:e=>u(e.target.value)}),(!a||l.trim().length<3)&&(0,F.jsx)(`small`,{className:`need`,children:a?`Escolha ou escreva o motivo.`:`Coloque a quantidade de fichas.`}),(0,F.jsxs)(`div`,{className:`modal-actions`,children:[(0,F.jsx)(`button`,{className:`ghost`,onClick:()=>i(null),children:`Cancelar`}),(0,F.jsxs)(`button`,{className:`danger`,disabled:!a||l.trim().length<3,onClick:async()=>{await n((e,t)=>e.adjustBalance(t,r.id,s*a,l.trim()),`Saldo ajustado: ${k(s*a)}`)!==void 0&&i(null)},children:[s<0?`TIRAR`:`DAR`,` `,O(a)]})]}),(0,F.jsx)(pt,{tone:`dark`,art:(0,F.jsx)(L,{name:`lock`,size:18}),title:`Esqueceu o PIN?`,hint:`Criar um PIN novo`,onClick:()=>{m(r),i(null)}}),r.photo_at&&(0,F.jsx)(pt,{tone:`dark`,art:(0,F.jsx)(L,{name:`x`,size:18}),title:`Remover a foto`,hint:`Se for imprópria`,onClick:async()=>{await n((e,t)=>e.setPhoto(t,r.id,null),`Foto removida.`)!==void 0&&i(null)}})]}),y&&g!==null&&(0,F.jsxs)(lt,{onClose:()=>v(null),label:`Fichas iniciais`,className:`adjust-modal`,children:[(0,F.jsx)(`strong`,{children:`Fichas iniciais`}),(0,F.jsx)(`small`,{children:`Com quantas fichas cada um começa a noite?`}),(0,F.jsx)(ft,{value:g,onChange:v,steps:[10,50,100]}),(0,F.jsx)(`div`,{className:`plan-list`,children:[[`Recompra grátis`,y.free],[`Recompra com a banca`,y.extra],[`Mínima da roleta`,y.min.roleta],[`Mínima do 21`,y.min[21]],[`Mínima do dominó`,y.min.domino],[`Mínima do truco`,y.min.truco],[`Entrada do poker`,y.buyIn]].map(([e,t])=>(0,F.jsxs)(`div`,{children:[(0,F.jsx)(`span`,{children:e}),(0,F.jsx)(`b`,{children:O(t)})]},e))}),(0,F.jsx)(`small`,{children:g<10?`O mínimo é 10 fichas.`:`Quem já entrou também passa a ter começado com esse valor. Ganhos e perdas continuam.`}),(0,F.jsxs)(`div`,{className:`modal-actions`,children:[(0,F.jsx)(`button`,{className:`ghost`,onClick:()=>v(null),children:`Cancelar`}),(0,F.jsx)(`button`,{className:`danger`,disabled:g<10||g>1e6,onClick:async()=>{await n((e,t)=>e.setChips(t,g,y.free,y.extra),`Pronto! Todo mundo começa com ${O(g)}.`)!==void 0&&v(null)},children:`SALVAR`})]})]}),p&&(0,F.jsx)(ut,{title:`PIN novo · ${A(p.name)}`,hint:`Passe o celular pra ${A(p.name)} digitar 4 números.`,onSubmit:async e=>{let t=await n((t,n)=>t.resetPlayerPin(n,p.id,e),`PIN trocado! ${A(p.name)} já pode entrar.`);return m(null),t!==void 0},onCancel:()=>m(null)}),d&&(0,F.jsx)(ut,{title:`Nova senha da banca`,hint:`Digite os 4 números novos.`,onSubmit:async e=>{let t=await n((t,n)=>t.changeBancaPin(n,e),`Senha trocada pra ${e}. Avise os outros organizadores.`);return f(!1),t!==void 0},onCancel:()=>f(!1)}),b.modal]})}function xt(){let{go:e}=Be(),{banca:t,setBanca:n,run:r,backend:i,logout:a,snap:o}=I(),[s,c]=(0,_.useState)(!1),[l,u]=(0,_.useState)(vt),d=yt();(0,_.useEffect)(()=>{localStorage.setItem(_t,JSON.stringify(l))},[l]);let f=[{title:`Controle da noite`,rows:[{screen:`telao`,label:`Telão ao vivo`,hint:`Ranking e contagem pra TV da festa`,icon:`spark`,hot:!0},{screen:`banca`,label:`Painel da Banca`,hint:`Re-buys, partidas, mesas e saldos`,sprite:`dealer-btn`},o?.night.status===`encerrada`?{screen:`premio`,label:`Rei da Fortuna`,hint:`A noite já acabou: ver o pódio`,icon:`trophy`}:{screen:`premio`,label:`Encerrar a noite`,hint:`Revela o Rei da Fortuna`,icon:`trophy`,action:d.ask}]},{title:`Mesas e partidas`,rows:[{screen:`mesas`,label:`Abrir qualquer mesa`,hint:`A banca entra no dealer sem sentar`,sprite:`card-A-P`},{screen:`registro`,label:`Lançar partida manual`,hint:`Entra direto, sem fila`,icon:`plus`},{screen:`jogos`,label:`Coleção de jogos`,hint:`Jogos e recordes da noite`,sprite:`die`}]}];return(0,F.jsxs)(`main`,{className:`screen`,children:[(0,F.jsx)(R,{title:`Configurações`,onBack:()=>e(`perfil`)}),t?(0,F.jsxs)(`section`,{className:`org-hero open`,children:[(0,F.jsx)(Xe,{variant:`blind`,size:`sm`}),(0,F.jsxs)(`div`,{children:[(0,F.jsx)(`span`,{className:`tag green`,children:`🔓 DESBLOQUEADO`}),(0,F.jsx)(`strong`,{children:`Controle da Banca`}),(0,F.jsx)(`small`,{children:`Cuidado: aqui mexe no dinheiro de todo mundo.`})]}),(0,F.jsx)(`button`,{className:`lock-btn`,onClick:()=>{n(!1),r((e,t)=>e.bancaLock(t))},children:`Trancar`})]}):(0,F.jsxs)(`button`,{className:`org-hero locked`,onClick:()=>c(!0),children:[(0,F.jsx)(Xe,{variant:`blind`,size:`sm`}),(0,F.jsxs)(`div`,{children:[(0,F.jsx)(`span`,{className:`tag`,children:`🔒 ÁREA DOS ORGANIZADORES`}),(0,F.jsx)(`strong`,{children:`Controle da Banca`}),(0,F.jsx)(`small`,{children:`Telão, re-buys, saldos e encerrar a noite. Toque e digite a senha da banca.`})]}),(0,F.jsx)(L,{name:`chevron`,size:18})]}),t&&f.map(t=>(0,F.jsxs)(`section`,{children:[(0,F.jsx)(`h2`,{className:`subheading`,children:t.title}),(0,F.jsx)(`div`,{className:`config-list`,children:t.rows.map(t=>(0,F.jsxs)(`button`,{className:t.hot?`hot`:``,onClick:()=>t.action?t.action():e(t.screen),children:[(0,F.jsx)(`span`,{className:`sc-ico`,children:t.sprite?(0,F.jsx)(Ze,{name:t.sprite}):(0,F.jsx)(L,{name:t.icon,size:20})}),(0,F.jsxs)(`span`,{children:[(0,F.jsx)(`b`,{children:t.label}),(0,F.jsx)(`small`,{children:t.hint})]}),(0,F.jsx)(L,{name:`chevron`,size:18})]},t.label))})]},t.title)),(0,F.jsx)(`h2`,{className:`subheading`,children:`Preferências`}),(0,F.jsx)(`div`,{className:`config-list prefs`,children:[[`sons`,`Sons do cassino`,`Moedinha quando você ganha`],[`vibrar`,`Vibrar ao ganhar`,`Celular treme de emoção`]].map(([e,t,n])=>(0,F.jsxs)(`div`,{className:`duo-toggle`,children:[(0,F.jsxs)(`span`,{children:[(0,F.jsx)(`b`,{children:t}),(0,F.jsx)(`small`,{children:n})]}),(0,F.jsx)(`button`,{className:l[e]?`on`:`off`,onClick:()=>u({...l,[e]:!l[e]}),"aria-label":t,"aria-pressed":l[e],children:(0,F.jsx)(`i`,{})})]},e))}),(0,F.jsx)(`h2`,{className:`subheading`,children:`Sessão`}),(0,F.jsxs)(`div`,{className:`config-list`,children:[(0,F.jsxs)(`button`,{onClick:async()=>{await a(),e(`entrada`,{replace:!0})},children:[(0,F.jsx)(`span`,{className:`sc-ico`,children:(0,F.jsx)(L,{name:`logout`,size:20})}),(0,F.jsxs)(`span`,{children:[(0,F.jsx)(`b`,{children:`Sair · trocar de jogador`}),(0,F.jsx)(`small`,{children:`Volta pra tela de login (nome + PIN)`})]}),(0,F.jsx)(L,{name:`chevron`,size:18})]}),(0,F.jsxs)(`button`,{onClick:()=>e(`splash`),children:[(0,F.jsx)(`span`,{className:`sc-ico`,children:(0,F.jsx)(L,{name:`home`,size:20})}),(0,F.jsxs)(`span`,{children:[(0,F.jsx)(`b`,{children:`Tela de abertura`}),(0,F.jsx)(`small`,{children:`Mostra o splash com a contagem`})]}),(0,F.jsx)(L,{name:`chevron`,size:18})]})]}),(0,F.jsxs)(`p`,{className:`fake-note`,children:[i?.mode===`supabase`?`Conectado ao servidor da festa`:`Modo demonstração: dados só neste aparelho`,` · CAPS BET 2027 · fichas sem valor real`]}),s&&(0,F.jsx)(ut,{title:`Senha da banca`,hint:`Só organizadores. Digite os 4 dígitos.`,onSubmit:async e=>{let t=await r((t,n)=>t.bancaUnlock(n,e));return t&&(n(!0),c(!1)),!!t},onCancel:()=>c(!1)}),d.modal]})}function St(){let{go:e}=Be(),{snap:t,banca:n}=I(),[r,i]=(0,_.useState)(null),a=(0,_.useRef)(void 0);if((0,_.useEffect)(()=>{if(!t)return;let e=me(t);a.current!==void 0&&e&&e.matchId!==a.current&&i(e),a.current=e?.matchId??null},[t]),!t)return null;let o=re(t).slice(0,6),s=se(t,6),c=t.tables.filter(e=>e.status===`em_jogo`),l=t.night.status===`encerrada`;return(0,F.jsxs)(`main`,{className:`big-screen`,children:[(0,F.jsx)(`img`,{className:`tv-garland`,src:Ue(`garland`),alt:``}),(0,F.jsx)(`button`,{className:`floating-back`,onClick:()=>e(n?`config`:`lobby`),"aria-label":`Voltar`,children:(0,F.jsx)(L,{name:`back`})}),(0,F.jsxs)(`div`,{className:`tv-logo`,children:[`CAPS `,(0,F.jsx)(`b`,{children:`BET`}),(0,F.jsx)(`span`,{children:l?`FIM DE NOITE`:`AO VIVO`})]}),(0,F.jsxs)(`section`,{children:[(0,F.jsxs)(`div`,{children:[(0,F.jsx)(`span`,{children:l?`REI DA FORTUNA`:`A VIRADA VEM AÍ`}),l&&o[0]?(0,F.jsxs)(`div`,{className:`tv-champion`,children:[(0,F.jsx)(et,{name:o[0].name,rank:1,size:`lg`}),(0,F.jsx)(`b`,{children:o[0].name}),(0,F.jsxs)(`small`,{children:[O(o[0].score),` fichas`]})]}):(0,F.jsx)(ct,{})]}),(0,F.jsx)(Xe,{mood:`kick`,size:`lg`})]}),(0,F.jsxs)(`div`,{className:`tv-columns`,children:[(0,F.jsxs)(`div`,{children:[(0,F.jsx)(`h2`,{children:`RANKING DOS MILIONÁRIOS*`}),o.map(e=>(0,F.jsxs)(`div`,{className:`tv-rank`,children:[(0,F.jsx)(`strong`,{children:e.rank}),(0,F.jsx)(et,{name:e.name,rank:e.rank<=3?e.rank:0}),(0,F.jsx)(`b`,{children:e.name}),(0,F.jsx)(`span`,{children:O(e.score)})]},e.id)),!o.length&&(0,F.jsx)(`p`,{className:`muted`,children:`Esperando a galera entrar…`})]}),(0,F.jsxs)(`div`,{children:[(0,F.jsx)(`h2`,{children:`ÚLTIMAS FORTUNAS`}),s[0]?(0,F.jsxs)(`div`,{className:`big-win`,children:[`+`,O(s[0].amount),` `,(0,F.jsxs)(`small`,{children:[A(s[0].name).toUpperCase(),` · `,w[s[0].game].toUpperCase()]})]}):(0,F.jsx)(`p`,{className:`muted`,children:`Nenhuma partida fechada ainda.`}),s.slice(1).map(e=>(0,F.jsxs)(`div`,{className:`feed`,children:[A(e.name),` no `,w[e.game],` `,(0,F.jsxs)(`b`,{children:[`+`,O(e.amount)]})]},e.id)),c.length>0&&(0,F.jsx)(`div`,{className:`tv-live`,children:c.map(e=>(0,F.jsxs)(`span`,{children:[(0,F.jsx)(`i`,{}),` `,w[e.game],` rolando`]},e.id))})]})]}),r&&(0,F.jsx)(mt,{amount:r.amount,title:r.names.toUpperCase(),ms:6e3,onDone:()=>i(null)},r.matchId),(0,F.jsx)(`footer`,{children:`*milionários em amizade, talvez.`})]})}function Ct(){let{go:e}=Be(),{snap:t}=I();if(!t)return null;let[n,r,i]=re(t);return(0,F.jsxs)(`main`,{className:`prize-screen`,children:[(0,F.jsx)(`img`,{className:`splash-garland`,src:Ue(`garland`),alt:``}),(0,F.jsx)(`img`,{className:`prize-fireworks`,src:Ue(`fireworks`),alt:``}),(0,F.jsx)(`span`,{className:`year`,children:`FELIZ 2027!`}),(0,F.jsxs)(Qe,{children:[`REI DA`,(0,F.jsx)(`br`,{}),`FORTUNA`]}),(0,F.jsx)(Xe,{mood:`kick`,size:`lg`,label:!1}),n?(0,F.jsxs)(`div`,{className:`champion`,children:[(0,F.jsx)(et,{name:n.name,rank:1,size:`lg`}),(0,F.jsx)(`b`,{children:n.name.toUpperCase()}),(0,F.jsxs)(`span`,{children:[O(n.score),` FICHAS`]})]}):(0,F.jsx)(`p`,{children:`Ninguém jogou. Que noite.`}),(r||i)&&(0,F.jsx)(`div`,{className:`prize-runners`,children:[r,i].filter(Boolean).map(e=>(0,F.jsxs)(`span`,{children:[(0,F.jsxs)(`b`,{children:[e.rank,`º`]}),` `,e.name,` · `,O(e.score)]},e.id))}),(0,F.jsxs)(`p`,{children:[`Campeão oficial da noite.`,(0,F.jsx)(`br`,{}),`Auditoria completamente inexistente.`]}),(0,F.jsx)(`button`,{className:`gold-button`,onClick:()=>e(`ranking`),children:`VER PÓDIO FINAL`}),(0,F.jsx)(`img`,{className:`splash-waves`,src:Ue(`waves-red`),alt:``})]})}var wt=[`A`,`2`,`3`,`4`,`5`,`6`,`7`,`8`,`9`,`10`,`J`,`Q`,`K`];function Tt(e){return e===`A`?11:e===`J`||e===`Q`||e===`K`?10:Number(e)}function Et(e){let t=0,n=0;for(let r of e)t+=Tt(r),r===`A`&&n++;for(;t>21&&n>0;)t-=10,n--;return{total:t,soft:n>0,blackjack:e.length===2&&t===21,bust:t>21}}function Dt(e){return Et(e).total<17}function Ot(e,t,i=!1){let n=Et(e),r=Et(t);i&&(n.blackjack=!1);return n.bust?`bust`:n.blackjack&&!r.blackjack?`blackjack`:r.blackjack&&!n.blackjack?`lose`:n.blackjack&&r.blackjack?`push`:r.bust||n.total>r.total?`win`:n.total<r.total?`lose`:`push`}function kt(e,t,n,r=!1,o=!1){let i=Ot(e,t,o),a=r?n*2:n;switch(i){case`blackjack`:return{outcome:i,delta:Math.floor(n*1.5)};case`win`:return{outcome:i,delta:a};case`push`:return{outcome:i,delta:0};default:return{outcome:i,delta:-a}}}function At(e){return e.length===2&&!Et(e).bust}function jt(e,t=!1,n=!1){return e.length>=2&&(t||Et(e).total>=21||n&&e.length>=3)}function Mt(e){let t=t=>e.hands[t]??[],n=e.players.find(e=>t(e).length<1);if(n)return{who:n,step:`inicial`};if(e.dealer.length<1)return{who:`dealer`,step:`casa-aberta`};if(n=e.players.find(e=>t(e).length<2))return{who:n,step:`inicial`};let r=e.players.find(n=>!jt(t(n),e.stood[n],e.doubled[n]));return r?{who:r,step:`jogada`}:e.players.length>0&&e.players.every(e=>Et(t(e)).bust)?{who:null,step:`fim`}:e.dealer.length<2||Dt(e.dealer)&&e.players.some(n=>{let r=Et(t(n));return!r.bust&&!(r.blackjack&&!e.split?.[n.split(`~`)[0]])})?{who:`dealer`,step:`casa`}:{who:null,step:`fim`}}function Nt(e,t=100,n=!0){if(e.length<2)throw Error(`Precisa de pelo menos 2 lados`);return{sides:e,scores:e.map(()=>0),target:t,roundToFive:n,winner:null,log:[]}}function Pt(e,t){return t?Math.floor(e/5)*5:e}function Ft(e,t,n,r=`bateu`){if(e.winner!==null)throw Error(`Partida encerrada`);if(t<0||t>=e.sides.length)throw Error(`Lado inválido`);if(n<0)throw Error(`Pontos inválidos`);let i=Pt(n,e.roundToFive),a=[...e.scores];a[t]+=i;let o=a[t]>=e.target?t:null;return{...e,scores:a,winner:o,log:[...e.log,`${e.sides[t]} ${r} (+${i})`]}}var It=[{sb:50,bb:100},{sb:100,bb:200},{sb:200,bb:400},{sb:300,bb:600},{sb:500,bb:1e3},{sb:1e3,bb:2e3}];function Lt(e,t,n=15,r=It){let i=Math.max(0,t-e),a=Math.min(r.length-1,Math.floor(i/(n*6e4))),o=a<r.length-1?e+(a+1)*n*6e4:null;return{index:a,level:r[a],nextAt:o}}function Rt(e,t){if(e<2)throw Error(`Precisa de 2 jogadores`);return e===2?{dealer:t,sb:t,bb:(t+1)%2}:{dealer:t,sb:(t+1)%e,bb:(t+2)%e}}var zt=new Set([1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36]),Bt={numero:`Número`,vermelho:`Vermelho`,preto:`Preto`,par:`Par`,impar:`Ímpar`,baixo:`1 a 18`,alto:`19 a 36`,duzia:`Dúzia`,coluna:`Coluna`},Vt={numero:35,duzia:2,coluna:2,vermelho:1,preto:1,par:1,impar:1,baixo:1,alto:1};function Ht(e){return e===0?`verde`:zt.has(e)?`vermelho`:`preto`}function Ut(e){return!(e.amount>0)||!Number.isInteger(e.amount)?!1:e.type===`numero`?Number.isInteger(e.value)&&e.value>=0&&e.value<=36:e.type===`duzia`||e.type===`coluna`?e.value===1||e.value===2||e.value===3:!0}function Wt(e,t){if(e.type===`numero`)return e.value===t;if(t===0)return!1;switch(e.type){case`vermelho`:return zt.has(t);case`preto`:return!zt.has(t);case`par`:return t%2==0;case`impar`:return t%2==1;case`baixo`:return t<=18;case`alto`:return t>=19;case`duzia`:return Math.ceil(t/12)===e.value;case`coluna`:return(t-1)%3+1===e.value}return!1}function Gt(e,t){let n={};for(let r of e){let e=Wt(r,t)?r.amount*Vt[r.type]:-r.amount;n[r.player]=(n[r.player]||0)+e}return n}function z(e=Kt){return e(37)}function Kt(e){let t=new Uint32Array(1),n=Math.floor(4294967296/e)*e;do crypto.getRandomValues(t);while(t[0]>=n);return t[0]%e}function qt(e,t,n){if(!(n>0))throw Error(`Aposta inválida`);if(t<0||t>=e.length)throw Error(`Vencedor inválido`);let r={},i=e[t];if(!i.length)throw Error(`Time vencedor vazio`);let a=0;e.forEach((e,i)=>{if(i!==t)for(let t of e)r[t]=-n,a+=n});let o=Math.floor(a/i.length);return i.forEach((e,t)=>{r[e]=o+(t===0?a-o*i.length:0)}),r}var Jt=[1,3,6,9,12],Yt={1:`Mão normal`,3:`Truco`,6:`Seis`,9:`Nove`,12:`Doze`};function Xt(e=12){return{scores:[0,0],target:e,handValue:1,pending:null,lastRaiseBy:null,winner:null,log:[]}}var Zt=e=>+(e===0);function Qt(e){let t=e.scores.map(t=>t===e.target-1);return t[0]&&t[1]?`ferro`:t[0]||t[1]?`onze`:`normal`}function $t(e){return Qt(e)===`onze`?3:1}function en(e){let t=Jt.indexOf(e);return t>=0&&t<Jt.length-1?Jt[t+1]:null}function tn(e,t){return e.winner!==null||e.pending||Qt(e)!==`normal`||e.lastRaiseBy===t?!1:en(e.handValue)!==null}function nn(e,t){if(!tn(e,t))throw Error(`Não pode pedir agora`);let n=en(e.handValue);return{...e,pending:{by:t,value:n},log:[...e.log,`Dupla ${t===0?`A`:`B`} pediu ${Yt[n]}`]}}function rn(e){if(!e.pending)throw Error(`Nada para aceitar`);return{...e,handValue:e.pending.value,lastRaiseBy:e.pending.by,pending:null,log:[...e.log,`Aceitou: vale ${e.pending.value}`]}}function an(e){if(!e.pending)throw Error(`Nada para correr`);let t=e.pending.by;return cn({...e,pending:null},t,e.handValue,`Correu: Dupla ${t===0?`A`:`B`} leva ${e.handValue}`)}function on(e,t){if(Qt(e)!==`onze`||e.scores[t]!==e.target-1)throw Error(`Só a dupla com 11 pode correr da mão de onze`);return cn(e,Zt(t),1,`Dupla ${t===0?`A`:`B`} correu da mão de onze`)}function sn(e,t){if(e.winner!==null)throw Error(`Partida encerrada`);if(e.pending)throw Error(`Responda o pedido antes`);return cn(e,t,e.handValue,`Dupla ${t===0?`A`:`B`} ganhou a mão (+${e.handValue})`)}function cbEmpate(e){if(e.winner!==null||e.pending)throw Error(`Agora não dá`);let t={...e,lastRaiseBy:null,log:[...e.log,`Mão empatada: ninguém marca`]};return{...t,handValue:$t(t)}}function cn(e,t,n,r){let i=[...e.scores];i[t]=Math.min(e.target,i[t]+n);let a=i[t]>=e.target?t:null,o={...e,scores:i,winner:a,pending:null,lastRaiseBy:null,log:[...e.log,r]};return{...o,handValue:a===null?$t(o):e.handValue}}var ln=250,un=256,dn=(e,t)=>ln/Math.min(e.img.naturalWidth,e.img.naturalHeight)*t;function fn(e,t){let n=dn(e,t.zoom),r=(e,t)=>Math.min(0,Math.max(ln-t*n,e));return{zoom:t.zoom,x:r(t.x,e.img.naturalWidth),y:r(t.y,e.img.naturalHeight)}}function pn({onClose:e}){let{me:t,run:n,notify:r}=I(),[i,a]=(0,_.useState)(null),[o,s]=(0,_.useState)({x:0,y:0,zoom:1}),[c,l]=(0,_.useState)(!1),u=(0,_.useRef)(null),d=(0,_.useRef)(null),f=(0,_.useRef)(null);if((0,_.useEffect)(()=>()=>{i&&URL.revokeObjectURL(i.url)},[i]),!t)return null;let p=e=>{let t=e.target.files?.[0];if(e.target.value=``,!t)return;let n=URL.createObjectURL(t),i=new Image;i.onload=()=>{let e={img:i,url:n},t=dn(e,1);s(fn(e,{zoom:1,x:(ln-i.naturalWidth*t)/2,y:(ln-i.naturalHeight*t)*.35})),a(e)},i.onerror=()=>{URL.revokeObjectURL(n),r(`err`,`Não consegui abrir essa foto. Tente outra.`)},i.src=n},m=e=>{if(!i)return;let t=e/o.zoom,n=ln/2;s(fn(i,{zoom:e,x:n-(n-o.x)*t,y:n-(n-o.y)*t}))},h=async(r,i)=>{l(!0);let a=await n((e,n)=>e.setPhoto(n,t.id,r),i);l(!1),a!==void 0&&e()};return(0,F.jsxs)(lt,{onClose:c?()=>{}:e,label:`Sua foto`,className:`photo-modal`,children:[(0,F.jsx)(`strong`,{children:i?`Ajuste sua foto`:`Sua foto`}),(0,F.jsx)(`input`,{ref:u,type:`file`,accept:`image/*`,capture:`user`,hidden:!0,onChange:p}),(0,F.jsx)(`input`,{ref:d,type:`file`,accept:`image/*`,hidden:!0,onChange:p}),i?(0,F.jsxs)(F.Fragment,{children:[(0,F.jsx)(`div`,{className:`photo-crop`,style:{width:ln,height:ln},onPointerDown:e=>{e.currentTarget.setPointerCapture(e.pointerId),f.current={px:e.clientX,py:e.clientY,x:o.x,y:o.y}},onPointerMove:e=>{let t=f.current;t&&s(fn(i,{zoom:o.zoom,x:t.x+e.clientX-t.px,y:t.y+e.clientY-t.py}))},onPointerUp:()=>{f.current=null},onPointerCancel:()=>{f.current=null},children:(0,F.jsx)(`img`,{src:i.url,alt:`Prévia da sua foto`,draggable:!1,style:{width:i.img.naturalWidth*dn(i,o.zoom),transform:`translate(${o.x}px, ${o.y}px)`}})}),(0,F.jsx)(`small`,{children:`Arraste pra centralizar o rosto`}),(0,F.jsxs)(`label`,{className:`photo-zoom`,children:[(0,F.jsx)(L,{name:`minus`,size:16}),(0,F.jsx)(`input`,{type:`range`,min:1,max:4,step:.02,value:o.zoom,"aria-label":`Aproximar a foto`,onChange:e=>m(Number(e.target.value))}),(0,F.jsx)(L,{name:`plus`,size:16})]}),(0,F.jsxs)(`div`,{className:`modal-actions`,children:[(0,F.jsx)(`button`,{className:`ghost`,disabled:c,onClick:()=>a(null),children:`Trocar`}),(0,F.jsx)(`button`,{className:`gold-button`,disabled:c,onClick:()=>{if(!i)return;let e=dn(i,o.zoom),t=ln/e,n=document.createElement(`canvas`);n.width=n.height=un;let r=n.getContext(`2d`);r.fillStyle=`#fff4d2`,r.fillRect(0,0,un,un),r.imageSmoothingQuality=`high`,r.drawImage(i.img,-o.x/e,-o.y/e,t,t,0,0,un,un),h(n.toDataURL(`image/jpeg`,.82),`Ficou lindo! Foto no ranking.`)},children:c?`SALVANDO…`:`SALVAR`})]})]}):(0,F.jsxs)(F.Fragment,{children:[(0,F.jsx)(et,{name:t.name,size:`xl`}),(0,F.jsx)(`small`,{children:`Ela aparece no ranking, nas mesas e no telão.`}),(0,F.jsx)(pt,{art:(0,F.jsx)(L,{name:`camera`,size:22}),title:`Tirar uma foto`,hint:`Abre a câmera`,onClick:()=>u.current?.click()}),(0,F.jsx)(pt,{tone:`red`,art:(0,F.jsx)(L,{name:`user`,size:22}),title:`Escolher da galeria`,hint:`Uma foto que você já tem`,onClick:()=>d.current?.click()}),t.photo_at&&(0,F.jsx)(pt,{tone:`dark`,art:(0,F.jsx)(L,{name:`x`,size:18}),title:`Remover minha foto`,hint:`Volta a mostrar as iniciais`,onClick:()=>h(null,`Foto removida.`)}),(0,F.jsx)(`button`,{className:`ghost-button full`,onClick:e,children:`Fechar`})]})]})}var mn={21:{quote:`“Eu paro no 17. Você para quando?”`,text:`Chegue o mais perto de 21 sem estourar. Blackjack paga 3:2, vitória paga 1:1, empate devolve. A casa puxa até 16 e para no 17. Dobrar: aposta em dobro e só mais 1 carta. Dividir: com 2 cartas iguais, vira 2 mãos (1 vez só). As cartas são de verdade: o BJ-21 soma e acerta as contas.`},roleta:{quote:`“Gira, gira… e ninguém sabe onde para.”`,text:`Roleta europeia (0 a 36). Número paga 35:1, dúzia e coluna 2:1, cor, par/ímpar e metades 1:1. Não tem aposta em 2 ou 4 números juntos. O zero leva as apostas de fora. O GIRÓ sorteia o número, ou vocês giram a roleta da mesa e digitam o que saiu.`},poker:{quote:`“O blind sobe. A paciência desce.”`,text:`Texas Hold'em sem limite. Cada um recebe 2 cartas e aposta. Abrem 3 cartas no meio (flop), depois a 4ª (turn) e a 5ª (river), com apostas a cada vez. Ganha a melhor mão de 5 cartas, ou quem sobrar se todos correrem.`},truco:{quote:`“TRUCO, marreco!”`,text:`Truco paulista em duplas até 12 tentos (dá pra mudar a meta). Truco vale 3, depois 6, 9 e 12. Se pedirem truco, dá pra responder com seis na hora. Mão de onze vale 3 e não pode trucar; mão de ferro (11 x 11) decide o jogo. Se as três rodadas da mão empatarem, ninguém marca. A dupla perdedora paga a aposta pra vencedora.`},domino:{quote:`“Bateu? Conta as pedras!”`,text:`Dominó de pontos. Quem bate soma as pedras que sobraram na mão dos adversários. Se trancar, ganha quem tem menos pontos na mão; no empate, ninguém marca. Quem chegar na meta leva a aposta de quem perdeu.`}},hn={21:[`Uma pessoa embaralha e dá as cartas de verdade.`,`No app, coloque a aposta de cada um.`,`Uma carta pra cada um, uma pra casa, e mais uma pra cada. O app diz de quem é a vez: toque na carta que saiu.`,`No fim ele mostra quem ganhou. Toque em PAGAR e troquem as fichas.`],roleta:[`Toque no seu nome e escolha a ficha.`,`Toque onde quer apostar. Cada toque coloca mais uma ficha.`,`Errou? Mude pra “Tirar ficha” e toque no mesmo lugar.`,`Todo mundo apostou? Toque em GIRAR. O app sorteia e paga. Tem roleta de verdade? Escolha “Roleta da mesa” e digite o número.`],truco:[`Monte as duplas e combine a aposta.`,`Joguem com o baralho de verdade.`,`A mão é uma melhor de 3 rodadas. Marque só quem ganhou a mão. Se pedirem truco, toque em TRUCO.`,`Quem chegar na meta leva. Dá pra mudar a meta ou terminar antes. Toque em PAGAR e troquem as fichas.`],domino:[`Combine a meta de pontos e a aposta.`,`Joguem com as pedras de verdade.`,`Alguém bateu ou trancou? Toque em quem ganhou e some as pedras dos adversários.`,`Quem chegar na meta leva. Dá pra mudar a meta ou terminar antes. Toque em PAGAR e troquem as fichas.`],poker:[`Combinem o montinho de fichas de cada um. Ainda não é aposta.`,`Deem 2 cartas pra cada um. O app diz de quem é a vez: marque se correu, pagou ou aumentou.`,`Fechou a rodada? Abram as cartas do meio e marquem quais saíram.`,`No fim, toque em quem ganhou. O app entrega o pote e já passa pra próxima mão.`]},gn={21:1,roleta:1,truco:2,domino:2,poker:2};function _n({game:e}){return(0,F.jsx)(`ol`,{className:`howto`,children:hn[e].map(e=>(0,F.jsx)(`li`,{children:e},e))})}function vn({table:e,onResume:t}){let{snap:n,session:r,banca:i,run:a}=I(),o=st(2e4),[s,c]=(0,_.useState)(!1);if(!n)return null;let l=fe(n,e,o);if(l===null)return null;let u=le(n,e.id),d=ce(n,e.id),f=i||d.some(e=>e.id===r?.player_id);if(!u&&f)return null;let p=l>=120?`${Math.floor(l/60)} horas`:l>=60?`1 hora`:`${l} min`,m=d.map(e=>A(e.name)).join(`, `);return(0,F.jsxs)(`section`,{className:`idle-card`,children:[(0,F.jsxs)(`div`,{className:`idle-top`,children:[(0,F.jsx)(Xe,{mood:`sleep`,size:`sm`,label:!1}),(0,F.jsxs)(`div`,{children:[(0,F.jsx)(`b`,{children:u?`Esqueceram esse jogo?`:`Mesa esquecida?`}),(0,F.jsxs)(`small`,{children:[`Ninguém mexe há `,p,`.`,!f&&m?` Quem estava: ${m}.`:``]})]})]}),f?(0,F.jsxs)(`div`,{className:`modal-actions`,children:[(0,F.jsx)(`button`,{className:`ghost`,onClick:()=>c(!0),children:`Cancelar jogo`}),(0,F.jsx)(`button`,{className:`gold-button`,onClick:()=>a((e,t)=>e.updateMatch(t,u.id,u.state),`Bora! Jogo de volta.`).then(e=>{e!==void 0&&t?.()}),children:`CONTINUAR`})]}):(0,F.jsx)(`button`,{className:`gold-button full`,onClick:()=>c(!0),children:`LIBERAR A MESA`}),s&&(0,F.jsx)(dt,{mood:`sleep`,title:f?`Cancelar esse jogo?`:`Liberar a mesa?`,text:f?`O placar some e ninguém ganha nem perde fichas.`:`${m?`Confira se ${m} já ${d.length>1?`pararam`:`parou`} mesmo. `:``}${u?`O jogo parado é cancelado, ninguém paga nada e os`:`Os`} lugares ficam livres.`,confirm:f?`Sim, cancelar`:`Liberar`,cancel:`Voltar`,onConfirm:()=>{c(!1),f?a((e,t)=>e.cancelMatch(t,u.id),`Jogo cancelado. Ninguém pagou nada.`):a((t,n)=>t.freeTable(n,e.id),`Mesa liberada! Pode sentar.`)},onCancel:()=>c(!1)})]})}function yn(){let{go:e}=Be(),[t,n]=(0,_.useState)(!1),{snap:r,me:i}=I();if(!r)return null;let a=re(r).slice(0,3),o=[a[1],a[0],a[2]].filter(Boolean),s=r.tables.find(e=>e.status===`em_jogo`&&le(r,e.id)&&ce(r,e.id).some(e=>e.id===i?.id));return(0,F.jsxs)(`main`,{className:`screen has-tabs`,children:[(0,F.jsx)(R,{title:`Boa noite, ${A(i?.name??``)}!`}),r.night.status===`encerrada`&&(0,F.jsxs)(`button`,{className:`ended-banner`,onClick:()=>e(`premio`),children:[(0,F.jsx)(Ze,{name:`badge`}),(0,F.jsxs)(`span`,{children:[(0,F.jsx)(`b`,{children:`A NOITE ACABOU!`}),(0,F.jsx)(`small`,{children:`Toque pra ver o Rei da Fortuna`})]}),(0,F.jsx)(L,{name:`chevron`})]}),(0,F.jsx)($e,{}),s&&(0,F.jsx)(pt,{tone:`red`,art:(0,F.jsx)(rt,{game:s.game}),title:`Seu jogo tá rolando`,hint:`${s.name} · toque pra voltar`,onClick:()=>e(`mesa`,{tableId:s.id})}),(0,F.jsxs)(`div`,{className:`quick-actions`,children:[(0,F.jsxs)(`button`,{className:`gold-button`,onClick:()=>e(`mesas`),children:[(0,F.jsx)(L,{name:`cards`}),` JOGAR`]}),(0,F.jsxs)(`button`,{className:`ghost-button`,onClick:()=>e(`rebuy`),children:[(0,F.jsx)(L,{name:`plus`}),` Pegar mais fichas`]})]}),i?.photo_at===null&&(0,F.jsx)(pt,{art:(0,F.jsx)(L,{name:`camera`,size:22}),title:`Bota sua cara no ranking!`,hint:`Coloque uma foto sua`,onClick:()=>n(!0)}),t&&(0,F.jsx)(pn,{onClose:()=>n(!1)}),i&&i.games===0&&(0,F.jsxs)(`section`,{className:`rules-card first-time`,children:[(0,F.jsx)(`h2`,{children:`Como funciona`}),(0,F.jsxs)(`ol`,{className:`howto`,children:[(0,F.jsxs)(`li`,{children:[`Escolha uma mesa e toque em `,(0,F.jsx)(`b`,{children:`SENTAR`}),`.`]}),(0,F.jsx)(`li`,{children:`Joguem com cartas e fichas de verdade. O app marca os pontos e diz quem paga quem.`}),(0,F.jsx)(`li`,{children:`Seu saldo e o ranking mudam sozinhos.`}),(0,F.jsxs)(`li`,{children:[`Ficou sem ficha? Toque em `,(0,F.jsx)(`b`,{children:`Pegar mais fichas`}),`.`]})]})]}),(0,F.jsxs)(`section`,{className:`promo`,children:[(0,F.jsx)(`img`,{className:`promo-clouds`,src:Ue(`cloud-gold`),alt:``}),(0,F.jsxs)(`div`,{children:[(0,F.jsx)(`span`,{className:`tag`,children:`OFERTA IMPERDÍVEL`}),(0,F.jsxs)(`strong`,{children:[`DEPOSITE 0`,(0,F.jsx)(`br`,{}),`E GANHE 0!`]}),(0,F.jsx)(`small`,{children:`Zero burocracia. Zero retorno.`})]}),(0,F.jsx)(Xe,{animal:`tigre`,mood:`ingot`,size:`sm`,label:!1})]}),(0,F.jsxs)(`section`,{children:[(0,F.jsxs)(`div`,{className:`section-head`,children:[(0,F.jsx)(`h2`,{children:`Ranking ao vivo`}),(0,F.jsxs)(`button`,{onClick:()=>e(`ranking`),children:[`Ver todos `,(0,F.jsx)(L,{name:`chevron`,size:14})]})]}),o.length?(0,F.jsx)(`div`,{className:`mini-podium`,children:o.map(e=>(0,F.jsxs)(`div`,{className:`podium-person pos-${e.rank}`,children:[(0,F.jsx)(et,{name:e.name,rank:e.rank}),(0,F.jsx)(`b`,{children:A(e.name)}),(0,F.jsx)(`span`,{children:O(e.score)})]},e.id))}):(0,F.jsx)(gt,{title:`Ninguém chegou ainda`,text:`O pódio enche quando a galera entrar.`})]}),(0,F.jsxs)(`section`,{children:[(0,F.jsxs)(`div`,{className:`section-head`,children:[(0,F.jsx)(`h2`,{children:`Mesas da fortuna`}),(0,F.jsxs)(`button`,{onClick:()=>e(`mesas`),children:[`Ver todas `,(0,F.jsx)(L,{name:`chevron`,size:14})]})]}),(0,F.jsx)(`div`,{className:`table-list`,children:r.tables.filter(e=>e.status!==`fechada`).slice(0,3).map(t=>(0,F.jsx)(it,{table:t,seated:ce(r,t.id).length,onClick:()=>e(`mesa`,{tableId:t.id})},t.id))})]}),(0,F.jsxs)(`section`,{className:`new-year-card`,children:[(0,F.jsx)(`img`,{className:`ny-fireworks`,src:Ue(`fireworks`),alt:``}),(0,F.jsxs)(`div`,{children:[(0,F.jsx)(`span`,{className:`eyebrow`,children:`CONTAGEM PARA A VIRADA`}),(0,F.jsx)(ct,{})]}),(0,F.jsx)(Ze,{name:`champagne`,className:`ny-champagne`})]}),(0,F.jsx)(ot,{})]})}
 function bn() {
   let { go: e } = Be(),
     { snap: t, session: n } = I(),
@@ -594,7 +594,9 @@ function In({ table: e, seats: t, match: n }) {
       ],
     });
   }
-  let m = t.filter((e) => (a.bets[e.id] ?? 0) > 0);
+  let sp = a.split ?? {},
+    m = t.filter((e) => (a.bets[e.id] ?? 0) > 0).flatMap((e) => (sp[e.id] && a.phase !== `apostas` ? [e, { ...e, id: `${e.id}~2`, dona: e.id }] : [e])),
+    ap = (e) => a.bets[e.split(`~`)[0]] ?? 0;
   if (a.phase === `apostas`)
     return (0, F.jsxs)(`div`, {
       className: `console-body`,
@@ -649,12 +651,12 @@ function In({ table: e, seats: t, match: n }) {
     });
   let h = a.stood ?? {},
     g = a.order ?? [],
-    v = Mt({ players: m.map((e) => e.id), hands: a.hands, dealer: a.dealer, stood: h, doubled: a.doubled }),
+    v = Mt({ players: m.map((e) => e.id), hands: a.hands, dealer: a.dealer, stood: h, doubled: a.doubled, split: sp }),
     y = s ?? v.who,
     b = Et(a.dealer),
     x = (e) => (e === `dealer` ? a.dealer : (a.hands[e] ?? [])),
     S = (e, t) => (e === `dealer` ? { ...a, dealer: t } : { ...a, hands: { ...a.hands, [e]: t } }),
-    C = (e) => (e === `dealer` ? `a casa` : A(f.get(e) ?? `?`)),
+    C = (e) => (e === `dealer` ? `a casa` : A(f.get(e.split(`~`)[0]) ?? `?`) + (sp[e.split(`~`)[0]] ? (e.includes(`~`) ? ` (mão 2)` : ` (mão 1)`) : ``)),
     w = (e) => {
       !y || x(y).length >= 11 || (o({ ...S(y, [...x(y), e]), order: [...g, y] }), c(null));
     },
@@ -665,17 +667,25 @@ function In({ table: e, seats: t, match: n }) {
       o({ ...S(e, x(e).slice(0, -1)), order: g.filter((e, n) => n !== t), stood: { ...h, [e]: !1 } });
     },
     E = v.step === `fim` && m.length > 0,
-    D = E ? m.map((e) => ({ id: e.id, ...kt(a.hands[e.id], a.dealer, a.bets[e.id], !!a.doubled[e.id]) })) : [],
-    k = Object.fromEntries(D.map((e) => [e.id, e.delta])),
+    D = E ? m.map((e) => ({ id: e.id, ...kt(a.hands[e.id], a.dealer, ap(e.id), !!a.doubled[e.id], !!sp[e.dona ?? e.id]) })) : [],
+    k = D.reduce((e, t) => { let n = t.id.split(`~`)[0]; return { ...e, [n]: (e[n] ?? 0) + t.delta }; }, {}),
     ee = { blackjack: `BLACKJACK!`, win: `GANHOU`, push: `EMPATE`, lose: `PERDEU`, bust: `ESTOUROU` },
-    te = v.step === `jogada` && !s && At(x(v.who)),
+    dona = v.step === `jogada` ? v.who.split(`~`)[0] : null,
+    gasto = dona ? [dona, `${dona}~2`].reduce((e, t) => e + (t === dona || sp[dona] ? ap(t) * (a.doubled[t] ? 2 : 1) : 0), 0) : 0,
+    sobra = dona ? (t.find((e) => e.id === dona)?.balance ?? 0) - gasto >= ap(dona) : !1,
+    te = v.step === `jogada` && !s && At(x(v.who)) && (sobra || a.doubled[v.who]),
+    par = v.step === `jogada` && !s && !sp[dona] && sobra && !a.doubled[v.who] && x(v.who).length === 2 && x(v.who)[0] === x(v.who)[1],
     ne = v.who ? Et(x(v.who)).total : 0,
     re = s
       ? `Corrigindo ${C(s)}: toque na carta certa ou em Desfazer.`
       : v.step === `inicial`
-        ? `${x(v.who).length + 1}ª carta de ${C(v.who)}: qual saiu?`
+        ? sp[v.who.split(`~`)[0]]
+          ? `Dividiu! Mais uma carta pra ${C(v.who)}: qual saiu?`
+          : a.dealer.length
+            ? `Segunda rodada: 2ª carta de ${C(v.who)}.`
+            : `Uma carta pra cada um. Qual saiu pra ${C(v.who)}?`
         : v.step === `casa-aberta`
-          ? `Agora 1 carta aberta pra casa. Qual saiu?`
+          ? `Agora a carta aberta da casa. Qual saiu?`
           : v.step === `jogada`
             ? a.doubled[v.who]
               ? `${C(v.who)} dobrou: só mais 1 carta.`
@@ -723,9 +733,9 @@ function In({ table: e, seats: t, match: n }) {
       v.step === `jogada` &&
         !s &&
         (0, F.jsxs)(`div`, {
-          className: `action-grid stop-row ${te ? `two` : ``}`,
+          className: `action-grid stop-row ${te && !a.doubled[v.who] ? `two` : ``}`,
           children: [
-            (0, F.jsxs)(`button`, {
+            !a.doubled[v.who] && (0, F.jsxs)(`button`, {
               className: `good`,
               onClick: () => o({ ...a, stood: { ...h, [v.who]: !0 } }),
               children: [`PAROU`, (0, F.jsxs)(`small`, { children: [C(v.who), ` fica com `, ne] })],
@@ -742,6 +752,12 @@ function In({ table: e, seats: t, match: n }) {
               : null,
           ],
         }),
+      par &&
+        (0, F.jsxs)(`button`, {
+          className: `secondary-action wide`,
+          onClick: () => o({ ...a, split: { ...sp, [dona]: !0 }, hands: { ...a.hands, [dona]: [x(dona)[0]], [`${dona}~2`]: [x(dona)[1]] }, order: g.filter((e) => e !== dona) }),
+          children: [`DIVIDIU O PAR`, (0, F.jsx)(`small`, { children: `vira 2 mãos, com mais ${O(ap(dona))} de aposta` })],
+        }),
       E &&
         !s &&
         (0, F.jsx)(Mn, {
@@ -752,10 +768,10 @@ function In({ table: e, seats: t, match: n }) {
         }),
       (0, F.jsx)(`div`, {
         className: `bj-players`,
-        children: t.map((e) => {
+        children: [...m, ...t.filter((e) => !(a.bets[e.id] > 0))].map((e) => {
           let t = a.hands[e.id] ?? [],
             n = Et(t),
-            r = a.bets[e.id] ?? 0,
+            r = ap(e.id),
             i = D.find((t) => t.id === e.id);
           return (0, F.jsxs)(
             `button`,
@@ -768,7 +784,7 @@ function In({ table: e, seats: t, match: n }) {
                 (0, F.jsxs)(`span`, {
                   className: `who`,
                   children: [
-                    (0, F.jsx)(`b`, { children: A(e.name) }),
+                    (0, F.jsx)(`b`, { children: C(e.id) }),
                     (0, F.jsx)(`small`, {
                       children: r ? `${O(a.doubled[e.id] ? r * 2 : r)}${a.doubled[e.id] ? ` (dobrou)` : ``}` : `fora da rodada`,
                     }),
@@ -778,7 +794,7 @@ function In({ table: e, seats: t, match: n }) {
                 i
                   ? (0, F.jsx)(`em`, { className: `outcome ${i.delta > 0 ? `up` : i.delta < 0 ? `down` : ``}`, children: ee[i.outcome] })
                   : h[e.id] && (0, F.jsx)(`em`, { className: `outcome`, children: `PAROU` }),
-                (0, F.jsx)(`b`, { className: `total ${n.bust ? `bust` : n.blackjack ? `bj` : ``}`, children: t.length ? n.total : `–` }),
+                (0, F.jsx)(`b`, { className: `total ${n.bust ? `bust` : n.blackjack && !sp[e.dona ?? e.id] ? `bj` : ``}`, children: t.length ? n.total : `–` }),
               ],
             },
             e.id,
@@ -792,7 +808,8 @@ function In({ table: e, seats: t, match: n }) {
             (0, F.jsxs)(`button`, { className: `chip-toggle`, onClick: T, children: [`↶ Desfazer carta`, s ? ` de ${C(s)}` : ``] }),
           s
             ? (0, F.jsx)(`button`, { className: `chip-toggle`, onClick: () => c(null), children: `Voltar ao jogo` })
-            : (0, F.jsx)(`button`, { className: `chip-toggle`, onClick: () => o({ ...a, phase: `apostas` }), children: `Mudar apostas` }),
+            : !Object.keys(sp).length && (0, F.jsx)(`button`, { className: `chip-toggle`, onClick: () => o({ ...a, phase: `apostas` }), children: `Mudar apostas` }),
+          !s && Object.keys(sp).map((e) => (a.hands[e]?.length === 1 && a.hands[`${e}~2`]?.length === 1 ? (0, F.jsx)(`button`, { className: `chip-toggle`, onClick: () => { let t = { ...a.hands, [e]: [a.hands[e][0], a.hands[`${e}~2`][0]] }, n = { ...sp }; (delete t[`${e}~2`], delete n[e], o({ ...a, hands: t, split: n, order: [...g, e, e] })); }, children: `Não dividiu` }, `j${e}`) : null)),
         ],
       }),
       (0, F.jsx)(`p`, { className: `console-hint`, children: `Errou uma carta? Toque na mão da pessoa pra corrigir.` }),
@@ -821,6 +838,9 @@ var Ln = [
         { type: `duzia`, value: 1, label: `1 a 12` },
         { type: `duzia`, value: 2, label: `13 a 24` },
         { type: `duzia`, value: 3, label: `25 a 36` },
+        { type: `coluna`, value: 1, label: `1, 4, 7… 34` },
+        { type: `coluna`, value: 2, label: `2, 5, 8… 35` },
+        { type: `coluna`, value: 3, label: `3, 6, 9… 36` },
       ],
     },
   ],
@@ -831,7 +851,7 @@ var Ln = [
       : e.type === `duzia`
         ? [`1 a 12`, `13 a 24`, `25 a 36`][e.value - 1]
         : e.type === `coluna`
-          ? `Coluna ${e.value}`
+          ? [`1, 4, 7… 34`, `2, 5, 8… 35`, `3, 6, 9… 36`][e.value - 1]
           : Bt[e.type];
 function Bn({ table: e, seats: t, match: n }) {
   let { run: r, session: i, snap: a } = I(),
@@ -1090,7 +1110,7 @@ function Un({ table: e, seats: t, match: n }) {
   ) {
     let n = t.filter((e) => o[e.id] === 0).map((e) => e.id),
       i = t.filter((e) => o[e.id] === 1).map((e) => e.id),
-      a = n.length > 0 && i.length > 0;
+      a = n.length > 0 && n.length === i.length;
     return (0, F.jsxs)(`div`, {
       className: `console-body`,
       children: [
@@ -1105,7 +1125,7 @@ function Un({ table: e, seats: t, match: n }) {
         (0, F.jsx)(On, { show: u < l, min: l }),
         (0, F.jsx)(Dn, { seats: t, need: () => u }),
         (0, F.jsx)(CbDock, { children: (0, F.jsx)(CbGo, { disabled: !a || u < l,
-          onClick: () => r((t, r) => t.startMatch(r, e.id, { teams: [n, i], stake: u, game: Xt(cbAte), undo: [] })), title: `COMEÇAR`, hint: a ? (u < l ? `A aposta mínima é ${O(l)}` : `Até ${cbAte} pontos · quem perde paga ${O(u)}`) : `Falta gente num dos times` }) }),
+          onClick: () => r((t, r) => t.startMatch(r, e.id, { teams: [n, i], stake: u, game: Xt(cbAte), undo: [] })), title: `COMEÇAR`, hint: a ? (u < l ? `A aposta mínima é ${O(l)}` : `Até ${cbAte} pontos · quem perde paga ${O(u)}`) : t.length % 2 ? `Truco é de 2 ou de 4 pessoas` : `Os times precisam ter a mesma quantidade` }) }),
       ],
     });
   }
@@ -1189,6 +1209,12 @@ function Un({ table: e, seats: t, match: n }) {
                     (0, F.jsxs)(`small`, { children: [`+`, m.handValue, ` pra `, v(m.pending.by)] }),
                   ],
                 }),
+                en(m.pending.value) &&
+                  (0, F.jsxs)(`button`, {
+                    className: `secondary-action reraise`,
+                    onClick: () => h((t) => nn(rn(t), +(t.pending.by === 0))),
+                    children: [`PEDIU ${C(m.pending.value)}!`, (0, F.jsx)(`small`, { children: `aumenta na resposta` })],
+                  }),
               ],
             })
           : (0, F.jsxs)(F.Fragment, {
@@ -1208,6 +1234,11 @@ function Un({ table: e, seats: t, match: n }) {
                       e,
                     ),
                   ),
+                }),
+                (0, F.jsx)(`button`, {
+                  className: `chip-toggle tie`,
+                  onClick: () => h(cbEmpate),
+                  children: `Empatou tudo: ninguém marca`,
                 }),
                 (tn(m, 0) || tn(m, 1)) &&
                   (0, F.jsxs)(`div`, {
@@ -1339,12 +1370,12 @@ function Wn({ table: e, seats: t, match: n }) {
     !n || !i)
   ) {
     let n = o ? [t.filter((e) => c[e.id] === 0).map((e) => e.id), t.filter((e) => c[e.id] === 1).map((e) => e.id)] : t.map((e) => [e.id]),
-      i = n.length >= 2 && n.every((e) => e.length > 0),
+      i = n.length >= 2 && n.every((e) => e.length > 0 && e.length === n[0].length),
       a = o ? n.map((e) => e.map((e) => A(w.get(e) ?? `?`)).join(` e `)) : t.map((e) => A(e.name));
     return (0, F.jsxs)(`div`, {
       className: `console-body`,
       children: [
-        (0, F.jsx)(jn, { variant: `host`, mood: `think`, text: `Quem bate ganha os pontos das pedras que sobraram com os outros.` }),
+        (0, F.jsx)(jn, { variant: `host`, mood: `think`, text: `Quem bate soma as pedras que sobraram na mão dos adversários.` }),
         (0, F.jsxs)(`div`, {
           className: `segmented`,
           children: [
@@ -1362,13 +1393,14 @@ function Wn({ table: e, seats: t, match: n }) {
         (0, F.jsx)(On, { show: m < p, min: p }),
         (0, F.jsx)(Dn, { seats: t, need: () => m }),
         (0, F.jsx)(CbDock, { children: (0, F.jsx)(CbGo, { disabled: !i || m < p,
-          onClick: () => r((t, r) => t.startMatch(r, e.id, { members: n, stake: m, game: Nt(a, u), undo: [] })), title: `COMEÇAR`, hint: i ? (m < p ? `A aposta mínima é ${O(p)}` : `Quem fizer ${u} primeiro leva`) : `Falta gente pra jogar` }) }),
+          onClick: () => r((t, r) => t.startMatch(r, e.id, { members: n, stake: m, game: Nt(a, u, !1), undo: [] })), title: `COMEÇAR`, hint: i ? (m < p ? `A aposta mínima é ${O(p)}` : `Quem fizer ${u} primeiro leva`) : o && t.length > 1 ? `As duplas precisam ter a mesma quantidade` : `Falta gente pra jogar` }) }),
       ],
     });
   }
   let T = i.game,
     E = T.winner === null ? {} : qt(i.members, T.winner, i.stake),
-    D = Math.floor(x / 5) * 5;
+    D = Pt(x, T.roundToFive),
+    cbDup = i.members.some((e) => e.length > 1);
   return (0, F.jsxs)(`div`, {
     className: `console-body`,
     children: [
@@ -1378,13 +1410,15 @@ function Wn({ table: e, seats: t, match: n }) {
         text:
           T.winner === null
             ? g === null
-              ? `Joguem até alguém bater. Vence quem fizer ${T.target}.`
-              : `Some as pedras que sobraram na mão dos outros.`
+              ? `Joguem até alguém bater ou o jogo trancar. Vence quem fizer ${T.target}.`
+              : cbDup
+                ? `Some as pedras que sobraram na mão da outra dupla.`
+                : `Some as pedras que sobraram na mão dos outros.`
             : T.scores[T.winner] >= T.target
               ? `${T.sides[T.winner]} chegou em ${T.scores[T.winner]}! Fim de jogo.`
               : `${T.sides[T.winner]} terminou na frente com ${T.scores[T.winner]}!`,
       }),
-      T.winner === null && (0, F.jsx)(`span`, { className: `form-label`, children: `1. ALGUÉM BATEU? TOQUE NO NOME` }),
+      T.winner === null && (0, F.jsx)(`span`, { className: `form-label`, children: `1. QUEM GANHOU A RODADA?` }),
       (0, F.jsx)(`div`, {
         className: `scoreboard multi`,
         children: T.sides.map((e, t) =>
@@ -1401,7 +1435,7 @@ function Wn({ table: e, seats: t, match: n }) {
                 (0, F.jsx)(`strong`, { children: e }),
                 (0, F.jsx)(`b`, { className: `pop`, children: T.scores[t] }, T.scores[t]),
                 (0, F.jsxs)(`span`, { children: [`de `, T.target] }),
-                T.winner === null && (0, F.jsx)(`em`, { className: `bateu-tag`, children: g === t ? `✓ BATEU` : `BATEU?` }),
+                T.winner === null && (0, F.jsx)(`em`, { className: `bateu-tag`, children: g === t ? `✓ GANHOU` : `GANHOU?` }),
                 (0, F.jsx)(`i`, { style: { width: `${Math.min(100, (T.scores[t] / T.target) * 100)}%` } }),
               ],
             },
@@ -1409,17 +1443,18 @@ function Wn({ table: e, seats: t, match: n }) {
           ),
         ),
       }),
+      T.winner === null && g === null && (0, F.jsx)(`p`, { className: `console-hint`, children: `Trancou? Ganha quem tem menos pontos na mão. Se empatar, ninguém marca: embaralhem e joguem de novo.` }),
       T.winner === null &&
         g !== null &&
         (0, F.jsxs)(F.Fragment, {
           children: [
-            (0, F.jsx)(ft, { label: `2. QUANTOS PONTOS SOBRARAM NA MÃO DOS OUTROS?`, value: x, onChange: S, steps: [1, 5, 10] }),
+            (0, F.jsx)(ft, { label: cbDup ? `2. QUANTOS PONTOS TEM NA MÃO DA OUTRA DUPLA?` : `2. QUANTOS PONTOS TEM NA MÃO DOS OUTROS?`, value: x, onChange: S, steps: [1, 5, 10] }),
             (0, F.jsxs)(`label`, {
               className: `check-row`,
               children: [
                 (0, F.jsx)(`input`, { type: `checkbox`, checked: y, onChange: (e) => b(e.target.checked) }),
                 (0, F.jsxs)(`span`, {
-                  children: [`O jogo trancou `, (0, F.jsx)(`small`, { children: `(ganha quem ficou com menos pontos na mão)` })],
+                  children: [`O jogo trancou `, (0, F.jsx)(`small`, { children: `(ninguém bateu, ganhou quem tinha menos pontos)` })],
                 }),
               ],
             }),
@@ -1433,12 +1468,12 @@ function Wn({ table: e, seats: t, match: n }) {
                   } catch {}
               },
               title: D ? `MARCAR +${D}` : `MARCAR PONTOS`,
-              hint: D ? `pra ${T.sides[g]}` : x > 0 ? `Menos de 5 não conta` : `Coloque os pontos primeiro`,
+              hint: D ? `pra ${T.sides[g]}` : x > 0 ? `Menos de 5 não conta` : `Some as pedras e coloque aqui`,
               }),
             }),
             (0, F.jsxs)(`p`, {
               className: `console-hint`,
-              children: [x > 0 && x !== D ? `${x} vira ${D}: ` : ``, `os pontos arredondam pra baixo, de 5 em 5.`],
+              children: T.roundToFive ? `Esta partida arredonda pra baixo, de 5 em 5.` : `Conte todas as bolinhas das pedras. A pedra 6-4, por exemplo, vale 10.`,
             }),
           ],
         }),
@@ -1487,198 +1522,409 @@ function Wn({ table: e, seats: t, match: n }) {
     ],
   });
 }
-function Gn({ table: e, seats: t, match: n }) {
-  let { run: r } = I(),
-    [i, a] = An(n),
-    o = Re(),
-    [s, c] = (0, _.useState)(o.buyIn),
-    [l, u] = (0, _.useState)(15),
-    [d, f] = (0, _.useState)(!1),
-    [p, m] = (0, _.useState)({}),
-    h = Nn(n),
-    g = st(1e3),
-    v = Pn(t);
-  if (!n || !i)
-    return (0, F.jsxs)(`div`, {
-      className: `console-body`,
-      children: [
-        (0, F.jsx)(jn, { variant: `blind`, text: `Cada um põe a mesma quantia de fichas na mesa. Eu cuido do relógio.` }),
-        (0, F.jsx)(ft, { label: `COM QUANTAS FICHAS CADA UM COMEÇA?`, value: s, onChange: c, steps: o.steps }),
-        (0, F.jsx)(Dn, { seats: t, need: () => s }),
-        s < o.min.poker && (0, F.jsxs)(`p`, { className: `short-note`, children: [`Comece com pelo menos `, O(o.min.poker), ` fichas cada um.`] }),
-        (0, F.jsx)(`span`, { className: `form-label`, children: `AUMENTAR OS BLINDS A CADA` }),
-        (0, F.jsx)(`div`, {
-          className: `filter-pills`,
-          children: [10, 15, 20, 30].map((e) =>
-            (0, F.jsxs)(`button`, { className: l === e ? `active` : ``, onClick: () => u(e), children: [e, ` min`] }, e),
-          ),
-        }),
-        (0, F.jsx)(`p`, { className: `console-hint`, children: `Blinds são as apostas obrigatórias de duas pessoas em cada mão (small / big):` }),
-        (0, F.jsx)(`div`, {
-          className: `blind-table`,
-          children: o.blinds.map((e, t) => (0, F.jsxs)(`span`, { children: [t + 1, `: `, O(e.sb), `/`, O(e.bb)] }, t)),
-        }),
-        (0, F.jsx)(CbDock, { children: (0, F.jsx)(CbGo, { disabled: t.length < 2 || s < o.min.poker,
-          onClick: () =>
-            r((n, r) =>
-              n.startMatch(r, e.id, {
-                buyIn: Object.fromEntries(t.map((e) => [e.id, s])),
-                startedAt: Date.now(),
-                minutes: l,
-                dealer: 0,
-                hand: 1,
-                order: t.map((e) => e.id),
-                unit: s,
-                levels: o.blinds,
-              }),
-            ), title: `COMEÇAR`, hint: t.length < 2 ? `Falta gente pra jogar` : `${t.length} jogadores · ${O(s * t.length)} na mesa` }) }),
-      ],
-    });
-  let y = i.order.filter((e) => t.some((t) => t.id === e)).concat(t.filter((e) => !i.order.includes(e.id)).map((e) => e.id)),
-    b = Lt(i.startedAt, g, i.minutes, i.levels ?? o.blinds),
-    x = b.nextAt ? b.nextAt - g : 0,
-    S = `${String(Math.floor(x / 6e4)).padStart(2, `0`)}:${String(Math.floor((x % 6e4) / 1e3)).padStart(2, `0`)}`,
-    C = y.length >= 2 ? Rt(y.length, i.dealer % y.length) : null,
-    w = y.reduce((e, t) => e + (i.buyIn[t] ?? 0), 0),
-    T = y.reduce((e, t) => e + (p[t] ?? 0), 0),
-    E = Object.fromEntries(y.map((e) => [e, (p[e] ?? 0) - (i.buyIn[e] ?? 0)])),
-    D = T - w,
-    ee = i.unit ?? s;
-  return (0, F.jsxs)(`div`, {
-    className: `console-body`,
-    children: [
-      (0, F.jsx)(jn, {
-        variant: `blind`,
-        mood: x < 6e4 && b.nextAt ? `angry` : `shades`,
-        text: b.nextAt ? `Blinds ${O(b.level.sb)}/${O(b.level.bb)}. Sobe em ${S}.` : `Último nível: ${O(b.level.sb)}/${O(b.level.bb)}. All-in logo!`,
-      }),
-      (0, F.jsxs)(`div`, {
-        className: `blind-clock`,
-        children: [
-          (0, F.jsxs)(`div`, {
-            children: [
-              (0, F.jsxs)(`small`, { children: [`NÍVEL `, b.index + 1] }),
-              (0, F.jsxs)(`b`, { children: [O(b.level.sb), ` / `, O(b.level.bb)] }),
-            ],
-          }),
-          (0, F.jsxs)(`div`, { children: [(0, F.jsx)(`small`, { children: `PRÓXIMO` }), (0, F.jsx)(`b`, { children: b.nextAt ? S : `—` })] }),
-          (0, F.jsxs)(`div`, { children: [(0, F.jsx)(`small`, { children: `MÃO` }), (0, F.jsxs)(`b`, { children: [`#`, i.hand] })] }),
-        ],
-      }),
-      (0, F.jsx)(`div`, {
-        className: `poker-seats`,
-        children: y.map((e, t) =>
-          (0, F.jsxs)(
-            `div`,
-            {
-              className: C && (t === C.dealer || t === C.sb || t === C.bb) ? `marked` : ``,
-              children: [
-                (0, F.jsx)(et, { name: v.get(e) ?? `?`, size: `sm` }),
-                (0, F.jsx)(`b`, { children: A(v.get(e) ?? `?`) }),
-                C &&
-                  (0, F.jsxs)(`span`, {
-                    className: `markers`,
-                    children: [
-                      t === C.dealer && (0, F.jsx)(`i`, { className: `d`, children: `DEALER` }),
-                      t === C.sb && (0, F.jsxs)(`i`, { className: `sb`, children: [`PAGA `, O(b.level.sb)] }),
-                      t === C.bb && (0, F.jsxs)(`i`, { className: `bb`, children: [`PAGA `, O(b.level.bb)] }),
-                    ],
-                  }),
-                (0, F.jsxs)(`small`, { children: [`pôs `, O(i.buyIn[e] ?? 0), ` na mesa`] }),
-                !d &&
-                  (0, F.jsxs)(`span`, {
-                    className: `rebuy-tools`,
-                    children: [
-                      (i.buyIn[e] ?? 0) > ee &&
-                        (0, F.jsxs)(`button`, {
-                          className: `chip-toggle`,
-                          onClick: () => a({ ...i, order: y, buyIn: { ...i.buyIn, [e]: i.buyIn[e] - ee } }),
-                          children: [`− Tirar `, O(ee)],
-                        }),
-                      (0, F.jsxs)(`button`, {
-                        className: `chip-toggle`,
-                        onClick: () => a({ ...i, order: y, buyIn: { ...i.buyIn, [e]: (i.buyIn[e] ?? 0) + ee } }),
-                        children: [`+ Pôr mais `, O(ee)],
-                      }),
-                    ],
-                  }),
-              ],
-            },
-            e,
-          ),
-        ),
-      }),
-      d
-        ? (0, F.jsxs)(`div`, {
-            className: `closing`,
-            children: [
-              (0, F.jsxs)(`p`, { className: `console-hint`, children: [`Com quantas fichas cada um ficou? A soma tem que dar `, O(w), `.`] }),
-              y.map((e) =>
-                (0, F.jsxs)(
-                  `div`,
-                  {
-                    className: `final-row`,
-                    children: [
-                      (0, F.jsx)(`b`, { children: A(v.get(e) ?? `?`) }),
-                      (0, F.jsx)(ft, { value: p[e] ?? 0, onChange: (t) => m({ ...p, [e]: t }), steps: [o.unit] }),
-                      (0, F.jsx)(`em`, { className: E[e] >= 0 ? `up` : `down`, children: k(E[e]) }),
-                    ],
-                  },
-                  e,
-                ),
-              ),
-              D === 0
-                ? (0, F.jsx)(Mn, {
-                    deltas: E,
-                    names: v,
-                    onPay: () =>
-                      r(
-                        (e, t) => e.settleMatch(t, n.id, E, { ...i, finals: p }, `${i.hand} ${i.hand === 1 ? `mão` : `mãos`}`),
-                        `Partida paga! Troquem as fichas.`,
-                      ),
-                    label: `PAGAR`,
-                  })
-                : (0, F.jsxs)(`p`, {
-                    className: `entry-warn`,
-                    children: [D > 0 ? `Tem ${O(D)} fichas a mais` : `Ainda faltam ${O(-D)} fichas`, `. Confira a contagem.`],
-                  }),
-              (0, F.jsx)(pt, {
-                tone: `dark`,
-                art: (0, F.jsx)(L, { name: `back`, size: 20 }),
-                title: `Voltar pro jogo`,
-                hint: `Ainda não acabou`,
-                onClick: () => f(!1),
-              }),
-            ],
-          })
-        : (0, F.jsxs)(F.Fragment, {
-            children: [
-              (0, F.jsx)(CbDock, {
-                children: (0, F.jsx)(CbGo, {
-                  title: `PRÓXIMA MÃO`,
-                  hint: `A mão ${i.hand} acabou? Passa a vez de dar as cartas`,
-                  onClick: () => a({ ...i, order: y, dealer: (i.dealer + 1) % y.length, hand: i.hand + 1 }),
-                }),
-              }),
-              i.hand > 1 &&
-                (0, F.jsx)(`button`, {
-                  className: `chip-toggle undo`,
-                  onClick: () => a({ ...i, order: y, dealer: (i.dealer - 1 + y.length) % y.length, hand: i.hand - 1 }),
-                  children: `↶ Voltar pra mão ${i.hand - 1}`,
-                }),
-              (0, F.jsxs)(`button`, {
-                className: `secondary-action wide`,
-                onClick: () => {
-                  (m(Object.fromEntries(y.map((e) => [e, i.buyIn[e] ?? 0]))), f(!0));
-                },
-                children: [(0, F.jsx)(L, { name: `coin` }), ` Terminar e contar fichas`],
-              }),
-              (0, F.jsx)(CbCancel, { label: `Cancelar partida`, onClick: h.ask }),
-            ],
-          }),
-      h.modal,
-    ],
+/* Poker (Texas Hold'em sem limite): regras da mão. O app marca apostas, pote e fichas; as cartas são de verdade.
+   state = { buyIn, stacks, order, h: mão atual, past: últimas jogadas pra desfazer } */
+var pkRuas = [`PRÉ-FLOP`, `FLOP`, `TURN`, `RIVER`],
+  pkCartas = [0, 3, 1, 1],
+  pkFichas = (e, t) => (e.stacks ?? e.buyIn)[t] ?? 0,
+  pkVivos = (e) => e.ids.filter((t) => !e.fold.includes(t)),
+  pkPote = (e) => Object.values(e.put).reduce((e, t) => e + t, 0),
+  pkFalta = (e, t) => Math.max(0, e.cur - (e.bet[t] ?? 0)),
+  pkRoda = (e, t) => {
+    let n = e.indexOf(t);
+    return [...e.slice(n + 1), ...e.slice(0, n + 1)];
+  };
+/* Guarda a jogada anterior (sem o histórico dentro) pra poder desfazer. */
+function pkCom(e, t, n) {
+  return { ...e, stacks: t, h: n, hand: n.n, past: [...(e.past ?? []), { stacks: e.stacks ?? e.buyIn, h: e.h ?? null }].slice(-12) };
+}
+function pkDesfaz(e) {
+  let t = e.past?.at(-1);
+  return t ? { ...e, stacks: t.stacks, h: t.h, hand: t.h?.n ?? 1, past: e.past.slice(0, -1) } : e;
+}
+/* Tira fichas de alguém e põe na aposta. */
+function pkPoe(e, t, n, r) {
+  let i = Math.min(r, e[n]);
+  ((e[n] -= i), (t.put[n] = (t.put[n] ?? 0) + i), (t.bet[n] = (t.bet[n] ?? 0) + i));
+  return i;
+}
+/* Quem pode sentar nessa mão: tem ficha e está na mesa. */
+var pkAptos = (e, t) => e.order.filter((n) => pkFichas(e, n) > 0 && t.includes(n));
+function pkNova(e, t, n) {
+  let r = pkAptos(e, t);
+  if (r.length < 2) return e;
+  let i = e.h?.dealer,
+    a = i ? pkRoda(e.order, i).find((e) => r.includes(e)) : r[0],
+    o = pkRoda(r, a),
+    s = r.length === 2 ? a : o[0],
+    c = r.length === 2 ? o[0] : o[1],
+    l = { ...(e.stacks ?? e.buyIn) },
+    u = { n: (e.h?.n ?? 0) + 1, ids: r, dealer: a, sb: s, bb: c, big: n.bb, put: {}, bet: {}, fold: [], acted: [], street: 0, board: [], cur: n.bb, min: n.bb, last: null, phase: `bet` };
+  (pkPoe(l, u, s, n.sb), pkPoe(l, u, c, n.bb));
+  return pkSegue(pkCom(e, l, u), c);
+}
+/* Decide o que vem depois: vez de alguém, cartas do meio, quem ganhou, ou fim. */
+function pkSegue(e, t) {
+  let n = e.h,
+    r = e.stacks,
+    i = pkVivos(n);
+  if (i.length === 1) return pkPaga(e, [i]);
+  let a = i.filter((e) => r[e] > 0),
+    o = Math.max(...i.map((e) => n.bet[e] ?? 0)),
+    s = a.length === 1 && (n.bet[a[0]] ?? 0) >= o ? [] : a.filter((e) => !n.acted.includes(e) || (n.bet[e] ?? 0) < n.cur);
+  if (s.length) return { ...e, h: { ...n, phase: `bet`, turn: pkRoda(n.ids, t).find((e) => s.includes(e)) } };
+  return { ...e, h: { ...n, turn: null, phase: n.street < 3 ? `cards` : `show` } };
+}
+/* t: fold | call (serve pra passar) | raise, com n = total da aposta na rodada */
+function pkJoga(e, t, n) {
+  let r = e.h,
+    i = r.turn,
+    a = { ...e.stacks },
+    o = { ...r, put: { ...r.put }, bet: { ...r.bet }, fold: [...r.fold], acted: [...r.acted, i] };
+  if (t === `fold`) ((o.fold = [...o.fold, i]), (o.last = { id: i, t: `fold` }));
+  else if (t === `call`) {
+    let e = pkPoe(a, o, i, pkFalta(r, i));
+    o.last = { id: i, t: e ? `call` : `check`, v: e, all: a[i] === 0 };
+  } else {
+    pkPoe(a, o, i, n - (r.bet[i] ?? 0));
+    let e = o.bet[i];
+    ((o.min = Math.max(r.min, e - r.cur)), (o.cur = Math.max(r.cur, e)), (o.acted = [i]), (o.last = { id: i, t: `raise`, v: e, all: a[i] === 0 }));
+  }
+  return pkSegue(pkCom(e, a, o), i);
+}
+/* "Todo mundo pagou": resolve a rodada de uma vez, na ordem. */
+function pkTodos(e) {
+  let t = { stacks: e.stacks, h: e.h },
+    n = e.h.street,
+    r = e;
+  for (; r.h.phase === `bet` && r.h.street === n; ) r = pkJoga(r, `call`);
+  return { ...r, past: [...(e.past ?? []), t].slice(-12) };
+}
+function pkAbre(e, t) {
+  let n = e.h,
+    r = { ...n, street: n.street + 1, board: [...n.board, ...t], bet: {}, cur: 0, min: n.big, acted: [], last: null };
+  return pkSegue(pkCom(e, { ...e.stacks }, r), n.dealer);
+}
+/* Potes: o principal e os paralelos, quando alguém apostou tudo com menos fichas. */
+function pkPotes(e) {
+  let t = pkVivos(e),
+    n = [...new Set(t.map((t) => e.put[t] ?? 0))].sort((e, t) => e - t),
+    r = [],
+    i = 0;
+  n.forEach((a, o) => {
+    let s = o === n.length - 1 ? 1 / 0 : a,
+      c = Object.values(e.put).reduce((e, t) => e + Math.max(0, Math.min(t, s) - i), 0),
+      l = t.filter((t) => (e.put[t] ?? 0) >= a);
+    (c > 0 && r.push({ v: c, ids: l }), (i = a));
   });
+  return r;
+}
+/* t: ganhadores de cada pote. Pote com um dono só volta pra ele. */
+function pkPaga(e, t) {
+  let n = e.h,
+    r = { ...e.stacks },
+    i = {},
+    a = pkVivos(n).length === 1 ? [{ v: pkPote(n), ids: pkVivos(n) }] : pkPotes(n);
+  a.forEach((e, a) => {
+    let o = e.ids.length === 1 ? e.ids : pkRoda(n.ids, n.dealer).filter((e) => t[a].includes(e)),
+      s = Math.floor(e.v / o.length);
+    o.forEach((t, n) => {
+      let a = s + (n < e.v - s * o.length ? 1 : 0);
+      ((r[t] += a), (i[t] = (i[t] ?? 0) + a));
+    });
+  });
+  let o = Object.fromEntries(n.ids.map((e) => [e, (i[e] ?? 0) - (n.put[e] ?? 0)]));
+  return { ...e, stacks: r, h: { ...n, phase: `end`, turn: null, pot: pkPote(n), net: o } };
+}
+var pkGanhou = (e, t) => pkPaga(pkCom(e, { ...e.stacks }, e.h), t);
+/* Parou no meio: as apostas da mão voltam pra cada um. */
+var pkParado = (e) => (!e.h || e.h.phase === `end` ? { ...(e.stacks ?? e.buyIn) } : Object.fromEntries(Object.entries(e.stacks).map(([t, n]) => [t, n + (e.h.put[t] ?? 0)])));
+var k_ = (e) => k(e);
+var cbEl = (e, t, ...n) => {
+    let { key: r, ...i } = t ?? {};
+    return (0, F.jsxs)(e, n.length ? { ...i, children: n.length === 1 ? n[0] : n } : i, r);
+  },
+  pkMaos = [`Royal flush: 10 J Q K A do mesmo naipe`, `Straight flush: 5 seguidas do mesmo naipe`, `Quadra: 4 iguais`, `Full house: trinca + par`, `Flush: 5 do mesmo naipe`, `Sequência: 5 seguidas`, `Trinca: 3 iguais`, `Dois pares`, `Um par`, `Carta mais alta`];
+function pkCarta({ c: e }) {
+  if (!e) return cbEl(`span`, { className: `pkc empty` });
+  if (e === `?`) return cbEl(`span`, { className: `pkc back`, "aria-label": `Carta não marcada` });
+  let t = e.slice(-1);
+  return cbEl(`span`, { className: `pkc ${t === `♥` || t === `♦` ? `red` : ``}` }, cbEl(`b`, null, e.slice(0, -1)), cbEl(`i`, null, t));
+}
+/* Marcar as cartas do meio: número, depois naipe. */
+function PkEscolhe({ falta: e, usadas: t, onCarta: n }) {
+  let [r, i] = (0, _.useState)(null);
+  return cbEl(
+    `div`,
+    { className: `pk-pick` },
+    cbEl(
+      `div`,
+      { className: `pk-ranks` },
+      [`A`, `K`, `Q`, `J`, `10`, `9`, `8`, `7`, `6`, `5`, `4`, `3`, `2`].map((t) =>
+        cbEl(`button`, { key: t, type: `button`, disabled: !e, className: r === t ? `on` : ``, "aria-pressed": r === t, onClick: () => i(r === t ? null : t) }, t),
+      ),
+    ),
+    cbEl(
+      `div`,
+      { className: `pk-suits` },
+      [
+        [`♠`, `espadas`],
+        [`♥`, `copas`],
+        [`♦`, `ouros`],
+        [`♣`, `paus`],
+      ].map(([a, o]) =>
+        cbEl(
+          `button`,
+          { key: a, type: `button`, disabled: !e || !r || t.includes(r + a), className: a === `♥` || a === `♦` ? `red` : ``, onClick: () => (n(r + a), i(null)) },
+          cbEl(`b`, null, a),
+          cbEl(`small`, null, o),
+        ),
+      ),
+    ),
+  );
+}
+function PkAumenta({ nome: e, min: t, max: n, pote: r, atual: q, passo: i, aposta: a, onClose: o, onOk: s }) {
+  let c = Math.min(t, n),
+    [l, u] = (0, _.useState)(c),
+    d = [[c, a ? `mínimo` : `mínima`], [Math.min(n, Math.max(c, q + Math.round(r / 2))), `meio pote`], [Math.min(n, Math.max(c, q + r)), `o pote`], [n, `TUDO`]].filter(([e, t], r, i) => (e === n ? t === `TUDO` : i.findIndex((t) => t[0] === e) === r)),
+    f = l === n || (l >= t && l < n);
+  return (0, F.jsx)(lt, {
+    label: a ? `Aumentar` : `Apostar`,
+    onClose: o,
+    className: `num-modal pk-raise`,
+    children: cbEl(
+      F.Fragment,
+      null,
+      cbEl(`strong`, null, a ? `${e} aumenta para quanto?` : `${e} aposta quanto?`),
+      cbEl(`p`, { className: `console-hint` }, a ? `É o total de ${e} nesta rodada, contando o que já pôs.` : `Os outros vão ter que pagar esse valor pra continuar.`),
+      (0, F.jsx)(ft, { value: l, onChange: (e) => u(Math.max(0, Math.min(n, e))), steps: [i] }),
+      cbEl(`div`, { className: `pk-quick` }, d.map(([e, t]) => cbEl(`button`, { key: t, type: `button`, className: `secondary-action ${l === e ? `on` : ``}`, onClick: () => u(e) }, O(e), cbEl(`small`, null, t)))),
+      (0, F.jsx)(CbGo, { disabled: !f, title: l === n ? `APOSTAR TUDO` : a ? `AUMENTAR PARA ${O(l)}` : `APOSTAR ${O(l)}`, hint: f ? (l === n ? `${O(n)} fichas, tudo o que tem` : null) : `O mínimo é ${O(c)}`, onClick: () => s(l) }),
+      cbEl(`button`, { type: `button`, className: `quiet-cancel`, onClick: o }, `Voltar`),
+    ),
+  });
+}
+function Gn({ table: e, seats: t, match: n }) {
+  let { run: r, snap: i } = I(),
+    [a, o] = An(n),
+    s = Re(),
+    [c, l] = (0, _.useState)(s.buyIn),
+    [u, d] = (0, _.useState)(15),
+    [f, p] = (0, _.useState)(null),
+    [m, h] = (0, _.useState)({ k: ``, v: [] }),
+    [g, v] = (0, _.useState)(!1),
+    [y, b] = (0, _.useState)(!1),
+    x = (0, _.useRef)(0),
+    S = Nn(n),
+    C = st(1e3),
+    w = new Map((i?.players ?? []).map((e) => [e.id, e.name])),
+    T = (e) => A(w.get(e) ?? `?`),
+    E = t.map((e) => e.id),
+    D = (e) => new Intl.ListFormat(`pt-BR`).format(e);
+  if (!n || !a) {
+    let n = s.blinds[0];
+    return cbEl(
+      `div`,
+      { className: `console-body` },
+      (0, F.jsx)(jn, { variant: `blind`, text: `Vocês dão as cartas de verdade. Eu cuido das apostas, do pote e de quem ganhou.` }),
+      (0, F.jsx)(ft, { label: `QUANTAS FICHAS CADA UM LEVA PRA MESA?`, value: c, onChange: l, steps: s.steps }),
+      cbEl(`p`, { className: `console-hint left` }, `Isso ainda não é aposta. É o montinho de cada um pra partida toda.`),
+      (0, F.jsx)(Dn, { seats: t, need: () => c }),
+      c < s.min.poker && cbEl(`p`, { className: `short-note` }, `Comece com pelo menos ${O(s.min.poker)} fichas cada um.`),
+      cbEl(`span`, { className: `form-label` }, `APOSTA INICIAL DE CADA MÃO`),
+      cbEl(`p`, { className: `console-hint left` }, `Começa em ${O(n.sb)} e ${O(n.bb)} (os blinds): só duas pessoas pagam, e muda a cada mão. Sobe a cada:`),
+      cbEl(`div`, { className: `filter-pills` }, [10, 15, 20, 30].map((e) => cbEl(`button`, { key: e, className: u === e ? `active` : ``, onClick: () => d(e) }, `${e} min`))),
+      (0, F.jsx)(CbDock, {
+        children: (0, F.jsx)(CbGo, {
+          disabled: t.length < 2 || c < s.min.poker || t.some((e) => e.balance < c),
+          title: `COMEÇAR`,
+          hint: t.length < 2 ? `Falta gente pra jogar` : t.some((e) => e.balance < c) ? `Alguém não tem ${O(c)} fichas` : `${t.length} jogadores · ${O(c)} fichas cada`,
+          onClick: () => {
+            let t = Object.fromEntries(E.map((e) => [e, c]));
+            return r((r, i) => r.startMatch(i, e.id, pkNova({ buyIn: t, stacks: t, order: E, startedAt: Date.now(), minutes: u, unit: c, levels: s.blinds, past: [] }, E, n)));
+          },
+        }),
+      }),
+    );
+  }
+  let k = a.h ?? null,
+    ee = k ? k.phase : `end`,
+    te = Lt(a.startedAt, C, a.minutes, a.levels ?? s.blinds),
+    ne = te.nextAt ? te.nextAt - C : 0,
+    re = `${Math.floor(ne / 6e4)}:${String(Math.floor((ne % 6e4) / 1e3)).padStart(2, `0`)}`,
+    ie = a.unit ?? s.buyIn,
+    ae = (e) => {
+      Date.now() - x.current < 350 || ((x.current = Date.now()), o(e));
+    },
+    oe = `${k?.n}-${k?.street}-${ee}`,
+    N = m.k === oe ? m.v : [],
+    se = (e) => h({ k: oe, v: e }),
+    ue = (e) => i?.players.find((t) => t.id === e)?.balance ?? 0,
+    Oe = [...a.order, ...E.filter((e) => !a.order.includes(e))].filter((e) => E.includes(e) || (a.buyIn[e] ?? 0) > 0);
+  if (f) {
+    let e = a.order.filter((e) => (a.buyIn[e] ?? 0) > 0),
+      t = e.reduce((e, t) => e + a.buyIn[t], 0),
+      i = e.reduce((e, t) => e + (f[t] ?? 0), 0) - t,
+      o = Object.fromEntries(e.map((e) => [e, (f[e] ?? 0) - a.buyIn[e]])),
+      s = k ? k.n - (ee === `end` ? 0 : 1) : 0;
+    return cbEl(
+      `div`,
+      { className: `console-body` },
+      (0, F.jsx)(jn, { variant: `blind`, mood: `happy`, text: `Já fiz a conta. Confira com as fichas de cada um.` }),
+      ee !== `end` && cbEl(`p`, { className: `short-note` }, `A mão ${k.n} não acabou: as apostas dela voltam pra cada um.`),
+      cbEl(
+        `div`,
+        { className: `closing` },
+        e.map((e) =>
+          cbEl(`div`, { key: e, className: `final-row` }, cbEl(`b`, null, T(e)), (0, F.jsx)(ft, { value: f[e] ?? 0, onChange: (t) => p({ ...f, [e]: t }), steps: [te.level.sb] }), cbEl(`em`, { className: o[e] >= 0 ? `up` : `down` }, o[e] ? k_(o[e]) : `0`)),
+        ),
+        i === 0
+          ? (0, F.jsx)(Mn, { deltas: o, names: w, label: `PAGAR`, onPay: () => r((e, t) => e.settleMatch(t, n.id, o, { ...a, past: [], finals: f }, `${s} ${s === 1 ? `mão` : `mãos`}`), `Partida paga! Troquem as fichas.`) })
+          : cbEl(`p`, { className: `entry-warn` }, `${i > 0 ? `Tem ${O(i)} fichas a mais` : `Ainda faltam ${O(-i)} fichas`}. Confira a contagem.`),
+        (0, F.jsx)(pt, { tone: `dark`, art: (0, F.jsx)(L, { name: `back`, size: 20 }), title: `Voltar pro jogo`, hint: `Ainda não acabou`, onClick: () => p(null) }),
+      ),
+    );
+  }
+  let P = k?.turn,
+    ce2 = P ? pkFalta(k, P) : 0,
+    le2 = P ? Math.min(ce2, a.stacks[P]) : 0,
+    de2 = P ? (k.bet[P] ?? 0) + a.stacks[P] : 0,
+    fe2 = k ? pkVivos(k) : [],
+    pe2 = [`o flop`, `o turn`, `o river`],
+    me2 = ee === `cards` ? pkCartas[k.street + 1] : 0,
+    he2 = ee === `show` ? pkPotes(k) : [],
+    ge2 = he2.map((e, t) => (e.ids.length === 1 ? e.ids : (N[t] ?? []))),
+    _e2 = pkAptos(a, E),
+    ve2 = k && ee === `end` && k.net ? Object.entries(k.net).filter(([, e]) => e > 0) : [],
+    ye2 = _e2.length > 1 ? (k ? pkRoda(a.order, k.dealer).find((e) => _e2.includes(e)) : _e2[0]) : null,
+    xe2 = P ? fe2.filter((e) => a.stacks[e] > 0 && (e === P || !k.acted.includes(e) || (k.bet[e] ?? 0) < k.cur)) : [],
+    Se2 =
+      ee === `bet`
+        ? k.street === 0 && !k.acted.length
+          ? `Dê 2 cartas viradas pra cada um. ${T(k.sb)} e ${T(k.bb)} já puseram ${O(k.put[k.sb])} e ${O(k.put[k.bb])}. ${T(P)} fala primeiro.`
+          : ce2
+            ? `${T(P)}: pagar ${O(le2)}, aumentar ou correr?`
+            : `${T(P)}: passar ou apostar?`
+        : ee === `cards`
+          ? k.street === 0
+            ? `Abram 3 cartas no meio da mesa. Quais saíram?`
+            : `Abram a ${k.street === 1 ? `4ª` : `5ª e última`} carta. Qual saiu?`
+          : ee === `show`
+            ? `Mostrem as cartas! Quem fez a melhor mão?`
+            : ve2.length
+              ? `${D(ve2.map(([e]) => T(e)))} ${ve2.length > 1 ? `ganharam` : `ganhou`} a mão ${k.n}!`
+              : k
+                ? `A mão ${k.n} empatou. Cada um pegou o seu de volta.`
+                : `Tudo pronto. Podem dar as cartas!`,
+    Ce2 = (e) => {
+      if (!k || ee === `end`) return !E.includes(e) ? `saiu da mesa` : pkFichas(a, e) === 0 ? `sem fichas` : ``;
+      if (!k.ids.includes(e)) return pkFichas(a, e) ? `entra na próxima mão` : `fora`;
+      if (k.fold.includes(e)) return `correu`;
+      if (a.stacks[e] === 0) return `apostou tudo (${O(k.put[e])})`;
+      let t = k.bet[e] ?? 0;
+      return t ? `apostou ${O(t)}` : k.acted.includes(e) ? `passou` : ``;
+    },
+    we2 = (e, t) => o({ ...a, h: k, past: [], order: a.order.includes(e) ? a.order : [...a.order, e], buyIn: { ...a.buyIn, [e]: (a.buyIn[e] ?? 0) + t }, stacks: { ...(a.stacks ?? a.buyIn), [e]: pkFichas(a, e) + t } });
+  return cbEl(
+    `div`,
+    { className: `console-body poker` },
+    cbEl(`p`, { className: `pk-clock` }, cbEl(`span`, null, `MÃO `, cbEl(`b`, null, k?.n ?? 1)), cbEl(`span`, null, `BLINDS `, cbEl(`b`, null, `${O(te.level.sb)}/${O(te.level.bb)}`)), cbEl(`span`, null, te.nextAt ? `sobem em ` : `no máximo`, te.nextAt ? cbEl(`b`, null, re) : ``)),
+    (0, F.jsx)(kn, { items: [`Início`, `Flop`, `Turn`, `River`, `Quem ganhou`], now: ee === `end` ? (k ? 5 : 0) : ee === `show` ? 4 : ee === `cards` ? k.street + 1 : k.street }),
+    (0, F.jsx)(jn, { variant: `blind`, mood: ee === `show` ? `suspicious` : ee === `end` && k ? `happy` : `shades`, text: Se2 }),
+    k &&
+      cbEl(
+        `div`,
+        { className: `pk-table` },
+        cbEl(`div`, { className: `pk-board` }, [0, 1, 2, 3, 4].map((e) => {
+          let t = N[e - k.board.length];
+          return ee === `cards` && t ? cbEl(`button`, { key: e, type: `button`, className: `pk-off`, "aria-label": `Tirar ${t}`, onClick: () => se(N.filter((e) => e !== t)) }, cbEl(pkCarta, { c: t })) : cbEl(pkCarta, { key: e, c: k.board[e] });
+        })),
+        cbEl(`div`, { className: `pk-pot` }, cbEl(`small`, null, ee === `end` ? `O POTE FOI DE` : `POTE`), cbEl(`b`, null, O(ee === `end` ? k.pot : pkPote(k)))),
+      ),
+    ee === `cards` && cbEl(PkEscolhe, { key: oe, falta: me2 - N.length, usadas: [...k.board, ...N], onCarta: (e) => se([...N, e]) }),
+    ee === `show` &&
+      cbEl(
+        `div`,
+        { className: `pk-show` },
+        he2.map((e, t) =>
+          e.ids.length === 1
+            ? cbEl(`p`, { key: t, className: `console-hint` }, `${O(e.v)} voltam pra ${T(e.ids[0])}: ninguém pagou essa parte.`)
+            : cbEl(
+                `div`,
+                { key: t },
+                cbEl(`span`, { className: `form-label` }, he2.filter((e) => e.ids.length > 1).length === 1 ? `QUEM GANHOU O POTE DE ${O(e.v)}?` : t === 0 ? `POTE PRINCIPAL (${O(e.v)}): QUEM GANHOU?` : `POTE EXTRA (${O(e.v)}): QUEM GANHOU ENTRE ELES?`),
+                cbEl(`div`, { className: `pk-winners` }, e.ids.map((e) => {
+                  let n = (N[t] ?? []).includes(e);
+                  return cbEl(`button`, { key: e, type: `button`, "aria-pressed": n, className: `secondary-action ${n ? `on` : ``}`, onClick: () => { let r = he2.map((e, t) => N[t] ?? []); ((r[t] = n ? r[t].filter((t) => t !== e) : [...r[t], e]), se(r)); } }, T(e));
+                })),
+              ),
+        ),
+        cbEl(`p`, { className: `console-hint` }, `Empatou? Toque em todos os que empataram: o pote é dividido.`),
+        cbEl(`details`, { className: `pk-help` }, cbEl(`summary`, null, `Qual mão vale mais?`), cbEl(`ol`, null, pkMaos.map((e) => cbEl(`li`, { key: e }, e))), cbEl(`p`, null, `Vale a melhor mão de 5 cartas, juntando as 2 da pessoa com as 5 do meio.`)),
+      ),
+    cbEl(
+      `div`,
+      { className: `pk-seats` },
+      Oe.map((e) => {
+        let t = k && ee !== `end`,
+          n = !!k?.net && ee === `end` && k.ids.includes(e) ? k.net[e] : null,
+          r = ee === `end` && E.includes(e) && (g || pkFichas(a, e) === 0),
+          i = Ce2(e);
+        return cbEl(
+          `div`,
+          { key: e, className: `${P === e ? `turn` : ``} ${t && (k.fold.includes(e) || !k.ids.includes(e)) ? `out` : ``} ${n > 0 ? `won` : ``}` },
+          (0, F.jsx)(et, { name: w.get(e) ?? `?`, size: `sm` }),
+          cbEl(`span`, { className: `who` }, cbEl(`b`, null, T(e), t && k.dealer === e && cbEl(`i`, null, `DEALER`)), i && cbEl(`small`, null, i)),
+          n !== null && cbEl(`em`, { className: n > 0 ? `up` : n < 0 ? `down` : `` }, n ? k_(n) : `0`),
+          cbEl(`span`, { className: `chips` }, cbEl(`b`, null, O(pkFichas(a, e))), cbEl(`small`, null, `fichas`)),
+          r &&
+            cbEl(
+              `span`,
+              { className: `rebuy` },
+              (a.buyIn[e] ?? 0) > ie && pkFichas(a, e) >= ie && cbEl(`button`, { type: `button`, className: `chip-toggle`, onClick: () => we2(e, -ie) }, `− Tirar ${O(ie)}`),
+              cbEl(`button`, { type: `button`, className: `chip-toggle`, disabled: ue(e) < (a.buyIn[e] ?? 0) + ie, onClick: () => we2(e, ie) }, ue(e) < (a.buyIn[e] ?? 0) + ie ? `Sem saldo pra pôr mais` : (a.buyIn[e] ?? 0) ? `+ Pôr mais ${O(ie)}` : `Entrar com ${O(ie)}`),
+            ),
+        );
+      }),
+    ),
+    (0, F.jsx)(CbDock, {
+      children:
+        ee === `bet`
+          ? cbEl(
+              `div`,
+              { className: `pk-act` },
+              cbEl(`strong`, null, `VEZ DE ${T(P).toUpperCase()}`),
+              cbEl(
+                `div`,
+                { className: `action-grid ${ce2 ? `two` : ``}` },
+                ce2 > 0 && cbEl(`button`, { type: `button`, className: `bad`, onClick: () => ae(pkJoga(a, `fold`)) }, `CORREU`, cbEl(`small`, null, `sai desta mão`)),
+                cbEl(`button`, { type: `button`, className: `good`, onClick: () => ae(pkJoga(a, `call`)) }, ce2 ? `PAGOU ${O(le2)}` : `PASSOU`, cbEl(`small`, null, ce2 ? (le2 === a.stacks[P] ? `tudo o que tem` : `continua na mão`) : `não aposta nada`)),
+              ),
+              cbEl(
+                `div`,
+                { className: `pk-more` },
+                de2 > k.cur && cbEl(`button`, { type: `button`, className: `secondary-action`, onClick: () => b(!0) }, k.cur ? `AUMENTOU` : `APOSTOU`, cbEl(`small`, null, `escolher quanto`)),
+                xe2.length > 1 && cbEl(`button`, { type: `button`, className: `secondary-action`, onClick: () => ae(pkTodos(a)) }, k.cur ? `TODOS PAGARAM` : `TODOS PASSARAM`, cbEl(`small`, null, `fecha a rodada`)),
+              ),
+            )
+          : ee === `cards`
+            ? cbEl(
+                F.Fragment,
+                null,
+                (0, F.jsx)(CbGo, { key: oe, disabled: N.length < me2, title: `ABRIR ${pe2[k.street].toUpperCase()}`, hint: N.length < me2 ? `Toque no número e no naipe · ${N.length} de ${me2}` : N.join(`  `), onClick: () => o(pkAbre(a, N)) }),
+                cbEl(`button`, { type: `button`, className: `quiet-cancel pk-skip`, onClick: () => ae(pkAbre(a, Array(me2).fill(`?`))) }, `Continuar sem marcar as cartas`),
+              )
+            : ee === `show`
+              ? (0, F.jsx)(CbGo, { key: oe, disabled: ge2.some((e) => !e.length), title: `ENTREGAR O POTE`, hint: ge2.some((e) => !e.length) ? `Toque em quem ganhou` : D([...new Set(ge2.flat())].map(T)), onClick: () => o(pkGanhou(a, ge2)) })
+              : (0, F.jsx)(CbGo, { key: oe, disabled: !ye2, title: k ? `PRÓXIMA MÃO` : `DAR AS CARTAS`, hint: ye2 ? `${T(ye2)} dá as cartas · blinds ${O(te.level.sb)}/${O(te.level.bb)}` : `Só uma pessoa tem fichas: termine ou ponham mais`, onClick: () => (v(!1), o(pkNova(a, E, te.level))) }),
+    }),
+    (a.past?.length ?? 0) > 0 && cbEl(`button`, { type: `button`, className: `chip-toggle undo`, onClick: () => ae(pkDesfaz(a)) }, `↶ Desfazer a última jogada`),
+    ee === `end` && cbEl(`button`, { type: `button`, className: `secondary-action wide ${g ? `on` : ``}`, onClick: () => v(!g) }, g ? `Pronto` : `Pôr mais fichas`),
+    cbEl(`button`, { type: `button`, className: `secondary-action wide`, onClick: () => { (p(pkParado(a)), window.scrollTo(0, 0)); } }, `Terminar e pagar`),
+    (0, F.jsx)(CbCancel, { label: `Cancelar partida`, onClick: S.ask }),
+    y && P && cbEl(PkAumenta, { key: oe + P, nome: T(P), min: k.cur ? k.cur + k.min : k.big, max: de2, pote: pkPote(k) + ce2, atual: k.cur, passo: k.big, aposta: k.cur > 0, onClose: () => b(!1), onOk: (e) => (b(!1), ae(pkJoga(a, `raise`, e))) }),
+    S.modal,
+  );
 }
 function Kn(){let{go:e}=Be(),{session:t}=I(),n=t?`lobby`:`entrada`;return(0,F.jsxs)(`main`,{className:`splash-screen`,onClick:()=>e(n,{replace:!0}),children:[(0,F.jsx)(`img`,{className:`splash-garland`,src:Ue(`garland`),alt:``}),(0,F.jsx)(`img`,{className:`splash-plum`,src:Ue(`plum`),alt:``}),(0,F.jsx)(`img`,{className:`float-coin c1`,src:He(`coin`),alt:``}),(0,F.jsx)(`img`,{className:`float-coin c2`,src:He(`coin`),alt:``}),(0,F.jsx)(`img`,{className:`float-coin c3`,src:He(`chip-red`),alt:``}),(0,F.jsx)(`div`,{className:`hero-medallion`,children:(0,F.jsx)(`img`,{src:`${Ve}/cabra/hero.jpg`,alt:`Cabrita comemorando com moedas`})}),(0,F.jsxs)(`div`,{className:`logo-lockup`,children:[(0,F.jsx)(`span`,{children:`CAPS`}),(0,F.jsx)(Qe,{children:`BET`}),(0,F.jsx)(`em`,{children:`ANO NOVO · EDIÇÃO 2027`})]}),(0,F.jsx)(`div`,{className:`scroll-banner`,children:`A VIRADA MAIS MILIONÁRIA* DA HISTÓRIA`}),(0,F.jsx)(ct,{}),(0,F.jsxs)(`div`,{className:`legal-pill`,children:[`Fichas sem valor real `,(0,F.jsx)(`b`,{children:`·`}),` Só zoeira`]}),(0,F.jsx)(`button`,{type:`button`,className:`gold-button tap-enter`,children:`TOQUE PARA ENTRAR`}),(0,F.jsx)(`img`,{className:`splash-waves`,src:Ue(`waves-red`),alt:``})]})}
 var cbJogo = { truco: `Truco`, domino: `Dominó`, 21: `21`, poker: `Poker`, roleta: `Roleta` };
