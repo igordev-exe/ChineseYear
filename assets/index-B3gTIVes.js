@@ -799,7 +799,7 @@ function In({ table: e, seats: t, match: n }) {
             (0, F.jsxs)(`button`, { className: `chip-toggle`, onClick: T, children: [`↶ Desfazer carta`, s ? ` de ${C(s)}` : ``] }),
           s
             ? (0, F.jsx)(`button`, { className: `chip-toggle`, onClick: () => c(null), children: `Voltar ao jogo` })
-            : !Object.keys(sp).length && (0, F.jsx)(`button`, { className: `chip-toggle`, onClick: () => o({ ...a, phase: `apostas` }), children: `Mudar apostas` }),
+            : !g.length && (0, F.jsx)(`button`, { className: `chip-toggle`, onClick: () => o({ ...a, phase: `apostas` }), children: `Mudar apostas` }),
           !s && Object.keys(sp).map((e) => (a.hands[e]?.length === 1 && a.hands[`${e}~2`]?.length === 1 ? (0, F.jsx)(`button`, { className: `chip-toggle`, onClick: () => { let t = { ...a.hands, [e]: [a.hands[e][0], a.hands[`${e}~2`][0]] }, n = { ...sp }; (delete t[`${e}~2`], delete n[e], o({ ...a, hands: t, split: n, order: [...g, e, e] })); }, children: `Não dividiu` }, `j${e}`) : null)),
         ],
       }),
@@ -1960,7 +1960,7 @@ function Gn({ table: e, seats: t, match: n }) {
     le2 = P ? Math.min(ce2, a.stacks[P]) : 0,
     de2 = P ? (k.bet[P] ?? 0) + a.stacks[P] : 0,
     fe2 = k ? pkVivos(k) : [],
-    pe2 = [`o flop`, `o turn`, `o river`],
+    pe2 = [`as 3 cartas`, `a 4ª carta`, `a 5ª carta`],
     me2 = ee === `cards` ? pkCartas[k.street + 1] : 0,
     he2 = ee === `show` ? pkPotes(k) : [],
     ge2 = he2.map((e, t) => (e.ids.length === 1 ? e.ids : (N[t] ?? []))),
@@ -1981,8 +1981,8 @@ function Gn({ table: e, seats: t, match: n }) {
             : `${jogou}${T(P)}: passar ou ${k.cur ? `aumentar` : `apostar`}?`
         : ee === `cards`
           ? k.street === 0
-            ? `${jogou}${semAposta}Separem 1 carta sem olhar e abram 3 no meio. Quais saíram?`
-            : `${jogou}${semAposta}Separem 1 carta sem olhar e abram a ${k.street === 1 ? `4ª` : `5ª e última`} carta. Qual saiu?`
+            ? `${jogou}${semAposta}Abram 3 cartas no meio da mesa. Quais saíram?`
+            : `${jogou}${semAposta}Abram a ${k.street === 1 ? `4ª` : `5ª e última`} carta. Qual saiu?`
           : ee === `show`
             ? marcadas
               ? `Conferi as cartas. É só entregar o pote!`
@@ -2007,7 +2007,7 @@ function Gn({ table: e, seats: t, match: n }) {
     `div`,
     { className: `console-body poker` },
     cbEl(`p`, { className: `pk-clock` }, cbEl(`span`, null, `MÃO `, cbEl(`b`, null, k?.n ?? 1)), cbEl(`span`, null, `BLINDS `, cbEl(`b`, null, `${O(te.level.sb)}/${O(te.level.bb)}`)), cbEl(`span`, null, te.nextAt ? `sobem em ` : `no máximo`, te.nextAt ? cbEl(`b`, null, re) : ``)),
-    (0, F.jsx)(kn, { items: soUm ? [`Início`, `Flop`, `Turn`, `River`].slice(0, k.street + 1).concat(`Todos correram`) : [`Início`, `Flop`, `Turn`, `River`, `Quem ganhou`], now: ee === `end` ? (k ? 5 : 0) : ee === `show` ? 4 : ee === `cards` ? k.street + 1 : k.street }),
+    (0, F.jsx)(kn, { items: soUm ? [`Início`, `3 cartas`, `4ª carta`, `5ª carta`].slice(0, k.street + 1).concat(`Todos correram`) : [`Início`, `3 cartas`, `4ª carta`, `5ª carta`, `Quem ganhou`], now: ee === `end` ? (k ? 5 : 0) : ee === `show` ? 4 : ee === `cards` ? k.street + 1 : k.street }),
     (0, F.jsx)(jn, { variant: `blind`, mood: ee === `show` ? `suspicious` : ee === `end` && k ? `happy` : `shades`, text: Se2 }),
     k &&
       cbEl(
