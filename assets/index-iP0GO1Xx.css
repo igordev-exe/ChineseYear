@@ -109,3 +109,16 @@
 .console .poker-seats .rebuy-tools:has(button + button) { grid-column: 1 / -1; grid-row: 3; margin-top: 6px; }
 .console .floating-back { width: 44px; height: 44px; }
 .console .help-btn, .console .check-row { min-height: 44px; }
+/* meta ajustável, terminar antes e roleta da mesa */
+.meta-row { display: flex; gap: 12px; margin-top: 22px; }
+.meta-row > button { flex: 1; min-width: 0; }
+.console .meta-row > .secondary-action { border-width: 1.5px; border-color: #f5c84f88; font-size: 16px; }
+.console .secondary-action:disabled { opacity: .55; }
+.console .secondary-action.on { color: #4a1604; border-color: var(--gold-hi); background: var(--gold-grad); }
+.meta-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; width: 100%; margin-top: 14px; }
+.console .meta-grid .secondary-action { min-height: 60px; font-size: 24px; }
+.modal .quiet-cancel { margin-top: 10px; }
+.score-mid .goal { margin-top: 2px; color: var(--muted); font-size: 13px; font-weight: 700; }
+.num-modal { max-height: calc(100dvh - 40px); overflow-y: auto; }
+.num-modal .number-grid { width: 100%; margin: 10px 0 16px; }
+.num-modal .cta-wide { flex: none; }
