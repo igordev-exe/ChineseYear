@@ -65,6 +65,14 @@
       g.strokeStyle = COR.ouro; g.lineWidth = max(2, h * 0.085); g.beginPath(); g.moveTo(x - w / 2 - beira, y - h * 0.16); g.quadraticCurveTo(x - w / 2 - beira * 0.35, y + h * 0.18, x - w * 0.4, y + h * 0.2); g.lineTo(x + w * 0.4, y + h * 0.2); g.quadraticCurveTo(x + w / 2 + beira * 0.35, y + h * 0.18, x + w / 2 + beira, y - h * 0.16); g.stroke();
       g.lineWidth = max(2.5, h * 0.12); g.beginPath(); g.moveTo(x - w * 0.29, y - h); g.lineTo(x + w * 0.29, y - h); g.stroke();
     }
+    // morro de pedra e grama que segura o templo; desce até ficar atrás das ondas
+    function morro(g, x, topo, w, h) {
+      const forma = () => { g.beginPath(); g.moveTo(x - w / 2, topo + h); g.bezierCurveTo(x - w * 0.46, topo + h * 0.5, x - w * 0.4, topo + h * 0.16, x - w * 0.29, topo + 6); g.quadraticCurveTo(x - w * 0.2, topo - 9, x, topo - 6); g.quadraticCurveTo(x + w * 0.2, topo - 9, x + w * 0.29, topo + 6); g.bezierCurveTo(x + w * 0.4, topo + h * 0.16, x + w * 0.46, topo + h * 0.5, x + w / 2, topo + h); g.closePath(); };
+      forma(); g.fillStyle = '#1d6a5a'; g.fill(); g.save(); forma(); g.clip();
+      for (let k = 1; k < 7; k++) { g.strokeStyle = k % 2 ? 'rgba(143,214,190,.5)' : 'rgba(240,190,90,.45)'; g.lineWidth = 3; g.beginPath(); g.moveTo(x - w * 0.62, topo + h + k * 22); g.bezierCurveTo(x - w * 0.4, topo + k * 25, x - w * 0.25, topo + k * 21 - 8, x, topo + k * 21 - 6); g.bezierCurveTo(x + w * 0.25, topo + k * 21 - 8, x + w * 0.4, topo + k * 25, x + w * 0.62, topo + h + k * 22); g.stroke(); }
+      for (let k = 0; k < 9; k++) { const l = 30 + k * 5; g.fillStyle = k % 2 ? '#d9c08a' : '#f0dcae'; g.fillRect(x - l / 2 + sin(k * 0.7) * 7, topo + 2 + k * 13, l, 9); } g.restore(); // escada
+      [[-0.27, 15], [-0.21, 11], [0.22, 12], [0.28, 16]].forEach(([k, r]) => { g.fillStyle = '#2f8f74'; g.beginPath(); g.arc(x + w * k, topo + 2, r, PI, 0); g.fill(); g.strokeStyle = 'rgba(255,236,180,.45)'; g.lineWidth = 2; g.beginPath(); g.arc(x + w * k, topo + 2, r * 0.6, PI, 0); g.stroke(); });
+    }
     function pagode(g, x, chao, andares, w, h) {
       for (let i = 0; i < andares; i++) {
         const lw = w * (1 - i * 0.135), y = chao - i * h; g.fillStyle = i % 2 ? '#a3121b' : COR.laca; g.fillRect(x - lw * 0.33, y - h * 0.72, lw * 0.66, h * 0.72);
@@ -176,8 +184,8 @@
       f.serra1 = recorta(1300, 420, (g) => serra(g, 1300, 420, [[230, 250], [190, 350], [240, 230], [210, 300], [230, 400], [200, 270]], '#2f6f86', '#8fd0c4'), { sombra: 18, alfa: 0.5 });
       f.serra2 = recorta(1300, 330, (g) => serra(g, 1300, 330, [[260, 290], [230, 170], [270, 130], [260, 180], [280, 310]], '#1f5870', '#e0b862'), { sombra: 20, alfa: 0.55 });
       f.serra3 = recorta(1300, 210, (g) => serra(g, 1300, 210, [[330, 190], [330, 90], [320, 80], [320, 185]], '#153f56', '#d59d42'), { sombra: 20, alfa: 0.6 });
-      f.pagode = recorta(300, 520, (g) => pagode(g, 150, 512, 5, 270, 88), { sombra: 16 });
-      f.pagodinho = recorta(210, 330, (g) => pagode(g, 105, 324, 4, 180, 68), { sombra: 12 });
+      f.pagode = recorta(460, 650, (g) => { morro(g, 230, 512, 450, 138); pagode(g, 230, 512, 5, 270, 88); }, { sombra: 16 });
+      f.pagodinho = recorta(380, 520, (g) => { morro(g, 190, 324, 370, 196); pagode(g, 190, 324, 4, 180, 68); }, { sombra: 12 });
       f.ondas = [['#0f5563', '#e9d39a', '#17707a', '#e9d39a', '#1f8a8c'], ['#0c4552', '#fff1d2', '#12616e', '#f0c668', '#187983'], ['#08313f', '#f0b93f', '#0d4a58', '#ffe6a0', '#126070']].map((c, i) => recorta(1420, 220, (g) => onda(g, 1420, 220, 62 + i * 9, c), { sombra: 16, dy: -5, alfa: 0.5 }));
       f.corpo = [[COR.lacaClara, '#ffb43f'], [COR.laca, '#f59a2f']].map(([c, k]) => recorta(100, 110, (g) => { g.translate(50, 62); escama(g, 92, 86, c, k); }, { sombra: 9 }));
       f.cauda = recorta(130, 100, (g) => { g.translate(120, 50); [[0.35, 92, COR.ouro], [-0.35, 92, COR.ouro], [0, 112, '#ef6a26']].forEach(([a, t, c]) => { g.save(); g.rotate(a); g.fillStyle = c; g.beginPath(); g.moveTo(0, -18); g.bezierCurveTo(-t * 0.5, -34, -t * 0.7, -4, -t, -16); g.bezierCurveTo(-t * 0.8, 16, -t * 0.4, 30, 0, 18); g.fill(); g.restore(); }); }, { sombra: 9 });
@@ -276,8 +284,8 @@
       if (festa) for (let i = 0; i < 6; i++) { const c = 3.6, k = floor(tt / c + i / 6), s = k * 7 + i; foguete(tt, (k - i / 6) * c, 190 + sorte(s) * 820, 215 + sorte(s + 3) * 170, s % 4, 0.7 + sorte(s + 8) * 0.55); }
       else [[42.5, 300, 300, 0, 1], [44, 890, 280, 1, 1.15], [45.6, 600, 240, 2, 0.95], [47, 220, 250, 3, 0.9], [48.4, 980, 330, 0, 1], [50, 430, 250, 1, 1.1], [51.4, 800, 230, 3, 1], [53, 250, 330, 2, 1.1], [54.4, 940, 250, 0, 1.15], [56, 600, 260, 1, 1], [57.2, 340, 240, 3, 1]].forEach((a) => foguete(fg, ...a));
       const bal = sin(tt * 0.35);
-      poe(fig.serra1, 600 + bal * 6, 740, { ay: 1 }); ceu(2, 520, 452, 13);
-      poe(fig.serra2, 600 - bal * 9, 770, { ay: 1 }); poe(fig.pagodinho, 985 - bal * 9, 640, { ay: 1 }); poe(fig.pagode, 232 - bal * 11, 705, { ay: 1 });
+      poe(fig.serra1, 600 + bal * 6, 740, { ay: 1 }); ceu(2, 520, 512, 13);
+      poe(fig.serra2, 600 - bal * 9, 770, { ay: 1 }); poe(fig.pagodinho, 985 - bal * 9, 836, { ay: 1 }); poe(fig.pagode, 232 - bal * 11, 822, { ay: 1 });
       const voa = (x, y, e, f) => { const b = sin(tt * 4.2 + f), yy = y + sin(tt * 0.9 + f) * 16 - b * 4; poe(fig.asa, x + 4 * e, yy - 6 * e, { ax: 0.74, ay: 0.95, sx: e * 0.92, sy: e * (0.25 + 0.75 * b), a: 0.94 }); poe(fig.garca, x, yy, { sx: e, r: -0.06 }); poe(fig.asa, x - 8 * e, yy - 2 * e, { ax: 0.74, ay: 0.95, sx: e, sy: e * (0.3 + 0.8 * b) || 0.02 }); };
       if (!festa) { const g = (T - 4) * 74; voa(-60 + g, 330 - g * 0.05, 0.72, 0); voa(-190 + g, 372 - g * 0.05, 0.56, 1.1); voa(-250 + g, 300 - g * 0.05, 0.5, 2.3); }
       poe(fig.junco, 1330 - ((tt * 17) % 1560), 716 + sin(tt * 0.8) * 4, { ay: 1, sx: -0.82, sy: 0.82, r: sin(tt * 0.9) * 0.03 });

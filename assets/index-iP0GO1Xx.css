@@ -288,6 +288,9 @@
   .tv-porta .tv-rank { gap: 8px; }
   .tv-porta .tv-rank .avatar { width: 36px; height: 36px; }
 }
+/* barra de grega: um desenho só (a imagem antiga tinha três empilhados) */
+.top-header:after { height: 12px; background: url(../assets/deco/greca.svg) 50% 100%/12px 12px repeat-x; }
+.tv-porta:before { height: 16px; background: url(../assets/deco/greca.svg) 50% 50%/16px 16px repeat-x; }
 .tr-rounds { margin-top: 12px; padding: 12px; border: 1.5px solid #f5c84f55; border-radius: 16px; }
 .tr-rounds > div { display: grid; grid-template-columns: 28px 1fr auto 1fr; align-items: center; gap: 8px; margin-bottom: 8px; }
 .tr-rounds span { color: var(--gold-hi); font-weight: 900; }
