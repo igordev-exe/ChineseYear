@@ -38,6 +38,18 @@ var at=[{screen:`lobby`,label:`Lobby`,icon:`home`},{screen:`mesas`,label:`Mesas`
     cbEl(`canvas`, { ref: t, className: `tv-peca`, "aria-hidden": !0 })
   );
 }
+function CbPatio({ festa: e }) {
+  let t = (0, _.useRef)(null),
+    n = (0, _.useRef)(null);
+  return (
+    (0, _.useEffect)(() => {
+      let r = window.CapsTeatro?.monta(t.current, { patio: !0, festa: e });
+      return ((n.current = r), () => r?.sai());
+    }, []),
+    (0, _.useEffect)(() => n.current?.festa(e), [e]),
+    cbEl(`canvas`, { ref: t, className: `tv-patio`, "aria-hidden": !0 })
+  );
+}
 function CbPalco({ festa: e, perto: r, suspense: s }) {
   let t = (0, _.useRef)(null),
     n = (0, _.useRef)(null);
@@ -114,10 +126,11 @@ function St() {
   if (!t) return null;
   let o = re(t).slice(0, 6),
     s = se(t, 6),
-    c = t.tables.filter((e) => e.status === `em_jogo`);
+    rolando = Object.entries(t.tables.filter((e) => e.status === `em_jogo`).reduce((e, t) => ((e[t.game] = (e[t.game] || 0) + 1), e), {}));
   return cbEl(
     `main`,
     { className: `big-screen teatro ${dentro ? `dentro` : ``}`, onClick: dentro ? () => setDentro(!1) : void 0 },
+    cbEl(CbPatio, { festa: festa || l }),
     cbEl(`button`, { className: `floating-back`, onClick: () => e(n ? `config` : `lobby`), "aria-label": `Voltar` }, (0, F.jsx)(L, { name: `back` })),
     cbEl(
       `div`,
@@ -155,9 +168,9 @@ function St() {
       cbEl(CbPeca, { tipo: `porta` }),
       cbEl(`h2`, null, `ÚLTIMAS`, cbEl(`br`), `FORTUNAS`),
       cbEl(`div`, { className: `tv-papel` },
-      s[0] ? cbEl(`div`, { className: `big-win` }, `+${O(s[0].amount)} `, cbEl(`small`, null, `${A(s[0].name).toUpperCase()} · ${w[s[0].game].toUpperCase()}`)) : cbEl(`p`, { className: `muted` }, `Nenhuma partida fechada ainda.`),
-      s.slice(1).map((e) => cbEl(`div`, { className: `feed`, key: e.id }, `${A(e.name)} no ${w[e.game]} `, cbEl(`b`, null, `+${O(e.amount)}`))),
-      c.length > 0 && cbEl(`div`, { className: `tv-live` }, c.map((e) => cbEl(`span`, { key: e.id }, cbEl(`i`, null), ` ${w[e.game]} rolando`))),
+      s[0] ? cbEl(`div`, { className: `big-win` }, `+${O(s[0].amount)} `, cbEl(`small`, null, `${A(s[0].name).toUpperCase()} · ${w[s[0].game].toUpperCase()}`)) : cbEl(`div`, { className: `tv-vazio` }, cbEl(`img`, { src: `./assets/palco/tigre-lingote.webp`, alt: `` }), cbEl(`p`, { className: `muted` }, `Nenhuma partida fechada ainda.`)),
+      s.slice(1, rolando.length ? 7 - Math.ceil(rolando.length / 2) : 6).map((e) => cbEl(`div`, { className: `feed`, key: e.id }, `${A(e.name)} no ${w[e.game]} `, cbEl(`b`, null, `+${O(e.amount)}`))),
+      rolando.length > 0 && cbEl(`div`, { className: `tv-live` }, rolando.map(([e, t]) => cbEl(`span`, { key: e }, cbEl(`i`, null), ` ${w[e]}${t > 1 ? ` ×${t}` : ``}`))),
       cbEl(`footer`, null, `*milionários em amizade, talvez.`),
       ),
     ),
